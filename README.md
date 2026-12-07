@@ -1,69 +1,94 @@
-# SpeechLab-BT4
+# BÀI TẬP LỚN – NHẬN DẠNG TIẾNG NÓI
 
-Trong repo nhóm, chạy từ thư mục `bai4/`. Bốn bundle và hồ sơ compatibility có sẵn. Nhận dạng một WAV mới dùng bundle đóng băng với môi trường đã cài. Dataset ghi âm, TextLabels gốc và tài liệu tham khảo phân phối riêng khi được phép. Đặt dataset tại `data/Dataset_NhanDangTuRoiRac/` để dùng Dataset Explorer và toàn bộ kiểm thử. Xem [kiểm tra tích hợp Git](docs/GIT_INTEGRATION.md).
+| Thông tin | Nội dung |
+|---|---|
+| Học phần | Xử lý tiếng nói |
+| Phạm vi | Bài 4 – nhận dạng tiếng nói rời rạc |
+| Người thực hiện | Phạm Bá Thành |
+| GitHub | [Thanhpham0715](https://github.com/Thanhpham0715) |
 
-Nhận dạng từ rời rạc độc lập người nói bằng MFCC 39 chiều và một mô hình GMM-HMM cho mỗi lớp. Class order cố định từ VC001 đến VC052. CLI chạy trên Windows và dùng được ngoại tuyến sau khi cài dependencies.
+## 1. Giới thiệu
 
-## Môi trường và dữ liệu
+SpeechLab-BT4 là chương trình nhận dạng 52 từ tiếng Việt rời rạc, độc lập người nói. Hệ thống trích xuất MFCC 39 chiều và dùng một mô hình GMM-HMM cho mỗi từ. Chương trình hỗ trợ khảo sát mô hình, phân tích tín hiệu, nhận dạng WAV và đánh giá một bộ dữ liệu mới ngoại tuyến.
 
-Chạy lệnh từ thư mục chứa `pyproject.toml`. Môi trường đã xác minh dùng Python 3.14.0 trên Windows x64.
+Project này chỉ triển khai BT4. Mã nguồn và kết quả BT1–BT3 không thuộc phạm vi của thư mục này.
+
+## 2. Phương pháp
+
+- Dữ liệu huấn luyện được tổ chức theo 20 speaker A–T và 52 lớp từ, đối chiếu nhãn với `TextLabels`.
+- Đặc trưng gồm 12 MFCC tĩnh cùng log-energy, delta và delta-delta; mỗi frame có 39 chiều.
+- Mỗi lớp có một GMM-HMM left-to-right với diagonal covariance. Điểm nhận dạng là log-likelihood Forward; Viterbi dùng để truy vết chuỗi trạng thái.
+- Số trạng thái và số mixture được chọn bằng validation/CV theo speaker. Scaler được fit riêng trên phần train của từng fold.
+- Mô hình tối ưu được huấn luyện lại trên tập train và lưu trong bundle để dùng khi suy luận.
+
+Đặc tả chi tiết nằm trong [yêu cầu](docs/REQUIREMENTS.md), [mô tả thuật toán](docs/ALGORITHM.md) và [sơ đồ kiến trúc](docs/ARCHITECTURE.md).
+
+## 3. Kết quả đã ghi nhận
+
+| Phép đánh giá | Kết quả | Ghi chú |
+|---|---:|---|
+| 5-fold speaker-wise CV | 839/1.040 · 80,67% | Dùng các fold này để lựa chọn pipeline và cấu hình; đây không phải independent test. |
+| Rehearsal A–D | 204/208 · 98,08% | Kết quả diễn tập với bundle rehearsal; không phải official test. |
+
+Tập kiểm thử chính thức do giảng viên cung cấp chưa có trong repository, vì vậy chưa có official test accuracy. Chi tiết các fold, baseline, giới hạn và phân tích nằm trong [MODEL_SELECTION_FINAL.md](docs/MODEL_SELECTION_FINAL.md), [MODEL_EVALUATION.md](docs/MODEL_EVALUATION.md) và [ERROR_ANALYSIS.md](docs/ERROR_ANALYSIS.md).
+
+## 4. Cấu trúc project
+
+```text
+SpeechLab-BT4/
+├── app.py
+├── configs/                 # Cấu hình, nhãn và compatibility profile
+├── artifacts/models/        # Bốn bundle GMM-HMM đã lưu
+├── data/                    # Dataset cục bộ; WAV không được phân phối trong repo
+├── docs/                    # Đặc tả, hướng dẫn và báo cáo kỹ thuật
+├── references/              # Danh mục tài liệu tham khảo
+├── results/                 # Bằng chứng thực nghiệm và biểu đồ đã tạo
+├── src/speechlab/           # Audio, đặc trưng, mô hình, CLI và giao diện
+└── tests/                   # Kiểm thử project
+```
+
+Các bundle `bt4-final`, `bt4-rehearsal`, `bt4-optimized` và `bt4-optimized-rehearsal` đã được lưu sẵn. Không cần huấn luyện lại để nhận dạng. WAV huấn luyện, `TextLabels.docx` gốc và một số tài liệu được giữ ngoài repository; chỉ chép vào thư mục cục bộ khi có quyền sử dụng.
+
+## 5. Cài đặt
+
+Môi trường đã xác minh của project là Python 3.14.0 trên Windows x64. Cài các gói trước khi cần chạy ngoại tuyến:
 
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements-win-py314.txt
 .\.venv\Scripts\python.exe -m pip install --no-build-isolation --no-deps -e .
 .\.venv\Scripts\python.exe -m pip check
-.\.venv\Scripts\python.exe -m pytest
 ```
 
-Cài xong trước buổi thi. Khi môi trường hiện hành không có wheel tương thích cho hmmlearn 0.3.3, pip cần công cụ build C++ tương ứng để cài package. Môi trường được kiểm tra trong workspace này dùng bản hmmlearn 0.3.3 cp314 đã có trên máy và không cần tải gói khi chạy CLI.
-
-WAV train và `TextLabels.docx` nằm trong `data/Dataset_NhanDangTuRoiRac/`. `configs/bt4.yaml` đặt thông số trích đặc trưng, lưới siêu tham số và cách chia speaker.
-
-## Audit, validation và huấn luyện lại
+Các lệnh sau chạy từ thư mục có `pyproject.toml`:
 
 ```powershell
 $pythonBt4 = ".\.venv\Scripts\python.exe"
-& $pythonBt4 -m speechlab.cli audit --output results/audit
-& $pythonBt4 -m speechlab.cli features --output results/features
-& $pythonBt4 -m speechlab.cli smoke --subset --output results/smoke-subset
-& $pythonBt4 -m speechlab.cli smoke --output results/smoke-full
-& $pythonBt4 -m speechlab.cli search --protocol holdout --run-id validation01
-& $pythonBt4 -m speechlab.cli retrain --search-run validation01 --model-id final02
+& $pythonBt4 -m pytest
+& $pythonBt4 -m speechlab.cli predict --model artifacts/models/bt4-optimized --wav "path\to\sample.wav" --top 5
+& $pythonBt4 -m streamlit run app.py --server.address 127.0.0.1 --server.headless true --browser.gatherUsageStats false
 ```
 
-`--protocol holdout` giữ A–D để validation và dùng E–T để fit scaler và mô hình trong quá trình tìm kiếm. `--protocol cv` chạy đủ năm fold theo config. Dùng `--resume` với cùng `--run-id`, protocol, cấu hình và dữ liệu để dùng lại các fold đã hoàn tất. Chọn ID mới cho run mới.
+`predict` chỉ trả dự đoán từ tín hiệu WAV; nhãn trong tên file chỉ được dùng bởi lệnh đánh giá. Bundle và runtime compatibility phải còn nguyên để dùng chế độ thi.
 
-Kết quả thực nghiệm đã chạy trên workspace được ghi tại [docs/RESULTS_BT4.md](docs/RESULTS_BT4.md). Bundle `artifacts/models/bt4-final/` chứa 52 mô hình, scaler, nhãn, cấu hình đã cố định và lịch sử EM. Giữ nguyên cả thư mục bundle khi chuyển máy. Mô hình dùng file NPZ số, nạp với `allow_pickle=False`.
+## 6. Đánh giá bộ WAV mới
 
-## Kiểm thử tại buổi thi
-
-Đặt WAV mới của giảng viên trong `data/test_official/` rồi chạy các lệnh dưới đây từ môi trường đã cài. Runner đọc bundle và sử dụng cùng preprocessing, MFCC và scaler của train.
+Đặt dữ liệu tại `data/test_official/`, hoặc truyền đường dẫn thư mục phù hợp. Khi tên file không theo quy ước nhãn, cung cấp manifest có các cột `relative_path,speaker_id,class_id`.
 
 ```powershell
-& $pythonBt4 -m speechlab.cli predict --model artifacts/models/bt4-final --wav "data/test_official/X/X01.wav" --top 5
-& $pythonBt4 -m speechlab.cli evaluate --model artifacts/models/bt4-final --test-dir data/test_official --run-id exam01
+$pythonBt4 = ".\.venv\Scripts\python.exe"
+& $pythonBt4 -m speechlab.cli evaluate --model artifacts/models/bt4-optimized --test-dir data/test_official --run-id exam01
 & $pythonBt4 -m speechlab.cli export --run-id exam01
 ```
 
-Tên tệp chuẩn như `X01.wav` cung cấp nhãn đúng cho phép đánh giá. Với tên khác chuẩn, thêm `--manifest labels-test.csv` có cột `relative_path,speaker_id,class_id` và một hàng cho mỗi WAV. Dùng `--unlabelled` khi chưa có nhãn đúng. Khi tệp lỗi hoặc hash trùng với WAV train, runner ghi lỗi cạnh dự đoán và trả mã thoát khác 0. Mã speaker trùng được ghi riêng vì mã có thể được dùng lại cho người khác.
+Nếu chưa có ground truth, dùng chế độ `--unlabelled`; accuracy khi đó không được tính. Runner xuất bảng dự đoán, scores, metrics, confusion matrix và tối đa năm đường Viterbi với seed cố định. Xem [EXAM_RUNBOOK.md](docs/EXAM_RUNBOOK.md) để biết quy trình Exam Mode, rehearsal và kiểm tra file lỗi. Không dùng official test để chọn mô hình.
 
-CLI xuất `predictions.csv`, `scores.csv`, `metrics.json`, ma trận nhầm lẫn 52×52 và tối đa năm cặp CSV/PNG Viterbi với seed cố định 42. Điểm nhận dạng là log-likelihood Forward. Giải nén ZIP kết quả và mở `index.html` để xem báo cáo ngoại tuyến.
+## 7. Tài liệu và kiểm tra nghiệm thu
 
-## Phân tích và diễn tập
+- [Yêu cầu giảng viên](docs/REQUIREMENTS.md) · [Đối chiếu yêu cầu](docs/REQUIREMENTS_TRACEABILITY.md)
+- [Trạng thái project](docs/PROJECT_STATUS.md) · [Kết quả mô hình](docs/MODEL_EVALUATION.md)
+- [Audit kỹ thuật](docs/TECHNICAL_AUDIT.md) · [Phân tích lỗi](docs/ERROR_ANALYSIS.md)
+- [Hướng dẫn giao diện](docs/UI_GUIDE.md) · [Hướng dẫn buổi thi](docs/EXAM_RUNBOOK.md)
+- [Tài liệu tham khảo](references/README.md)
 
-```powershell
-& $pythonBt4 -m speechlab.cli analyze --model artifacts/models/bt4-final --run-id analysis01
-& $pythonBt4 -m speechlab.cli evaluate --model artifacts/models/bt4-rehearsal --test-dir data/validation-A-D --split validation --run-id rehearsal02
-& $pythonBt4 -m speechlab.cli export --run-id bt4-rehearsal-final --analysis-run bt4-inspection --search-run bt4-validation --features-run features-final --archive results/rehearsal-review.zip
-```
-
-Bundle diễn tập `bt4-rehearsal` dùng 832 WAV của E–T. Để tạo lại, dùng `retrain --rehearsal` với run đã chọn và sao chép bốn thư mục A–D vào thư mục validation riêng. Gói báo cáo đã tạo là `results/bt4-rehearsal-final.zip`. Nó có bảng chọn mô hình, MFCC, EM, PCA, bộ chọn biểu đồ GMM theo lớp, ma trận nhầm lẫn và bảng dự đoán có bộ lọc.
-
-## Đặc tả
-
-[Cây thư mục, bản đồ di chuyển và kiểm tra sau refactor](docs/PROJECT_LAYOUT.md).
-
-M6 bổ sung [audit kỹ thuật](docs/TECHNICAL_AUDIT.md), [kết quả 5-fold](docs/MODEL_EVALUATION.md), [phân tích lỗi](docs/ERROR_ANALYSIS.md) và [hướng dẫn diễn tập, Streamlit và chạy thi](docs/EXAM_RUNBOOK.md).
-
-[Đề và tài liệu gốc](references/README.md) · [Yêu cầu](docs/REQUIREMENTS.md) · [Thuật toán](docs/ALGORITHM.md) · [Kế hoạch](docs/PLAN.md) · [Nghiệm thu](docs/ACCEPTANCE.md).
+Chạy `pytest` để kiểm tra phần mềm sau khi cài đặt. Kiểm thử đạt không thay thế cho đánh giá trên bộ official test của giảng viên.
