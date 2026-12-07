@@ -5,6 +5,7 @@ from typing import Any
 
 import matplotlib.pyplot as plt
 import numpy as np
+from matplotlib.patches import Patch
 
 
 def plot_mfcc_means(
@@ -72,6 +73,7 @@ def plot_kmeans_confusion_matrix(
     n_clusters: int,
     path: Path,
 ) -> None:
+    correct_ties, error_row_ties = _confusion_matrix_highlight_indices(matrix)
     figure, axis = plt.subplots(figsize=(6.5, 5.5), constrained_layout=True)
     image = axis.imshow(matrix, cmap="Blues")
     figure.colorbar(image, ax=axis, label="Number of files")
@@ -85,28 +87,24 @@ def plot_kmeans_confusion_matrix(
         yticklabels=labels,
     )
 
-    diagonal = np.diag(matrix)
-    if diagonal.size and diagonal.max() > 0:
-        for index in np.flatnonzero(diagonal == diagonal.max()):
-            axis.add_patch(
-                plt.Rectangle(
-                    (index - 0.5, index - 0.5),
-                    1,
-                    1,
-                    fill=False,
-                    edgecolor="#e76f51",
-                    linewidth=2.5,
-                )
+    for index in correct_ties:
+        axis.add_patch(
+            plt.Rectangle(
+                (index - 0.5, index - 0.5),
+                1,
+                1,
+                fill=False,
+                edgecolor="#2a9d8f",
+                linewidth=2.5,
             )
+        )
 
-    off_diagonal = matrix.copy()
-    np.fill_diagonal(off_diagonal, 0)
-    if off_diagonal.max() > 0:
-        for row, column in np.argwhere(off_diagonal == off_diagonal.max()):
+    if error_row_ties:
+        for row in error_row_ties:
             axis.add_patch(
                 plt.Rectangle(
-                    (column - 0.5, row - 0.5),
-                    1,
+                    (-0.5, row - 0.5),
+                    len(labels),
                     1,
                     fill=False,
                     edgecolor="#f4a261",
@@ -125,6 +123,28 @@ def plot_kmeans_confusion_matrix(
             fontweight="bold",
         )
 
+    legend_handles = []
+    if correct_ties:
+        legend_handles.append(
+            Patch(
+                edgecolor="#2a9d8f",
+                facecolor="none",
+                linewidth=2.5,
+                label="Most correctly recognized (ties)",
+            )
+        )
+    if error_row_ties:
+        legend_handles.append(
+            Patch(
+                edgecolor="#f4a261",
+                facecolor="none",
+                linewidth=2.5,
+                label="Most errors by true-label row (ties)",
+            )
+        )
+    if legend_handles:
+        axis.legend(handles=legend_handles, loc="upper left", bbox_to_anchor=(0, -0.12))
+
     text_threshold = matrix.max() / 2 if matrix.size else 0
     for row in range(matrix.shape[0]):
         for column in range(matrix.shape[1]):
@@ -142,3 +162,31 @@ def plot_kmeans_confusion_matrix(
     axis.tick_params(which="minor", bottom=False, left=False)
     figure.savefig(path, dpi=200)
     plt.close(figure)
+
+
+def _confusion_matrix_highlight_indices(
+    matrix: np.ndarray,
+) -> tuple[tuple[int, ...], tuple[int, ...]]:
+    matrix = np.asarray(matrix)
+    if matrix.ndim != 2 or matrix.shape[0] != matrix.shape[1]:
+        raise ValueError("Confusion matrix must be square")
+    if matrix.size == 0:
+        return (), ()
+
+    diagonal = np.diag(matrix)
+    correct_ties = (
+        tuple(int(index) for index in np.flatnonzero(diagonal == diagonal.max()))
+        if diagonal.max() > 0
+        else ()
+    )
+    row_errors = matrix.sum(axis=1) - diagonal
+    most_errors = int(row_errors.max())
+    error_row_ties = (
+        tuple(
+            int(index)
+            for index in np.flatnonzero(row_errors == most_errors)
+        )
+        if most_errors > 0
+        else ()
+    )
+    return correct_ties, error_row_ties

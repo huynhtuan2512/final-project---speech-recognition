@@ -168,9 +168,11 @@ Chạy từ thư mục gốc:
 python -m src.bai2
 ```
 
-Bài 2 đọc cấu hình phân đoạn và danh sách 21 speaker prototype từ metadata của run Bài 1 đã hoàn tất gần nhất; vì vậy hãy chạy Bài 1 trước nếu chưa có kết quả Bài 1. Bài 2 chỉ dùng 21 speaker này để tạo K-means, không dùng 7 speaker validation hoặc dữ liệu test để fit. Mỗi file được phân đoạn bằng cùng STE và lấy 1/3 giữa. Librosa trích xuất 13 MFCC theo frame 25 ms, shift 10 ms, cửa sổ Hamming và không padding tâm frame. Với mỗi nguyên âm, K-means được fit riêng cho K = 2, 3, 4, 5, `random_state=42` và `n_init=10`; nhận dạng dùng Euclidean đến toàn bộ tâm cụm.
+Bài 2 đọc ngưỡng STE và cấu hình phân đoạn từ metadata của run Bài 1 đã hoàn tất gần nhất; vì vậy hãy chạy Bài 1 trước nếu chưa có kết quả Bài 1. Bài 1 chọn ngưỡng từ phân bố STE của speaker train prototype và đánh giá các ngưỡng trên 7 speaker validation cũng thuộc train; metadata phải xác nhận `test_used_for_parameter_selection=false`. Bài 2 kiểm tra split metadata khớp đủ 28 speaker train hiện tại và kiểm tra không có speaker trùng giữa toàn bộ train và test. Sau khi cố định ngưỡng, Bài 2 dùng đủ 28 speaker train cho cả vector cơ bản và K-means.
 
-Mỗi lần chạy lưu vào thư mục mới `results/bai2/run_<timestamp>_<id>/`, gồm các model tâm cụm, dự đoán cho từng K, accuracy, confusion matrix, precision/recall/F1, đồ thị MFCC trung bình và đồ thị accuracy. Nếu một file test không phân đoạn hoặc trích xuất được, lỗi của file đó được ghi trong `metrics/test_errors.csv`; accuracy vẫn chia cho toàn bộ 70 file để không bỏ lỗi khỏi mẫu số. `n_mels=40` là cấu hình triển khai của chương trình, không được xem là thông số chính thức của đề nếu tài liệu môn học không quy định.
+Mỗi file được phân đoạn bằng cùng STE và lấy 1/3 giữa. Librosa trích xuất 13 MFCC theo frame 25 ms, shift 10 ms, cửa sổ Hamming và không padding tâm frame. Mô hình cơ bản tính mean frame cho từng speaker/nguyên âm, rồi lấy trung bình 28 vector speaker; kết quả được lưu trong `predictions/basic_mean_prototype.csv` và `metrics/basic_model_accuracy.csv`, còn đồ thị 5 vector nằm trong `figures/mfcc_mean_by_vowel.png`. Với mỗi nguyên âm, K-means dùng toàn bộ vector MFCC frame của cả 28 speaker, fit riêng cho K = 2, 3, 4, 5 với `random_state=42` và `n_init=10`; nhận dạng dùng Euclidean đến toàn bộ tâm cụm.
+
+Mỗi lần chạy lưu vào thư mục mới `results/bai2/run_<timestamp>_<id>/`, gồm model tâm cụm, dự đoán K-means theo từng K, accuracy của mô hình cơ bản và từng K, confusion matrix, precision/recall/F1, đồ thị MFCC trung bình và đồ thị accuracy. Confusion matrix tô các nguyên âm có số nhận đúng cao nhất và số lỗi cao nhất theo hàng; các trường hợp đồng hạng đều được đánh dấu. Nếu một file test không phân đoạn hoặc trích xuất được, lỗi của file đó được ghi trong `metrics/test_errors.csv`; accuracy vẫn chia cho toàn bộ 70 file để không bỏ lỗi khỏi mẫu số. `n_mels=40` là cấu hình triển khai của chương trình, không được xem là thông số chính thức của đề nếu tài liệu môn học không quy định.
 
 **Lưu ý phương pháp:** slide `Chapter6_SPEECH SIGNAL PROCESSING_NKDuy.pdf` hiện có ở thư mục gốc. Pipeline chọn STE threshold bằng accuracy của 7 speaker validation thuộc tập train; công cụ rà soát STE thủ công bên dưới vẫn độc lập và không thay đổi cấu hình pipeline. Tối ưu validation không đảm bảo accuracy test vượt 80%; kết quả test chỉ được báo cáo sau khi cấu hình đã khóa.
 
@@ -208,7 +210,7 @@ Kết quả baseline hiện có được giữ trong `results/bai1/`. Mỗi lầ
 
 ## 12. Kết quả thực nghiệm
 
-Khi chạy `python -m src.bai1`, các kết quả được ghi trong thư mục run riêng dưới `results/bai1/validated/`. Khi chạy `python -m src.bai2`, K-means được fit trên MFCC frame của 21 speaker train trước khi test được đọc; dự đoán, accuracy theo K, confusion matrix và biểu đồ được ghi trong thư mục run riêng dưới `results/bai2/`. Các số liệu được tính lại từ WAV khi chạy.
+Khi chạy `python -m src.bai1`, các kết quả được ghi trong thư mục run riêng dưới `results/bai1/validated/`. Khi chạy `python -m src.bai2`, vector cơ bản và K-means được fit trên MFCC frame của đủ 28 speaker train trước khi test được đọc; dự đoán, accuracy, confusion matrix và biểu đồ được ghi trong thư mục run riêng dưới `results/bai2/`. Các số liệu được tính lại từ WAV khi chạy.
 
 ## 13. Tài liệu tham khảo
 

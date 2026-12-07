@@ -11,9 +11,14 @@ import numpy as np
 
 matplotlib.use("Agg")
 
-from src.bai1 import LABELS, SEGMENTATION_METHOD
-from src.bai2 import _load_bai1_settings
+from src.bai1 import LABELS, SEGMENTATION_METHOD, PipelineConfig
+from src.bai2 import (
+    _basic_prediction_row,
+    _extract_training_frames,
+    _load_bai1_settings,
+)
 from src.common.bai2_visualization import (
+    _confusion_matrix_highlight_indices,
     plot_kmeans_accuracy,
     plot_kmeans_confusion_matrix,
     plot_mfcc_means,
@@ -125,10 +130,86 @@ class Bai2ComponentTests(unittest.TestCase):
         self.assertAlmostEqual(distance, np.sqrt(13) * 0.25)
         self.assertEqual(distance, distances[label])
 
-    def test_bai2_reuses_persisted_bai1_speaker_split_and_ste_settings(self):
+    def test_training_templates_average_speakers_equally_after_frame_means(self):
+        records = [
+            SimpleNamespace(
+                speaker_id=f"speaker-{speaker_index:02d}",
+                true_label=label,
+                stable_samples=np.asarray([speaker_index, label_index]),
+                sample_rate=16_000,
+                path=Path(f"speaker-{speaker_index:02d}") / f"{label}.wav",
+            )
+            for speaker_index in range(28)
+            for label_index, label in enumerate(LABELS)
+        ]
+
+        def fake_extract_mfcc_frames(samples, *_args):
+            speaker_index = int(samples[0])
+            frame_count = 1 if speaker_index == 0 else 2
+            return np.full((frame_count, 13), speaker_index, dtype=np.float64)
+
+        with patch(
+            "src.bai2.extract_mfcc_frames",
+            side_effect=fake_extract_mfcc_frames,
+        ):
+            frames_by_vowel, means_by_vowel, frame_counts = _extract_training_frames(
+                records,
+                PipelineConfig(project_root=Path(".")),
+            )
+
+        for label in LABELS:
+            self.assertEqual(frames_by_vowel[label].shape, (55, 13))
+            self.assertEqual(frame_counts[label], 55)
+            np.testing.assert_array_equal(
+                means_by_vowel[label],
+                np.full(13, 13.5),
+            )
+            self.assertNotAlmostEqual(
+                float(frames_by_vowel[label].mean()),
+                float(means_by_vowel[label][0]),
+            )
+
+    def test_basic_model_predicts_from_mean_of_28_speaker_templates(self):
+        record = SimpleNamespace(
+            speaker_id="test-speaker",
+            true_label="a",
+            path=Path("a.wav"),
+            sample_rate=16_000,
+            segment=SimpleNamespace(start_sample=400, end_sample=800),
+        )
+        means = {
+            label: np.full(13, index * 10.0)
+            for index, label in enumerate(LABELS)
+        }
+
+        row = _basic_prediction_row(record, np.zeros((4, 13)), means)
+
+        self.assertEqual(row["predicted_label"], "a")
+        self.assertTrue(row["is_correct"])
+        self.assertEqual(row["n_frames"], 4)
+
+    def test_confusion_highlights_tied_best_and_worst_rows(self):
+        matrix = np.diag([4, 4, 2, 2, 1])
+        matrix[1, 2] = 1
+        matrix[1, 3] = 1
+        matrix[2, 0] = 1
+        matrix[2, 4] = 1
+        matrix[3, 4] = 1
+
+        correct_ties, error_row_ties = _confusion_matrix_highlight_indices(matrix)
+
+        self.assertEqual(correct_ties, (0, 1))
+        self.assertEqual(error_row_ties, (1, 2))
+
+    def test_bai2_reuses_persisted_bai1_train_partition_and_ste_settings(self):
         prototype_speakers = [f"speaker-{index:02d}" for index in range(21)]
+        validation_speakers = [f"speaker-{index:02d}" for index in range(21, 28)]
         metadata = {
-            "dataset": {"sample_rate_hz": 16_000},
+            "dataset": {
+                "sample_rate_hz": 16_000,
+                "train_speakers": 28,
+                "train_wav_files": 140,
+            },
             "features": {
                 "fft_frame_length_ms": 25.0,
                 "fft_frame_shift_ms": 10.0,
@@ -137,6 +218,9 @@ class Bai2ComponentTests(unittest.TestCase):
             },
             "validation": {
                 "selected_threshold_ste": 0.027,
+                "selected_threshold_quantile": 0.76,
+                "selection_metric": "training-only validation accuracy",
+                "validation_speakers": validation_speakers,
                 "test_used_for_parameter_selection": False,
             },
             "segmentation": {
@@ -164,7 +248,7 @@ class Bai2ComponentTests(unittest.TestCase):
 
             config, speakers, source_run, _ = _load_bai1_settings(project_root)
 
-        self.assertEqual(speakers, tuple(prototype_speakers))
+        self.assertEqual(speakers, tuple(f"speaker-{index:02d}" for index in range(28)))
         self.assertEqual(source_run, "run_20261207_120000_test")
         self.assertEqual(config.expected_sample_rate, 16_000)
         self.assertEqual(config.segmentation_threshold_ste, 0.027)
