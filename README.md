@@ -16,7 +16,7 @@
 
 ## 1. Giới thiệu dự án
 
-Speech Recognition là dự án bài tập lớn học phần **Nhận dạng tiếng nói**, tập trung vào xử lý tín hiệu tiếng nói và nhận dạng nguyên âm, từ rời rạc. Dự án gồm bốn bài tập; cấu trúc thư mục và các tệp mã nguồn hiện đang được khởi tạo. Chưa có thuật toán hoặc chức năng nhận dạng được triển khai.
+Speech Recognition là dự án bài tập lớn học phần **Nhận dạng tiếng nói**, tập trung vào xử lý tín hiệu tiếng nói và nhận dạng nguyên âm, từ rời rạc. Dự án gồm bốn bài tập; Bài 1 đã có pipeline nhận dạng nguyên âm bằng FFT đầy đủ và so khớp Euclidean.
 
 ## 2. Mục tiêu thực hiện
 
@@ -58,7 +58,7 @@ Speech Recognition là dự án bài tập lớn học phần **Nhận dạng ti
 - Dùng tập huấn luyện để thiết lập và hiệu chỉnh siêu tham số.
 - Chuẩn bị khả năng nạp tập kiểm thử mới do giảng viên cung cấp; đánh giá độ chính xác và ma trận nhầm lẫn.
 
-> Các nội dung trên mô tả phạm vi dự kiến theo đề bài, không phải chức năng đã được cài đặt. Chi tiết triển khai đang chuẩn bị.
+> Bài 1 đã được triển khai theo mô tả trên. Bài 2–4 hiện vẫn là phạm vi dự kiến, chưa được triển khai.
 
 ## 4. Danh sách thành viên và phân công công việc
 
@@ -72,7 +72,7 @@ GitHub ID của Châu Văn Thành Đạt và Phạm Bá Thành: **[Cập nhật 
 
 ## 5. Thông tin bộ dữ liệu
 
-Dự án dành các thư mục `datasets/vowels/` cho dữ liệu nguyên âm và `datasets/isolated_words/` cho dữ liệu từ rời rạc; mỗi bộ dữ liệu có thư mục `train/` và `test/`. Nguồn, định dạng, quy tắc đặt tên và dữ liệu cụ thể sẽ được cập nhật theo đề bài và bộ dữ liệu được cung cấp. Hiện chưa có dữ liệu nào trong dự án.
+Dữ liệu nguyên âm nằm trong `datasets/vowels/`. Hiện tại tập huấn luyện `NguyenAmHuanLuyen-16k` có 28 người nói/140 WAV và tập kiểm thử `NguyenAmKiemThu-16k` có 14 người nói/70 WAV. Các file là mono, 16.000 Hz; chương trình vẫn tự kiểm tra cấu trúc, nhãn và sampling rate mỗi lần chạy. Không đưa dữ liệu WAV lên Git.
 
 ## 6. Phương pháp thực hiện từng bài
 
@@ -83,7 +83,7 @@ Dự án dành các thư mục `datasets/vowels/` cho dữ liệu nguyên âm v�
 | 3 | MFCC 13/26/39 chiều; GMM-HMM theo từng nguyên âm; khảo sát 3/4/5 trạng thái và 1/2/3 Gaussian mixture; EM/Baum-Welch, Forward và Viterbi. |
 | 4 | MFCC 39 chiều; GMM-HMM cho 52 từ; khảo sát 1–3 Gaussian mixture và lựa chọn số trạng thái theo cấu trúc, số âm vị của từ. |
 
-Các phương pháp trên chưa được triển khai. Quy trình đánh giá dự kiến cho từng bài gồm độ chính xác và ma trận nhầm lẫn.
+Bài 1 đã triển khai FFT và Euclidean; các phương pháp Bài 2–4 chưa được triển khai. Các bài dùng tập test riêng và báo accuracy/confusion matrix khi có chương trình tương ứng.
 
 ## 7. Cấu trúc thư mục dự án
 
@@ -135,7 +135,7 @@ Các thư mục Python có thể chứa `__init__.py` rỗng để tổ chức p
 - Python.
 - `numpy`, `scipy`, `librosa`, `matplotlib`, `scikit-learn`, `pandas`, `soundfile`.
 
-Danh sách trên chỉ là các thư viện dự kiến; chưa có thư viện nào được cài đặt từ dự án này.
+Bài 1 sử dụng `numpy`, `scipy`, `matplotlib` và `soundfile`; các thư viện khác trong danh sách được khai báo cho những phần còn lại của dự án.
 
 ## 9. Hướng dẫn cài đặt môi trường
 
@@ -147,28 +147,56 @@ py -m venv .venv
 python -m pip install -r requirements.txt
 ```
 
-Đây là hướng dẫn cho giai đoạn triển khai sau này; các lệnh cài đặt chưa được chạy trong bước khởi tạo này.
+Các thư viện FFT, đọc âm thanh và trực quan hóa cần thiết đã được khai báo trong `requirements.txt`.
 
 ## 10. Hướng dẫn sử dụng và chạy chương trình
 
-Hiện tại các tệp `.py` đều rỗng, vì vậy chưa có chương trình để chạy. Sau khi các bài được triển khai, dự kiến có thể chạy từng bài từ thư mục gốc bằng các lệnh:
+Chạy Bài 1 từ thư mục gốc:
 
 ```powershell
-python src\bai1.py
+python -m src.bai1
+```
+
+Pipeline Bài 1 giữ nguyên split dữ liệu 28 speaker/140 WAV train và 14 speaker/70 WAV test. Bên trong train, `GroupShuffleSplit` seed 42 cố định 21 speaker tạo prototype và 7 speaker validation; danh sách được lưu trong `speaker_split.csv`. Phân đoạn dùng STE tuyến tính theo frame 25 ms/400 mẫu, khoảng lặng ngắn hơn 300 ms bên trong speech được nối. Trên 21 speaker prototype, chương trình tạo 25 candidate T từ quantile STE; validation so sánh T kết hợp với phổ FFT gốc hoặc chuẩn hóa L1 theo frame. Chọn cặp normalization/T có accuracy validation trung bình cao nhất trên ba NFFT, rồi chọn NFFT trên cùng validation; không dùng test hoặc Otsu để chọn tham số. Chỉ sau khi khóa cấu hình chương trình mới đọc và đánh giá test; prototype cuối dùng đủ 21 speaker, mỗi người đủ 5 nguyên âm. Mỗi lần chạy tạo thư mục `run_<timestamp>` mới trong `results/bai1/validated/`, không ghi đè baseline hay kết quả cũ.
+
+**Lưu ý phương pháp:** slide `Chapter6_SPEECH SIGNAL PROCESSING_NKDuy.pdf` hiện có ở thư mục gốc. Pipeline chọn STE threshold bằng accuracy của 7 speaker validation thuộc tập train; công cụ rà soát STE thủ công bên dưới vẫn độc lập và không thay đổi cấu hình pipeline. Tối ưu validation không đảm bảo accuracy test vượt 80%; kết quả test chỉ được báo cáo sau khi cấu hình đã khóa.
+
+### Rà soát ngưỡng STE bằng đánh dấu thủ công
+
+Chạy từ thư mục gốc trong PowerShell:
+
+```powershell
+python -m src.ste_manual_tool
+```
+
+Nếu Matplotlib không mở được cửa sổ tương tác, chọn backend Tk trước khi chạy:
+
+```powershell
+$env:MPLBACKEND = "TkAgg"
+python -m src.ste_manual_tool
+```
+
+Ở từng fold GroupKFold (seed 42), nhập các WAV đại diện bằng cặp `speaker/nguyên_âm`, phân cách bằng dấu phẩy, ví dụ `01MDA/a, 08MLD/e, 30FTN/u`. Danh sách chỉ gồm speaker thuộc phần train của fold; speaker validation bị loại khỏi lựa chọn. Trên biểu đồ, nhấn `s` rồi kéo chuột trên đồ thị STE để đánh dấu Silence; nhấn `p` rồi kéo để đánh dấu Speech. Nhấn `u` để hoàn tác vùng gần nhất, `Enter` để chuyển sang WAV tiếp theo. Các vùng phải rời nhau và chọn được ít nhất một frame hoàn chỉnh. Công cụ này chỉ hỗ trợ xem/đánh dấu thủ công, không tự chọn T và không chạy phân loại.
+
+STE là tổng bình phương mẫu trên frame 25 ms (400 mẫu tại 16 kHz), không log, không overlap và không padding phần dư cuối. Công cụ không đọc WAV validation/test, không tự phân loại, không dùng Otsu và không chọn T cuối cùng. `threshold_review.csv` chỉ đề xuất khoảng quan sát được `[max(Silence), min(Speech))` khi hai nhóm đã đánh dấu không chồng lấn; nếu thiếu một nhóm hoặc có chồng lấn, sẽ báo không có khoảng tách rõ.
+
+Mỗi lần chạy tạo thư mục mới trong `results/bai1/validated/ste_manual_review_<timestamp>_<id>/` (hoặc dùng `--output-dir` cho thư mục chưa tồn tại). Các file chính gồm `manifest.json`, `manual_segments.csv`, `ste_group_summary.csv`, `ste_distribution.csv`, `threshold_review.csv` và các biểu đồ waveform/STE, histogram theo fold. Kết quả baseline và các run trước không bị ghi đè.
+
+Các bài còn lại có thể chạy từ thư mục gốc bằng:
+
+```powershell
 python src\bai2.py
 python src\bai3.py
 python src\bai4.py
 ```
 
-Các lệnh trên chỉ là vị trí chạy dự kiến, chưa thể thực thi chức năng ở trạng thái hiện tại. Cách cung cấp dữ liệu và các tham số chạy sẽ được cập nhật khi có thiết kế triển khai.
-
 ## 11. Cấu trúc lưu trữ kết quả
 
-Kết quả dự kiến được tách theo bài trong `results/bai1/`, `results/bai2/`, `results/bai3/` và `results/bai4/`. Hình và bảng phục vụ lưu trữ kết quả có thể được đặt trong `reports/figures/` và `reports/tables/`. Hiện chưa có kết quả hoặc dữ liệu trung gian nào được tạo.
+Kết quả baseline hiện có được giữ trong `results/bai1/`. Mỗi lần chạy Bài 1 lưu riêng trong `results/bai1/validated/`, gồm danh sách speaker split, threshold/NFFT validation, bảng dự đoán từng file test, accuracy theo NFFT, confusion matrix, precision/recall/F1, vector mẫu, PCA, STE/waveform và spectrogram. Các thư mục `results/bai2/`, `results/bai3/` và `results/bai4/` dành cho kết quả các bài còn lại.
 
 ## 12. Kết quả thực nghiệm
 
-**Trạng thái: Chưa thực hiện.** Chưa có kết quả thực nghiệm, độ chính xác hoặc ma trận nhầm lẫn để báo cáo. Mục này sẽ được cập nhật sau khi có dữ liệu và hoàn thành các bài tập.
+Khi chạy `python -m src.bai1`, validation scores/selection, accuracy theo NFFT, precision/recall/F1, confusion matrix của NFFT có test accuracy cao nhất, danh sách nhận dạng sai, khoảng phân đoạn, số frame, model và hình chẩn đoán mới được ghi trong thư mục run riêng dưới `results/bai1/validated/`. PCA chỉ minh họa đặc trưng train, không tham gia nhận dạng. Các số liệu được tính lại từ WAV khi chạy.
 
 ## 13. Tài liệu tham khảo
 
