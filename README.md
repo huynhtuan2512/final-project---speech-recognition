@@ -16,13 +16,14 @@
 
 ## 1. Giới thiệu dự án
 
-Speech Recognition là dự án bài tập lớn học phần **Nhận dạng tiếng nói**, tập trung vào xử lý tín hiệu tiếng nói và nhận dạng nguyên âm, từ rời rạc. Dự án gồm bốn bài tập; Bài 1 đã có pipeline nhận dạng nguyên âm bằng FFT đầy đủ và so khớp Euclidean.
+Speech Recognition là dự án bài tập lớn học phần **Nhận dạng tiếng nói**, tập trung vào xử lý tín hiệu tiếng nói và nhận dạng nguyên âm, từ rời rạc. Bài 1 dùng FFT và Euclidean; Bài 2 mở rộng nhận dạng nguyên âm bằng MFCC, K-means và Euclidean.
 
 ## 2. Mục tiêu thực hiện
 
 - Tổ chức mã nguồn theo các phần dùng chung, trích xuất đặc trưng và mô hình.
 - Chuẩn bị cấu trúc lưu dữ liệu, kết quả và tài liệu cho bốn bài tập.
-- Dự kiến khảo sát FFT, MFCC, K-means và GMM-HMM theo yêu cầu từng bài.
+- Triển khai FFT/Euclidean cho Bài 1 và MFCC/K-means/Euclidean cho Bài 2.
+- Dự kiến triển khai GMM-HMM cho Bài 3 và Bài 4.
 - Đánh giá các cấu hình bằng độ chính xác và ma trận nhầm lẫn khi phần triển khai được thực hiện.
 
 ## 3. Phạm vi và nội dung 4 bài tập
@@ -58,7 +59,7 @@ Speech Recognition là dự án bài tập lớn học phần **Nhận dạng ti
 - Dùng tập huấn luyện để thiết lập và hiệu chỉnh siêu tham số.
 - Chuẩn bị khả năng nạp tập kiểm thử mới do giảng viên cung cấp; đánh giá độ chính xác và ma trận nhầm lẫn.
 
-> Bài 1 đã được triển khai theo mô tả trên. Bài 2–4 hiện vẫn là phạm vi dự kiến, chưa được triển khai.
+> Bài 1 và Bài 2 đã được triển khai. Bài 3–4 hiện vẫn là phạm vi dự kiến.
 
 ## 4. Danh sách thành viên và phân công công việc
 
@@ -83,7 +84,7 @@ Dữ liệu nguyên âm nằm trong `datasets/vowels/`. Hiện tại tập huấ
 | 3 | MFCC 13/26/39 chiều; GMM-HMM theo từng nguyên âm; khảo sát 3/4/5 trạng thái và 1/2/3 Gaussian mixture; EM/Baum-Welch, Forward và Viterbi. |
 | 4 | MFCC 39 chiều; GMM-HMM cho 52 từ; khảo sát 1–3 Gaussian mixture và lựa chọn số trạng thái theo cấu trúc, số âm vị của từ. |
 
-Bài 1 đã triển khai FFT và Euclidean; các phương pháp Bài 2–4 chưa được triển khai. Các bài dùng tập test riêng và báo accuracy/confusion matrix khi có chương trình tương ứng.
+Bài 1 dùng FFT và Euclidean. Bài 2 dùng MFCC 13 chiều, K-means riêng cho từng nguyên âm và Euclidean đến các tâm cụm. Bài 3–4 chưa được triển khai.
 
 ## 7. Cấu trúc thư mục dự án
 
@@ -135,19 +136,19 @@ Các thư mục Python có thể chứa `__init__.py` rỗng để tổ chức p
 - Python.
 - `numpy`, `scipy`, `librosa`, `matplotlib`, `scikit-learn`, `pandas`, `soundfile`.
 
-Bài 1 sử dụng `numpy`, `scipy`, `matplotlib` và `soundfile`; các thư viện khác trong danh sách được khai báo cho những phần còn lại của dự án.
+Bài 1 sử dụng `numpy`, `scipy`, `matplotlib` và `soundfile`. Bài 2 sử dụng `librosa` để trích xuất MFCC và `scikit-learn` để chạy K-means.
 
 ## 9. Hướng dẫn cài đặt môi trường
 
-Sau khi có Python phù hợp trên máy, có thể tạo môi trường ảo và cài các thư viện dự kiến như sau:
+Môi trường đã kiểm thử với Python 3.11.9. Các phiên bản thư viện tương thích đã chạy thành công được pin trong `requirements.txt`; tạo môi trường ảo sạch và cài như sau:
 
 ```powershell
-py -m venv .venv
+py -3.11 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
 ```
 
-Các thư viện FFT, đọc âm thanh và trực quan hóa cần thiết đã được khai báo trong `requirements.txt`.
+Không dùng Python hệ thống nếu chưa cài các dependency của project. Nếu Windows Application Control vẫn chặn DLL native `soxr_ext` trong môi trường được quản trị, không tắt/chỉnh chính sách; chạy cùng môi trường dependency trên máy Linux hoặc Google Colab được cho phép.
 
 ## 10. Hướng dẫn sử dụng và chạy chương trình
 
@@ -158,6 +159,18 @@ python -m src.bai1
 ```
 
 Pipeline Bài 1 giữ nguyên split dữ liệu 28 speaker/140 WAV train và 14 speaker/70 WAV test. Bên trong train, `GroupShuffleSplit` seed 42 cố định 21 speaker tạo prototype và 7 speaker validation; danh sách được lưu trong `speaker_split.csv`. Phân đoạn dùng STE tuyến tính theo frame 25 ms/400 mẫu, khoảng lặng ngắn hơn 300 ms bên trong speech được nối. Trên 21 speaker prototype, chương trình tạo 25 candidate T từ quantile STE; validation so sánh T kết hợp với phổ FFT gốc hoặc chuẩn hóa L1 theo frame. Chọn cặp normalization/T có accuracy validation trung bình cao nhất trên ba NFFT, rồi chọn NFFT trên cùng validation; không dùng test hoặc Otsu để chọn tham số. Chỉ sau khi khóa cấu hình chương trình mới đọc và đánh giá test; prototype cuối dùng đủ 21 speaker, mỗi người đủ 5 nguyên âm. Mỗi lần chạy tạo thư mục `run_<timestamp>` mới trong `results/bai1/validated/`, không ghi đè baseline hay kết quả cũ.
+
+### Chạy Bài 2 – MFCC + K-means
+
+Chạy từ thư mục gốc:
+
+```powershell
+python -m src.bai2
+```
+
+Bài 2 đọc cấu hình phân đoạn và danh sách 21 speaker prototype từ metadata của run Bài 1 đã hoàn tất gần nhất; vì vậy hãy chạy Bài 1 trước nếu chưa có kết quả Bài 1. Bài 2 chỉ dùng 21 speaker này để tạo K-means, không dùng 7 speaker validation hoặc dữ liệu test để fit. Mỗi file được phân đoạn bằng cùng STE và lấy 1/3 giữa. Librosa trích xuất 13 MFCC theo frame 25 ms, shift 10 ms, cửa sổ Hamming và không padding tâm frame. Với mỗi nguyên âm, K-means được fit riêng cho K = 2, 3, 4, 5, `random_state=42` và `n_init=10`; nhận dạng dùng Euclidean đến toàn bộ tâm cụm.
+
+Mỗi lần chạy lưu vào thư mục mới `results/bai2/run_<timestamp>_<id>/`, gồm các model tâm cụm, dự đoán cho từng K, accuracy, confusion matrix, precision/recall/F1, đồ thị MFCC trung bình và đồ thị accuracy. Nếu một file test không phân đoạn hoặc trích xuất được, lỗi của file đó được ghi trong `metrics/test_errors.csv`; accuracy vẫn chia cho toàn bộ 70 file để không bỏ lỗi khỏi mẫu số. `n_mels=40` là cấu hình triển khai của chương trình, không được xem là thông số chính thức của đề nếu tài liệu môn học không quy định.
 
 **Lưu ý phương pháp:** slide `Chapter6_SPEECH SIGNAL PROCESSING_NKDuy.pdf` hiện có ở thư mục gốc. Pipeline chọn STE threshold bằng accuracy của 7 speaker validation thuộc tập train; công cụ rà soát STE thủ công bên dưới vẫn độc lập và không thay đổi cấu hình pipeline. Tối ưu validation không đảm bảo accuracy test vượt 80%; kết quả test chỉ được báo cáo sau khi cấu hình đã khóa.
 
@@ -182,21 +195,20 @@ STE là tổng bình phương mẫu trên frame 25 ms (400 mẫu tại 16 kHz), 
 
 Mỗi lần chạy tạo thư mục mới trong `results/bai1/validated/ste_manual_review_<timestamp>_<id>/` (hoặc dùng `--output-dir` cho thư mục chưa tồn tại). Các file chính gồm `manifest.json`, `manual_segments.csv`, `ste_group_summary.csv`, `ste_distribution.csv`, `threshold_review.csv` và các biểu đồ waveform/STE, histogram theo fold. Kết quả baseline và các run trước không bị ghi đè.
 
-Các bài còn lại có thể chạy từ thư mục gốc bằng:
+Các bài còn lại chưa được triển khai; ví dụ Bài 3 và Bài 4:
 
 ```powershell
-python src\bai2.py
 python src\bai3.py
 python src\bai4.py
 ```
 
 ## 11. Cấu trúc lưu trữ kết quả
 
-Kết quả baseline hiện có được giữ trong `results/bai1/`. Mỗi lần chạy Bài 1 lưu riêng trong `results/bai1/validated/`, gồm danh sách speaker split, threshold/NFFT validation, bảng dự đoán từng file test, accuracy theo NFFT, confusion matrix, precision/recall/F1, vector mẫu, PCA, STE/waveform và spectrogram. Các thư mục `results/bai2/`, `results/bai3/` và `results/bai4/` dành cho kết quả các bài còn lại.
+Kết quả baseline hiện có được giữ trong `results/bai1/`. Mỗi lần chạy Bài 1 lưu riêng trong `results/bai1/validated/`; mỗi lần chạy Bài 2 lưu riêng trong `results/bai2/`. Các thư mục `results/bai3/` và `results/bai4/` dành cho kết quả các bài còn lại.
 
 ## 12. Kết quả thực nghiệm
 
-Khi chạy `python -m src.bai1`, validation scores/selection, accuracy theo NFFT, precision/recall/F1, confusion matrix của NFFT có test accuracy cao nhất, danh sách nhận dạng sai, khoảng phân đoạn, số frame, model và hình chẩn đoán mới được ghi trong thư mục run riêng dưới `results/bai1/validated/`. PCA chỉ minh họa đặc trưng train, không tham gia nhận dạng. Các số liệu được tính lại từ WAV khi chạy.
+Khi chạy `python -m src.bai1`, các kết quả được ghi trong thư mục run riêng dưới `results/bai1/validated/`. Khi chạy `python -m src.bai2`, K-means được fit trên MFCC frame của 21 speaker train trước khi test được đọc; dự đoán, accuracy theo K, confusion matrix và biểu đồ được ghi trong thư mục run riêng dưới `results/bai2/`. Các số liệu được tính lại từ WAV khi chạy.
 
 ## 13. Tài liệu tham khảo
 
