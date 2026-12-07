@@ -7,18 +7,21 @@ from unittest.mock import patch
 import numpy as np
 from sklearn.model_selection import GroupKFold
 
+from src.common.audio_loader import AudioSignal
 from src.common.preprocessing import center_third
 from src.common.segmentation import (
     detect_vowel_segment,
     detect_vowel_segment_ste,
     short_time_energy,
 )
+from src.common.visualization import _confusion_matrix_highlights
 from src.features.fft_features import extract_fft_frames
 from src.common.evaluation import per_class_metrics
 from src.bai1 import (
     DatasetFile,
     PipelineConfig,
     _new_validation_result_root,
+    _prepare_record,
     _speaker_folds,
     _speaker_train_validation_split,
     _validation_rows,
@@ -83,6 +86,37 @@ class Bai1ComponentTests(unittest.TestCase):
         )
 
         self.assertEqual((segment.start_sample, segment.end_sample), (100, 300))
+
+    def test_bai1_ste_pipeline_uses_exact_middle_third(self):
+        samples = np.zeros(1000, dtype=np.float32)
+        samples[200:900] = 1.0
+        config = PipelineConfig(
+            project_root=Path("."),
+            expected_sample_rate=1000,
+            frame_length_ms=20,
+            frame_shift_ms=10,
+            segmentation_frame_ms=100,
+            segmentation_threshold_ste=50,
+            minimum_silence_ms=300,
+        )
+
+        record = _prepare_record(
+            DatasetFile("speaker", Path("speaker/a.wav"), "a"),
+            "train",
+            config,
+            AudioSignal(samples, sample_rate=1000, original_channels=1),
+        )
+
+        self.assertEqual(
+            (record.segment.start_sample, record.segment.end_sample),
+            (200, 900),
+        )
+        self.assertEqual(
+            (record.stable_start_sample, record.stable_end_sample),
+            (433, 666),
+        )
+        np.testing.assert_array_equal(record.stable_samples, samples[433:666])
+        self.assertEqual(record.frame_count, 22)
 
     def test_short_time_energy_is_linear_sum_of_squares(self):
         frame_times, energy = short_time_energy(
@@ -250,6 +284,39 @@ class Bai1ComponentTests(unittest.TestCase):
         self.assertAlmostEqual(metrics[0]["precision"], 8 / 9)
         self.assertAlmostEqual(metrics[0]["recall"], 0.8)
         self.assertAlmostEqual(metrics[0]["f1_score"], 2 * (8 / 9) * 0.8 / ((8 / 9) + 0.8))
+
+    def test_confusion_highlights_tied_diagonal_and_row_error_maxima(self):
+        matrix = np.array(
+            [
+                [8, 2, 2, 0, 0],
+                [3, 8, 0, 1, 0],
+                [0, 3, 7, 0, 0],
+                [0, 0, 0, 6, 0],
+                [0, 0, 0, 0, 5],
+            ],
+            dtype=np.int64,
+        )
+
+        correct_indices, correct_count, error_rows, error_count = (
+            _confusion_matrix_highlights(matrix)
+        )
+
+        self.assertEqual(correct_indices, (0, 1))
+        self.assertEqual(correct_count, 8)
+        self.assertEqual(error_rows, (0, 1))
+        self.assertEqual(error_count, 4)
+
+    def test_confusion_highlights_all_vowels_when_maxima_are_tied(self):
+        matrix = np.eye(5, dtype=np.int64)
+
+        correct_indices, correct_count, error_rows, error_count = (
+            _confusion_matrix_highlights(matrix)
+        )
+
+        self.assertEqual(correct_indices, (0, 1, 2, 3, 4))
+        self.assertEqual(correct_count, 1)
+        self.assertEqual(error_rows, (0, 1, 2, 3, 4))
+        self.assertEqual(error_count, 0)
 
 
 if __name__ == "__main__":

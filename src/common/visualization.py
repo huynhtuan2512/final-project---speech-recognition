@@ -5,6 +5,7 @@ from typing import Any
 
 import matplotlib.pyplot as plt
 import numpy as np
+from matplotlib.patches import Patch
 from scipy.signal import spectrogram
 from sklearn.decomposition import PCA
 from src.common.segmentation import short_time_energy
@@ -289,13 +290,29 @@ def plot_accuracy_comparison(
     plt.close(figure)
 
 
+def _confusion_matrix_highlights(
+    matrix: np.ndarray,
+) -> tuple[tuple[int, ...], int, tuple[int, ...], int]:
+    diagonal = np.diag(matrix)
+    row_errors = matrix.sum(axis=1) - diagonal
+    maximum_correct = int(diagonal.max())
+    maximum_errors = int(row_errors.max())
+    correct_indices = tuple(
+        int(index) for index in np.flatnonzero(diagonal == maximum_correct)
+    )
+    error_rows = tuple(
+        int(index) for index in np.flatnonzero(row_errors == maximum_errors)
+    )
+    return correct_indices, maximum_correct, error_rows, maximum_errors
+
+
 def plot_confusion_matrix(
     matrix: np.ndarray,
     labels: tuple[str, ...],
     n_fft: int,
     path: Path,
 ) -> None:
-    figure, axis = plt.subplots(figsize=(6.5, 5.5), constrained_layout=True)
+    figure, axis = plt.subplots(figsize=(7, 6), constrained_layout=False)
     image = axis.imshow(matrix, cmap="Blues")
     figure.colorbar(image, ax=axis, label="Number of files")
     axis.set(
@@ -307,26 +324,30 @@ def plot_confusion_matrix(
         xticklabels=labels,
         yticklabels=labels,
     )
-    diagonal = np.diag(matrix)
-    if diagonal.size and diagonal.max() > 0:
-        for index in np.flatnonzero(diagonal == diagonal.max()):
-            axis.add_patch(plt.Rectangle((index - 0.5, index - 0.5), 1, 1, fill=False, edgecolor="#e76f51", linewidth=2.5))
-
-    off_diagonal = matrix.copy()
-    np.fill_diagonal(off_diagonal, 0)
-    if off_diagonal.max() > 0:
-        for row, column in np.argwhere(off_diagonal == off_diagonal.max()):
-            axis.add_patch(plt.Rectangle((column - 0.5, row - 0.5), 1, 1, fill=False, edgecolor="#f4a261", linewidth=2.5))
-    else:
-        axis.text(
-            0.5,
-            -0.18,
-            "No misclassifications",
-            transform=axis.transAxes,
-            ha="center",
-            va="top",
-            color="#2a7f62",
-            fontweight="bold",
+    correct_indices, maximum_correct, error_rows, maximum_errors = (
+        _confusion_matrix_highlights(matrix)
+    )
+    for row in error_rows:
+        axis.add_patch(
+            plt.Rectangle(
+                (-0.5, row - 0.5),
+                len(labels),
+                1,
+                fill=False,
+                edgecolor="#f4a261",
+                linewidth=2.5,
+            )
+        )
+    for index in correct_indices:
+        axis.add_patch(
+            plt.Rectangle(
+                (index - 0.5, index - 0.5),
+                1,
+                1,
+                fill=False,
+                edgecolor="#2a9d8f",
+                linewidth=2.5,
+            )
         )
 
     threshold = matrix.max() / 2 if matrix.size else 0
@@ -344,5 +365,32 @@ def plot_confusion_matrix(
     axis.set_yticks(np.arange(len(labels)) - 0.5, minor=True)
     axis.grid(which="minor", color="white", linestyle="-", linewidth=1.5)
     axis.tick_params(which="minor", bottom=False, left=False)
+    correct_vowels = ", ".join(f"/{labels[index]}/" for index in correct_indices)
+    error_vowels = ", ".join(f"/{labels[index]}/" for index in error_rows)
+    figure.legend(
+        handles=(
+            Patch(
+                facecolor="white",
+                edgecolor="#2a9d8f",
+                linewidth=2.5,
+                label=f"Most correctly recognized: {correct_vowels} ({maximum_correct})",
+            ),
+            Patch(
+                facecolor="white",
+                edgecolor="#f4a261",
+                linewidth=2.5,
+                label=(
+                    "Most errors by true vowel (row total): "
+                    f"{error_vowels} ({maximum_errors})"
+                ),
+            ),
+        ),
+        loc="lower center",
+        bbox_to_anchor=(0.5, 0.01),
+        ncol=1,
+        fontsize="small",
+        frameon=False,
+    )
+    figure.subplots_adjust(bottom=0.23, top=0.92, left=0.15, right=0.97)
     figure.savefig(path, dpi=200)
     plt.close(figure)
