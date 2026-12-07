@@ -1,0 +1,45 @@
+{
+  "models": 52,
+  "fixture": "data\\Dataset_NhanDangTuRoiRac\\train\\A\\A01.wav",
+  "stop": {
+    "tolerance": 50,
+    "max_iter": 2
+  },
+  "max_iter": [
+    {
+      "class_id": "VC029",
+      "label": "Sai",
+      "iterations": 100,
+      "stop": "max_iter",
+      "minimum_variance": 0.010611340809101914,
+      "last_logged_delta": 0.02256051450240193,
+      "minimum_logged_delta": 0.02256051450240193,
+      "final_rescore_delta": 0.02049840627296362,
+      "warning_count": 100,
+      "forward": -3058.6403586374554,
+      "viterbi": -3058.877563819645,
+      "viterbi_path_length": 47
+    },
+    {
+      "class_id": "VC033",
+      "label": "Tươi",
+      "iterations": 100,
+      "stop": "max_iter",
+      "minimum_variance": 0.01,
+      "last_logged_delta": 0.025957537211070303,
+      "minimum_logged_delta": 0.0179003161174478,
+      "final_rescore_delta": 0.012004155440081377,
+      "warning_count": 100,
+      "forward": -2974.6213619858354,
+      "viterbi": -2975.5899360636085,
+      "viterbi_path_length": 47
+    }
+  ],
+  "roundtrip_exact": true,
+  "rejected": {
+    "feature_version": "Bundle format or feature implementation differs",
+    "robustness_sha256": "Bundle robustness pipeline differs"
+  },
+  "accepts_changed_version_metadata": true,
+  "accepts_simulated_model_logic_change": true
+}

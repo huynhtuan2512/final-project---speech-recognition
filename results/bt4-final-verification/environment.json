@@ -1,0 +1,8 @@
+{
+  "python": "3.14.0 (tags/v3.14.0:ebf955d, Oct  7 2025, 10:15:03) [MSC v.1944 64 bit (AMD64)]",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "hmmlearn": "0.3.3",
+  "scikit-learn": "1.9.0",
+  "soundfile": "0.14.0"
+}

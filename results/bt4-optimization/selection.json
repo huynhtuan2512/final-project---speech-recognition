@@ -1,0 +1,19 @@
+{
+  "arm": "E3",
+  "settings": {
+    "adaptive": true
+  },
+  "winner": {
+    "config_id": "S5M2",
+    "n_states": 5,
+    "n_mixes": 2,
+    "valid_folds": 5,
+    "expected_folds": 5,
+    "mean_accuracy": 80.67307692307692,
+    "std_accuracy": 13.276196610840932,
+    "pooled_accuracy": 80.67307692307692,
+    "parameters": 789,
+    "rank": 1
+  },
+  "promote": true
+}

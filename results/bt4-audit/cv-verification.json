@@ -1,0 +1,278 @@
+{
+  "winner": {
+    "config_id": "S6M1",
+    "n_states": 6,
+    "n_mixes": 1,
+    "valid_folds": 5,
+    "expected_folds": 5,
+    "mean_accuracy": 75.96153846153847,
+    "std_accuracy": 13.337339141845925,
+    "pooled_accuracy": 75.96153846153847,
+    "parameters": 473,
+    "rank": 1
+  },
+  "correct": 790,
+  "total": 1040,
+  "fit_task_seconds_sum": 1092.8840328000006,
+  "failed_folds": [],
+  "em_exceptions": [
+    {
+      "task": "S3M2-F3",
+      "class_id": "VC011",
+      "stop": "max_iter",
+      "attempts": []
+    },
+    {
+      "task": "S3M2-F3",
+      "class_id": "VC044",
+      "stop": "max_iter",
+      "attempts": []
+    },
+    {
+      "task": "S3M2-F4",
+      "class_id": "VC022",
+      "stop": "max_iter",
+      "attempts": []
+    },
+    {
+      "task": "S3M2-F4",
+      "class_id": "VC049",
+      "stop": "max_iter",
+      "attempts": []
+    },
+    {
+      "task": "S3M3-F1",
+      "class_id": "VC044",
+      "stop": "max_iter",
+      "attempts": []
+    },
+    {
+      "task": "S3M3-F3",
+      "class_id": "VC014",
+      "stop": "max_iter",
+      "attempts": []
+    },
+    {
+      "task": "S3M3-F5",
+      "class_id": "VC005",
+      "stop": "max_iter",
+      "attempts": []
+    },
+    {
+      "task": "S3M3-F5",
+      "class_id": "VC031",
+      "stop": "max_iter",
+      "attempts": []
+    },
+    {
+      "task": "S3M3-F5",
+      "class_id": "VC050",
+      "stop": "max_iter",
+      "attempts": []
+    },
+    {
+      "task": "S4M2-F2",
+      "class_id": "VC019",
+      "stop": "max_iter",
+      "attempts": []
+    },
+    {
+      "task": "S4M2-F3",
+      "class_id": "VC009",
+      "stop": "max_iter",
+      "attempts": []
+    },
+    {
+      "task": "S4M2-F3",
+      "class_id": "VC048",
+      "stop": "max_iter",
+      "attempts": []
+    },
+    {
+      "task": "S4M3-F1",
+      "class_id": "VC029",
+      "stop": "max_iter",
+      "attempts": []
+    },
+    {
+      "task": "S4M3-F2",
+      "class_id": "VC041",
+      "stop": "max_iter",
+      "attempts": []
+    },
+    {
+      "task": "S4M3-F4",
+      "class_id": "VC016",
+      "stop": "max_iter",
+      "attempts": []
+    },
+    {
+      "task": "S4M3-F4",
+      "class_id": "VC035",
+      "stop": "max_iter",
+      "attempts": []
+    },
+    {
+      "task": "S5M1-F1",
+      "class_id": "VC011",
+      "stop": "max_iter",
+      "attempts": []
+    },
+    {
+      "task": "S5M1-F2",
+      "class_id": "VC011",
+      "stop": "max_iter",
+      "attempts": []
+    },
+    {
+      "task": "S5M1-F2",
+      "class_id": "VC019",
+      "stop": "max_iter",
+      "attempts": []
+    },
+    {
+      "task": "S5M1-F2",
+      "class_id": "VC037",
+      "stop": "max_iter",
+      "attempts": []
+    },
+    {
+      "task": "S5M1-F3",
+      "class_id": "VC015",
+      "stop": "max_iter",
+      "attempts": []
+    },
+    {
+      "task": "S5M2-F3",
+      "class_id": "VC005",
+      "stop": "max_iter",
+      "attempts": []
+    },
+    {
+      "task": "S5M2-F3",
+      "class_id": "VC017",
+      "stop": "max_iter",
+      "attempts": []
+    },
+    {
+      "task": "S5M2-F3",
+      "class_id": "VC019",
+      "stop": "max_iter",
+      "attempts": []
+    },
+    {
+      "task": "S5M2-F4",
+      "class_id": "VC044",
+      "stop": "max_iter",
+      "attempts": []
+    },
+    {
+      "task": "S5M2-F5",
+      "class_id": "VC018",
+      "stop": "max_iter",
+      "attempts": []
+    },
+    {
+      "task": "S5M3-F4",
+      "class_id": "VC046",
+      "stop": "max_iter",
+      "attempts": []
+    },
+    {
+      "task": "S5M3-F5",
+      "class_id": "VC052",
+      "stop": "max_iter",
+      "attempts": []
+    },
+    {
+      "task": "S6M1-F1",
+      "class_id": "VC026",
+      "stop": "max_iter",
+      "attempts": []
+    },
+    {
+      "task": "S6M1-F1",
+      "class_id": "VC044",
+      "stop": "max_iter",
+      "attempts": []
+    },
+    {
+      "task": "S6M1-F2",
+      "class_id": "VC026",
+      "stop": "max_iter",
+      "attempts": []
+    },
+    {
+      "task": "S6M2-F2",
+      "class_id": "VC009",
+      "stop": "max_iter",
+      "attempts": []
+    },
+    {
+      "task": "S6M2-F2",
+      "class_id": "VC026",
+      "stop": "max_iter",
+      "attempts": []
+    },
+    {
+      "task": "S6M2-F5",
+      "class_id": "VC027",
+      "stop": "max_iter",
+      "attempts": []
+    },
+    {
+      "task": "S6M2-F5",
+      "class_id": "VC046",
+      "stop": "max_iter",
+      "attempts": []
+    },
+    {
+      "task": "S7M1-F1",
+      "class_id": "VC009",
+      "stop": "max_iter",
+      "attempts": []
+    },
+    {
+      "task": "S7M1-F3",
+      "class_id": "VC041",
+      "stop": "max_iter",
+      "attempts": []
+    },
+    {
+      "task": "S7M1-F4",
+      "class_id": "VC009",
+      "stop": "max_iter",
+      "attempts": []
+    },
+    {
+      "task": "S7M2-F2",
+      "class_id": "VC013",
+      "stop": "max_iter",
+      "attempts": []
+    },
+    {
+      "task": "S7M2-F5",
+      "class_id": "VC004",
+      "stop": "max_iter",
+      "attempts": []
+    },
+    {
+      "task": "S7M2-F5",
+      "class_id": "VC016",
+      "stop": "max_iter",
+      "attempts": []
+    },
+    {
+      "task": "S7M3-F3",
+      "class_id": "VC016",
+      "stop": "max_iter",
+      "attempts": []
+    },
+    {
+      "task": "S7M3-F4",
+      "class_id": "VC002",
+      "stop": "max_iter",
+      "attempts": []
+    }
+  ]
+}

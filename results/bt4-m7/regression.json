@@ -1,0 +1,99 @@
+{
+  "files": 236,
+  "bundle_checks": {
+    "bt4-final": {
+      "status": "Compatible",
+      "issues": [],
+      "environment": {
+        "python": "3.14.0",
+        "implementation": "CPython",
+        "system": "Windows",
+        "machine": "AMD64",
+        "numpy": "2.5.5",
+        "scipy": "1.18.1",
+        "hmmlearn": "0.3.3",
+        "scikit-learn": "1.9.0",
+        "soundfile": "0.14.0"
+      }
+    },
+    "bt4-rehearsal": {
+      "status": "Compatible",
+      "issues": [],
+      "environment": {
+        "python": "3.14.0",
+        "implementation": "CPython",
+        "system": "Windows",
+        "machine": "AMD64",
+        "numpy": "2.5.5",
+        "scipy": "1.18.1",
+        "hmmlearn": "0.3.3",
+        "scikit-learn": "1.9.0",
+        "soundfile": "0.14.0"
+      }
+    },
+    "bt4-optimized": {
+      "status": "Compatible",
+      "issues": [],
+      "environment": {
+        "python": "3.14.0",
+        "implementation": "CPython",
+        "system": "Windows",
+        "machine": "AMD64",
+        "numpy": "2.5.5",
+        "scipy": "1.18.1",
+        "hmmlearn": "0.3.3",
+        "scikit-learn": "1.9.0",
+        "soundfile": "0.14.0"
+      }
+    },
+    "bt4-optimized-rehearsal": {
+      "status": "Compatible",
+      "issues": [],
+      "environment": {
+        "python": "3.14.0",
+        "implementation": "CPython",
+        "system": "Windows",
+        "machine": "AMD64",
+        "numpy": "2.5.5",
+        "scipy": "1.18.1",
+        "hmmlearn": "0.3.3",
+        "scikit-learn": "1.9.0",
+        "soundfile": "0.14.0"
+      }
+    }
+  },
+  "rehearsal": {
+    "validation-3cf2e996a759": {
+      "bundle": "bt4-rehearsal",
+      "correct": 197,
+      "exact": {
+        "predictions.csv": true,
+        "scores.csv": true,
+        "matrix_counts.csv": true,
+        "viterbi.json": true,
+        "viterbi/sample-01.csv": true,
+        "viterbi/sample-02.csv": true,
+        "viterbi/sample-03.csv": true,
+        "viterbi/sample-04.csv": true,
+        "viterbi/sample-05.csv": true
+      },
+      "zip_crc": "PASS"
+    },
+    "validation-49d7833fcd05": {
+      "bundle": "bt4-optimized-rehearsal",
+      "correct": 204,
+      "exact": {
+        "predictions.csv": true,
+        "scores.csv": true,
+        "matrix_counts.csv": true,
+        "viterbi.json": true,
+        "viterbi/sample-01.csv": true,
+        "viterbi/sample-02.csv": true,
+        "viterbi/sample-03.csv": true,
+        "viterbi/sample-04.csv": true,
+        "viterbi/sample-05.csv": true
+      },
+      "zip_crc": "PASS"
+    }
+  }
+}

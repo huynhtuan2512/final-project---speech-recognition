@@ -1,0 +1,10 @@
+# M6.1 · Chất lượng dữ liệu BT4
+
+Đã đọc đủ 1.040 WAV của 20 người nói và 52 lớp. Mỗi người nói có 52 bản ghi, mỗi lớp có 20 bản ghi. Kiểm tra dùng tập train A–T của BT4.
+
+- [Theo WAV](../results/bt4-optimization/recording_quality.csv) ghi duration (s), RMS/peak theo toàn biên float PCM, số mẫu clipping, noise-floor dBFS, tỷ lệ thời lượng ngoài vùng phân đoạn, duration vùng giữ (s) và số frame.
+- [Theo speaker](../results/bt4-optimization/speaker_quality_metrics.csv) ghi median, P10 và P90. [Theo lớp](../results/bt4-optimization/class_quality_metrics.csv) ghi median. [Hộp phân phối](../results/bt4-optimization/speaker_quality.png) ẩn outlier trên hình, CSV vẫn chứa mọi bản ghi.
+- Noise floor là phân vị 25 năng lượng theo khung ở hai biên. Tỷ lệ ngoài vùng phân đoạn là xấp xỉ phần nền hoặc khoảng lặng, có thể gồm tín hiệu ngoài ranh giới heuristic. Các chỉ số phân đoạn/MFCC của audit dùng E0. [Phân phối MFCC](../results/bt4-optimization/speaker_mfcc_distribution.csv) tóm tắt mean và SD của trung bình theo utterance trên từng speaker. [Heatmap 39 chiều](../results/bt4-optimization/speaker_mfcc_distribution.png)
+- Speaker I có median duration 1,498 s, RMS 0,0283, noise floor −55,40 dBFS, tỷ lệ ngoài segment 75,21%, vùng giữ 0,365 s và 35 khung. Speaker R có −54,79 dBFS, 0,350 s và 33,5 khung median. I và R đều có vùng giữ ngắn và floor tương đối cao trong tập. Speaker N có một bản ghi chạm biên PCM, N15. Các đặc trưng này gợi ý cần xem lại audio; chưa xác nhận lỗi thu, sai nhãn hoặc nguyên nhân accuracy thấp.
+- [Danh sách nghe lại](../results/bt4-optimization/listen.html) mở cục bộ trong workspace và phát WAV gốc. Hàng đợi gồm 52 WAV của I cùng N15, kèm nhãn theo bảng và dấu sai OOF baseline. Chưa có xác minh nhãn bằng nghe thủ công.
+- Với C23, đoạn giữ thu hẹp từ 0,100–1,855 s xuống 0,730–1,235 s. I33 mở biên đầu từ 0,610 xuống 0,520 s. Các mốc minh họa thay đổi heuristic, chưa có nhãn onset/offset âm vị để kiểm định. [Hình so sánh](../results/bt4-optimization/preprocessing_comparison.png) · [Mốc CSV](../results/bt4-optimization/segmentation_examples.csv)
