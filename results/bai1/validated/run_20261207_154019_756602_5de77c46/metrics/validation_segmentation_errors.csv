@@ -1,0 +1,651 @@
+﻿split,speaker_id,filename,threshold_db,threshold_ste,spectrum_normalization,error
+train,24FTL,o.wav,-25.0,0.10330689304430658,none,"Stable middle third has 133 samples, shorter than the 400-sample FFT frame"
+train,30FTN,i.wav,-25.0,0.10330689304430658,none,"Stable middle third has 267 samples, shorter than the 400-sample FFT frame"
+train,04MHB,u.wav,-25.0,0.310061031455795,none,"Stable middle third has 267 samples, shorter than the 400-sample FFT frame"
+train,14FHH,e.wav,-25.0,0.310061031455795,none,No speech frames found above the STE threshold
+train,24FTL,a.wav,-25.0,0.310061031455795,none,No speech frames found above the STE threshold
+train,24FTL,e.wav,-25.0,0.310061031455795,none,No speech frames found above the STE threshold
+train,24FTL,o.wav,-25.0,0.310061031455795,none,No speech frames found above the STE threshold
+train,30FTN,a.wav,-25.0,0.310061031455795,none,No speech frames found above the STE threshold
+train,30FTN,e.wav,-25.0,0.310061031455795,none,No speech frames found above the STE threshold
+train,30FTN,i.wav,-25.0,0.310061031455795,none,No speech frames found above the STE threshold
+train,30FTN,o.wav,-25.0,0.310061031455795,none,No speech frames found above the STE threshold
+train,30FTN,u.wav,-25.0,0.310061031455795,none,No speech frames found above the STE threshold
+train,02FVA,i.wav,-25.0,0.8734631425957201,none,No speech frames found above the STE threshold
+train,03MAB,i.wav,-25.0,0.8734631425957201,none,"Stable middle third has 267 samples, shorter than the 400-sample FFT frame"
+train,03MAB,u.wav,-25.0,0.8734631425957201,none,"Stable middle third has 133 samples, shorter than the 400-sample FFT frame"
+train,04MHB,i.wav,-25.0,0.8734631425957201,none,No speech frames found above the STE threshold
+train,04MHB,u.wav,-25.0,0.8734631425957201,none,No speech frames found above the STE threshold
+train,07FTC,i.wav,-25.0,0.8734631425957201,none,No speech frames found above the STE threshold
+train,09MPD,e.wav,-25.0,0.8734631425957201,none,"Stable middle third has 133 samples, shorter than the 400-sample FFT frame"
+train,09MPD,i.wav,-25.0,0.8734631425957201,none,No speech frames found above the STE threshold
+train,09MPD,u.wav,-25.0,0.8734631425957201,none,"Stable middle third has 133 samples, shorter than the 400-sample FFT frame"
+train,10MSD,i.wav,-25.0,0.8734631425957201,none,No speech frames found above the STE threshold
+train,14FHH,a.wav,-25.0,0.8734631425957201,none,No speech frames found above the STE threshold
+train,14FHH,e.wav,-25.0,0.8734631425957201,none,No speech frames found above the STE threshold
+train,14FHH,i.wav,-25.0,0.8734631425957201,none,No speech frames found above the STE threshold
+train,14FHH,o.wav,-25.0,0.8734631425957201,none,No speech frames found above the STE threshold
+train,14FHH,u.wav,-25.0,0.8734631425957201,none,No speech frames found above the STE threshold
+train,21MTL,i.wav,-25.0,0.8734631425957201,none,"Stable middle third has 133 samples, shorter than the 400-sample FFT frame"
+train,21MTL,u.wav,-25.0,0.8734631425957201,none,No speech frames found above the STE threshold
+train,24FTL,a.wav,-25.0,0.8734631425957201,none,No speech frames found above the STE threshold
+train,24FTL,e.wav,-25.0,0.8734631425957201,none,No speech frames found above the STE threshold
+train,24FTL,i.wav,-25.0,0.8734631425957201,none,"Stable middle third has 133 samples, shorter than the 400-sample FFT frame"
+train,24FTL,o.wav,-25.0,0.8734631425957201,none,No speech frames found above the STE threshold
+train,24FTL,u.wav,-25.0,0.8734631425957201,none,"Stable middle third has 267 samples, shorter than the 400-sample FFT frame"
+train,25MLM,i.wav,-25.0,0.8734631425957201,none,No speech frames found above the STE threshold
+train,28MVN,i.wav,-25.0,0.8734631425957201,none,"Stable middle third has 133 samples, shorter than the 400-sample FFT frame"
+train,28MVN,u.wav,-25.0,0.8734631425957201,none,No speech frames found above the STE threshold
+train,30FTN,a.wav,-25.0,0.8734631425957201,none,No speech frames found above the STE threshold
+train,30FTN,e.wav,-25.0,0.8734631425957201,none,No speech frames found above the STE threshold
+train,30FTN,i.wav,-25.0,0.8734631425957201,none,No speech frames found above the STE threshold
+train,30FTN,o.wav,-25.0,0.8734631425957201,none,No speech frames found above the STE threshold
+train,30FTN,u.wav,-25.0,0.8734631425957201,none,No speech frames found above the STE threshold
+train,01MDA,e.wav,-25.0,1.8924546476018929,none,"Stable middle third has 267 samples, shorter than the 400-sample FFT frame"
+train,01MDA,i.wav,-25.0,1.8924546476018929,none,No speech frames found above the STE threshold
+train,02FVA,i.wav,-25.0,1.8924546476018929,none,No speech frames found above the STE threshold
+train,02FVA,u.wav,-25.0,1.8924546476018929,none,No speech frames found above the STE threshold
+train,03MAB,i.wav,-25.0,1.8924546476018929,none,No speech frames found above the STE threshold
+train,03MAB,o.wav,-25.0,1.8924546476018929,none,No speech frames found above the STE threshold
+train,03MAB,u.wav,-25.0,1.8924546476018929,none,No speech frames found above the STE threshold
+train,04MHB,e.wav,-25.0,1.8924546476018929,none,No speech frames found above the STE threshold
+train,04MHB,i.wav,-25.0,1.8924546476018929,none,No speech frames found above the STE threshold
+train,04MHB,o.wav,-25.0,1.8924546476018929,none,"Stable middle third has 133 samples, shorter than the 400-sample FFT frame"
+train,04MHB,u.wav,-25.0,1.8924546476018929,none,No speech frames found above the STE threshold
+train,07FTC,i.wav,-25.0,1.8924546476018929,none,No speech frames found above the STE threshold
+train,07FTC,u.wav,-25.0,1.8924546476018929,none,No speech frames found above the STE threshold
+train,08MLD,e.wav,-25.0,1.8924546476018929,none,No speech frames found above the STE threshold
+train,08MLD,i.wav,-25.0,1.8924546476018929,none,No speech frames found above the STE threshold
+train,08MLD,u.wav,-25.0,1.8924546476018929,none,"Stable middle third has 267 samples, shorter than the 400-sample FFT frame"
+train,09MPD,a.wav,-25.0,1.8924546476018929,none,"Stable middle third has 267 samples, shorter than the 400-sample FFT frame"
+train,09MPD,e.wav,-25.0,1.8924546476018929,none,No speech frames found above the STE threshold
+train,09MPD,i.wav,-25.0,1.8924546476018929,none,No speech frames found above the STE threshold
+train,09MPD,u.wav,-25.0,1.8924546476018929,none,No speech frames found above the STE threshold
+train,10MSD,i.wav,-25.0,1.8924546476018929,none,No speech frames found above the STE threshold
+train,10MSD,u.wav,-25.0,1.8924546476018929,none,No speech frames found above the STE threshold
+train,11MVD,e.wav,-25.0,1.8924546476018929,none,No speech frames found above the STE threshold
+train,11MVD,i.wav,-25.0,1.8924546476018929,none,"Stable middle third has 267 samples, shorter than the 400-sample FFT frame"
+train,11MVD,u.wav,-25.0,1.8924546476018929,none,"Stable middle third has 267 samples, shorter than the 400-sample FFT frame"
+train,12FTD,a.wav,-25.0,1.8924546476018929,none,No speech frames found above the STE threshold
+train,12FTD,e.wav,-25.0,1.8924546476018929,none,No speech frames found above the STE threshold
+train,12FTD,i.wav,-25.0,1.8924546476018929,none,No speech frames found above the STE threshold
+train,12FTD,o.wav,-25.0,1.8924546476018929,none,"Stable middle third has 267 samples, shorter than the 400-sample FFT frame"
+train,12FTD,u.wav,-25.0,1.8924546476018929,none,No speech frames found above the STE threshold
+train,14FHH,a.wav,-25.0,1.8924546476018929,none,No speech frames found above the STE threshold
+train,14FHH,e.wav,-25.0,1.8924546476018929,none,No speech frames found above the STE threshold
+train,14FHH,i.wav,-25.0,1.8924546476018929,none,No speech frames found above the STE threshold
+train,14FHH,o.wav,-25.0,1.8924546476018929,none,No speech frames found above the STE threshold
+train,14FHH,u.wav,-25.0,1.8924546476018929,none,No speech frames found above the STE threshold
+train,17MTH,i.wav,-25.0,1.8924546476018929,none,No speech frames found above the STE threshold
+train,17MTH,u.wav,-25.0,1.8924546476018929,none,"Stable middle third has 133 samples, shorter than the 400-sample FFT frame"
+train,21MTL,a.wav,-25.0,1.8924546476018929,none,"Stable middle third has 267 samples, shorter than the 400-sample FFT frame"
+train,21MTL,e.wav,-25.0,1.8924546476018929,none,No speech frames found above the STE threshold
+train,21MTL,i.wav,-25.0,1.8924546476018929,none,No speech frames found above the STE threshold
+train,21MTL,o.wav,-25.0,1.8924546476018929,none,No speech frames found above the STE threshold
+train,21MTL,u.wav,-25.0,1.8924546476018929,none,No speech frames found above the STE threshold
+train,24FTL,a.wav,-25.0,1.8924546476018929,none,No speech frames found above the STE threshold
+train,24FTL,e.wav,-25.0,1.8924546476018929,none,No speech frames found above the STE threshold
+train,24FTL,i.wav,-25.0,1.8924546476018929,none,No speech frames found above the STE threshold
+train,24FTL,o.wav,-25.0,1.8924546476018929,none,No speech frames found above the STE threshold
+train,24FTL,u.wav,-25.0,1.8924546476018929,none,No speech frames found above the STE threshold
+train,25MLM,e.wav,-25.0,1.8924546476018929,none,No speech frames found above the STE threshold
+train,25MLM,i.wav,-25.0,1.8924546476018929,none,No speech frames found above the STE threshold
+train,25MLM,u.wav,-25.0,1.8924546476018929,none,No speech frames found above the STE threshold
+train,27MCM,i.wav,-25.0,1.8924546476018929,none,"Stable middle third has 133 samples, shorter than the 400-sample FFT frame"
+train,27MCM,u.wav,-25.0,1.8924546476018929,none,No speech frames found above the STE threshold
+train,28MVN,e.wav,-25.0,1.8924546476018929,none,"Stable middle third has 267 samples, shorter than the 400-sample FFT frame"
+train,28MVN,i.wav,-25.0,1.8924546476018929,none,No speech frames found above the STE threshold
+train,28MVN,o.wav,-25.0,1.8924546476018929,none,No speech frames found above the STE threshold
+train,28MVN,u.wav,-25.0,1.8924546476018929,none,No speech frames found above the STE threshold
+train,30FTN,a.wav,-25.0,1.8924546476018929,none,No speech frames found above the STE threshold
+train,30FTN,e.wav,-25.0,1.8924546476018929,none,No speech frames found above the STE threshold
+train,30FTN,i.wav,-25.0,1.8924546476018929,none,No speech frames found above the STE threshold
+train,30FTN,o.wav,-25.0,1.8924546476018929,none,No speech frames found above the STE threshold
+train,30FTN,u.wav,-25.0,1.8924546476018929,none,No speech frames found above the STE threshold
+train,01MDA,e.wav,-25.0,4.059837591526255,none,No speech frames found above the STE threshold
+train,01MDA,i.wav,-25.0,4.059837591526255,none,No speech frames found above the STE threshold
+train,01MDA,u.wav,-25.0,4.059837591526255,none,No speech frames found above the STE threshold
+train,02FVA,e.wav,-25.0,4.059837591526255,none,No speech frames found above the STE threshold
+train,02FVA,i.wav,-25.0,4.059837591526255,none,No speech frames found above the STE threshold
+train,02FVA,u.wav,-25.0,4.059837591526255,none,No speech frames found above the STE threshold
+train,03MAB,a.wav,-25.0,4.059837591526255,none,"Stable middle third has 267 samples, shorter than the 400-sample FFT frame"
+train,03MAB,e.wav,-25.0,4.059837591526255,none,"Stable middle third has 133 samples, shorter than the 400-sample FFT frame"
+train,03MAB,i.wav,-25.0,4.059837591526255,none,No speech frames found above the STE threshold
+train,03MAB,o.wav,-25.0,4.059837591526255,none,No speech frames found above the STE threshold
+train,03MAB,u.wav,-25.0,4.059837591526255,none,No speech frames found above the STE threshold
+train,04MHB,a.wav,-25.0,4.059837591526255,none,No speech frames found above the STE threshold
+train,04MHB,e.wav,-25.0,4.059837591526255,none,No speech frames found above the STE threshold
+train,04MHB,i.wav,-25.0,4.059837591526255,none,No speech frames found above the STE threshold
+train,04MHB,o.wav,-25.0,4.059837591526255,none,No speech frames found above the STE threshold
+train,04MHB,u.wav,-25.0,4.059837591526255,none,No speech frames found above the STE threshold
+train,05MVB,i.wav,-25.0,4.059837591526255,none,No speech frames found above the STE threshold
+train,05MVB,u.wav,-25.0,4.059837591526255,none,"Stable middle third has 133 samples, shorter than the 400-sample FFT frame"
+train,06FTB,a.wav,-25.0,4.059837591526255,none,No speech frames found above the STE threshold
+train,06FTB,e.wav,-25.0,4.059837591526255,none,No speech frames found above the STE threshold
+train,06FTB,o.wav,-25.0,4.059837591526255,none,"Stable middle third has 267 samples, shorter than the 400-sample FFT frame"
+train,07FTC,e.wav,-25.0,4.059837591526255,none,No speech frames found above the STE threshold
+train,07FTC,i.wav,-25.0,4.059837591526255,none,No speech frames found above the STE threshold
+train,07FTC,u.wav,-25.0,4.059837591526255,none,No speech frames found above the STE threshold
+train,08MLD,a.wav,-25.0,4.059837591526255,none,No speech frames found above the STE threshold
+train,08MLD,e.wav,-25.0,4.059837591526255,none,No speech frames found above the STE threshold
+train,08MLD,i.wav,-25.0,4.059837591526255,none,No speech frames found above the STE threshold
+train,08MLD,u.wav,-25.0,4.059837591526255,none,No speech frames found above the STE threshold
+train,09MPD,a.wav,-25.0,4.059837591526255,none,No speech frames found above the STE threshold
+train,09MPD,e.wav,-25.0,4.059837591526255,none,No speech frames found above the STE threshold
+train,09MPD,i.wav,-25.0,4.059837591526255,none,No speech frames found above the STE threshold
+train,09MPD,o.wav,-25.0,4.059837591526255,none,No speech frames found above the STE threshold
+train,09MPD,u.wav,-25.0,4.059837591526255,none,No speech frames found above the STE threshold
+train,10MSD,a.wav,-25.0,4.059837591526255,none,"Stable middle third has 267 samples, shorter than the 400-sample FFT frame"
+train,10MSD,e.wav,-25.0,4.059837591526255,none,No speech frames found above the STE threshold
+train,10MSD,i.wav,-25.0,4.059837591526255,none,No speech frames found above the STE threshold
+train,10MSD,o.wav,-25.0,4.059837591526255,none,No speech frames found above the STE threshold
+train,10MSD,u.wav,-25.0,4.059837591526255,none,No speech frames found above the STE threshold
+train,11MVD,a.wav,-25.0,4.059837591526255,none,No speech frames found above the STE threshold
+train,11MVD,e.wav,-25.0,4.059837591526255,none,No speech frames found above the STE threshold
+train,11MVD,i.wav,-25.0,4.059837591526255,none,No speech frames found above the STE threshold
+train,11MVD,o.wav,-25.0,4.059837591526255,none,"Stable middle third has 133 samples, shorter than the 400-sample FFT frame"
+train,11MVD,u.wav,-25.0,4.059837591526255,none,No speech frames found above the STE threshold
+train,12FTD,a.wav,-25.0,4.059837591526255,none,No speech frames found above the STE threshold
+train,12FTD,e.wav,-25.0,4.059837591526255,none,No speech frames found above the STE threshold
+train,12FTD,i.wav,-25.0,4.059837591526255,none,No speech frames found above the STE threshold
+train,12FTD,o.wav,-25.0,4.059837591526255,none,No speech frames found above the STE threshold
+train,12FTD,u.wav,-25.0,4.059837591526255,none,No speech frames found above the STE threshold
+train,14FHH,a.wav,-25.0,4.059837591526255,none,No speech frames found above the STE threshold
+train,14FHH,e.wav,-25.0,4.059837591526255,none,No speech frames found above the STE threshold
+train,14FHH,i.wav,-25.0,4.059837591526255,none,No speech frames found above the STE threshold
+train,14FHH,o.wav,-25.0,4.059837591526255,none,No speech frames found above the STE threshold
+train,14FHH,u.wav,-25.0,4.059837591526255,none,No speech frames found above the STE threshold
+train,15MMH,i.wav,-25.0,4.059837591526255,none,"Stable middle third has 267 samples, shorter than the 400-sample FFT frame"
+train,17MTH,e.wav,-25.0,4.059837591526255,none,No speech frames found above the STE threshold
+train,17MTH,i.wav,-25.0,4.059837591526255,none,No speech frames found above the STE threshold
+train,17MTH,u.wav,-25.0,4.059837591526255,none,No speech frames found above the STE threshold
+train,18MNK,i.wav,-25.0,4.059837591526255,none,No speech frames found above the STE threshold
+train,18MNK,u.wav,-25.0,4.059837591526255,none,No speech frames found above the STE threshold
+train,20MVK,a.wav,-25.0,4.059837591526255,none,"Stable middle third has 133 samples, shorter than the 400-sample FFT frame"
+train,20MVK,e.wav,-25.0,4.059837591526255,none,No speech frames found above the STE threshold
+train,20MVK,i.wav,-25.0,4.059837591526255,none,"Stable middle third has 267 samples, shorter than the 400-sample FFT frame"
+train,21MTL,a.wav,-25.0,4.059837591526255,none,No speech frames found above the STE threshold
+train,21MTL,e.wav,-25.0,4.059837591526255,none,No speech frames found above the STE threshold
+train,21MTL,i.wav,-25.0,4.059837591526255,none,No speech frames found above the STE threshold
+train,21MTL,o.wav,-25.0,4.059837591526255,none,No speech frames found above the STE threshold
+train,21MTL,u.wav,-25.0,4.059837591526255,none,No speech frames found above the STE threshold
+train,22MHL,i.wav,-25.0,4.059837591526255,none,No speech frames found above the STE threshold
+train,23MTL,e.wav,-25.0,4.059837591526255,none,"Stable middle third has 133 samples, shorter than the 400-sample FFT frame"
+train,23MTL,i.wav,-25.0,4.059837591526255,none,No speech frames found above the STE threshold
+train,24FTL,a.wav,-25.0,4.059837591526255,none,No speech frames found above the STE threshold
+train,24FTL,e.wav,-25.0,4.059837591526255,none,No speech frames found above the STE threshold
+train,24FTL,i.wav,-25.0,4.059837591526255,none,No speech frames found above the STE threshold
+train,24FTL,o.wav,-25.0,4.059837591526255,none,No speech frames found above the STE threshold
+train,24FTL,u.wav,-25.0,4.059837591526255,none,No speech frames found above the STE threshold
+train,25MLM,a.wav,-25.0,4.059837591526255,none,No speech frames found above the STE threshold
+train,25MLM,e.wav,-25.0,4.059837591526255,none,No speech frames found above the STE threshold
+train,25MLM,i.wav,-25.0,4.059837591526255,none,No speech frames found above the STE threshold
+train,25MLM,u.wav,-25.0,4.059837591526255,none,No speech frames found above the STE threshold
+train,27MCM,e.wav,-25.0,4.059837591526255,none,"Stable middle third has 267 samples, shorter than the 400-sample FFT frame"
+train,27MCM,i.wav,-25.0,4.059837591526255,none,No speech frames found above the STE threshold
+train,27MCM,u.wav,-25.0,4.059837591526255,none,No speech frames found above the STE threshold
+train,28MVN,a.wav,-25.0,4.059837591526255,none,No speech frames found above the STE threshold
+train,28MVN,e.wav,-25.0,4.059837591526255,none,No speech frames found above the STE threshold
+train,28MVN,i.wav,-25.0,4.059837591526255,none,No speech frames found above the STE threshold
+train,28MVN,o.wav,-25.0,4.059837591526255,none,No speech frames found above the STE threshold
+train,28MVN,u.wav,-25.0,4.059837591526255,none,No speech frames found above the STE threshold
+train,30FTN,a.wav,-25.0,4.059837591526255,none,No speech frames found above the STE threshold
+train,30FTN,e.wav,-25.0,4.059837591526255,none,No speech frames found above the STE threshold
+train,30FTN,i.wav,-25.0,4.059837591526255,none,No speech frames found above the STE threshold
+train,30FTN,o.wav,-25.0,4.059837591526255,none,No speech frames found above the STE threshold
+train,30FTN,u.wav,-25.0,4.059837591526255,none,No speech frames found above the STE threshold
+train,01MDA,a.wav,-25.0,12.664760595224829,none,No speech frames found above the STE threshold
+train,01MDA,e.wav,-25.0,12.664760595224829,none,No speech frames found above the STE threshold
+train,01MDA,i.wav,-25.0,12.664760595224829,none,No speech frames found above the STE threshold
+train,01MDA,o.wav,-25.0,12.664760595224829,none,No speech frames found above the STE threshold
+train,01MDA,u.wav,-25.0,12.664760595224829,none,No speech frames found above the STE threshold
+train,02FVA,a.wav,-25.0,12.664760595224829,none,No speech frames found above the STE threshold
+train,02FVA,e.wav,-25.0,12.664760595224829,none,No speech frames found above the STE threshold
+train,02FVA,i.wav,-25.0,12.664760595224829,none,No speech frames found above the STE threshold
+train,02FVA,o.wav,-25.0,12.664760595224829,none,No speech frames found above the STE threshold
+train,02FVA,u.wav,-25.0,12.664760595224829,none,No speech frames found above the STE threshold
+train,03MAB,a.wav,-25.0,12.664760595224829,none,No speech frames found above the STE threshold
+train,03MAB,e.wav,-25.0,12.664760595224829,none,No speech frames found above the STE threshold
+train,03MAB,i.wav,-25.0,12.664760595224829,none,No speech frames found above the STE threshold
+train,03MAB,o.wav,-25.0,12.664760595224829,none,No speech frames found above the STE threshold
+train,03MAB,u.wav,-25.0,12.664760595224829,none,No speech frames found above the STE threshold
+train,04MHB,a.wav,-25.0,12.664760595224829,none,No speech frames found above the STE threshold
+train,04MHB,e.wav,-25.0,12.664760595224829,none,No speech frames found above the STE threshold
+train,04MHB,i.wav,-25.0,12.664760595224829,none,No speech frames found above the STE threshold
+train,04MHB,o.wav,-25.0,12.664760595224829,none,No speech frames found above the STE threshold
+train,04MHB,u.wav,-25.0,12.664760595224829,none,No speech frames found above the STE threshold
+train,05MVB,a.wav,-25.0,12.664760595224829,none,No speech frames found above the STE threshold
+train,05MVB,e.wav,-25.0,12.664760595224829,none,No speech frames found above the STE threshold
+train,05MVB,i.wav,-25.0,12.664760595224829,none,No speech frames found above the STE threshold
+train,05MVB,u.wav,-25.0,12.664760595224829,none,No speech frames found above the STE threshold
+train,06FTB,a.wav,-25.0,12.664760595224829,none,No speech frames found above the STE threshold
+train,06FTB,e.wav,-25.0,12.664760595224829,none,No speech frames found above the STE threshold
+train,06FTB,i.wav,-25.0,12.664760595224829,none,No speech frames found above the STE threshold
+train,06FTB,o.wav,-25.0,12.664760595224829,none,No speech frames found above the STE threshold
+train,06FTB,u.wav,-25.0,12.664760595224829,none,No speech frames found above the STE threshold
+train,07FTC,a.wav,-25.0,12.664760595224829,none,No speech frames found above the STE threshold
+train,07FTC,e.wav,-25.0,12.664760595224829,none,No speech frames found above the STE threshold
+train,07FTC,i.wav,-25.0,12.664760595224829,none,No speech frames found above the STE threshold
+train,07FTC,u.wav,-25.0,12.664760595224829,none,No speech frames found above the STE threshold
+train,08MLD,a.wav,-25.0,12.664760595224829,none,No speech frames found above the STE threshold
+train,08MLD,e.wav,-25.0,12.664760595224829,none,No speech frames found above the STE threshold
+train,08MLD,i.wav,-25.0,12.664760595224829,none,No speech frames found above the STE threshold
+train,08MLD,o.wav,-25.0,12.664760595224829,none,No speech frames found above the STE threshold
+train,08MLD,u.wav,-25.0,12.664760595224829,none,No speech frames found above the STE threshold
+train,09MPD,a.wav,-25.0,12.664760595224829,none,No speech frames found above the STE threshold
+train,09MPD,e.wav,-25.0,12.664760595224829,none,No speech frames found above the STE threshold
+train,09MPD,i.wav,-25.0,12.664760595224829,none,No speech frames found above the STE threshold
+train,09MPD,o.wav,-25.0,12.664760595224829,none,No speech frames found above the STE threshold
+train,09MPD,u.wav,-25.0,12.664760595224829,none,No speech frames found above the STE threshold
+train,10MSD,a.wav,-25.0,12.664760595224829,none,No speech frames found above the STE threshold
+train,10MSD,e.wav,-25.0,12.664760595224829,none,No speech frames found above the STE threshold
+train,10MSD,i.wav,-25.0,12.664760595224829,none,No speech frames found above the STE threshold
+train,10MSD,o.wav,-25.0,12.664760595224829,none,No speech frames found above the STE threshold
+train,10MSD,u.wav,-25.0,12.664760595224829,none,No speech frames found above the STE threshold
+train,11MVD,a.wav,-25.0,12.664760595224829,none,No speech frames found above the STE threshold
+train,11MVD,e.wav,-25.0,12.664760595224829,none,No speech frames found above the STE threshold
+train,11MVD,i.wav,-25.0,12.664760595224829,none,No speech frames found above the STE threshold
+train,11MVD,o.wav,-25.0,12.664760595224829,none,No speech frames found above the STE threshold
+train,11MVD,u.wav,-25.0,12.664760595224829,none,No speech frames found above the STE threshold
+train,12FTD,a.wav,-25.0,12.664760595224829,none,No speech frames found above the STE threshold
+train,12FTD,e.wav,-25.0,12.664760595224829,none,No speech frames found above the STE threshold
+train,12FTD,i.wav,-25.0,12.664760595224829,none,No speech frames found above the STE threshold
+train,12FTD,o.wav,-25.0,12.664760595224829,none,No speech frames found above the STE threshold
+train,12FTD,u.wav,-25.0,12.664760595224829,none,No speech frames found above the STE threshold
+train,14FHH,a.wav,-25.0,12.664760595224829,none,No speech frames found above the STE threshold
+train,14FHH,e.wav,-25.0,12.664760595224829,none,No speech frames found above the STE threshold
+train,14FHH,i.wav,-25.0,12.664760595224829,none,No speech frames found above the STE threshold
+train,14FHH,o.wav,-25.0,12.664760595224829,none,No speech frames found above the STE threshold
+train,14FHH,u.wav,-25.0,12.664760595224829,none,No speech frames found above the STE threshold
+train,15MMH,a.wav,-25.0,12.664760595224829,none,No speech frames found above the STE threshold
+train,15MMH,e.wav,-25.0,12.664760595224829,none,No speech frames found above the STE threshold
+train,15MMH,i.wav,-25.0,12.664760595224829,none,No speech frames found above the STE threshold
+train,15MMH,o.wav,-25.0,12.664760595224829,none,No speech frames found above the STE threshold
+train,15MMH,u.wav,-25.0,12.664760595224829,none,"Stable middle third has 133 samples, shorter than the 400-sample FFT frame"
+train,16FTH,a.wav,-25.0,12.664760595224829,none,No speech frames found above the STE threshold
+train,16FTH,i.wav,-25.0,12.664760595224829,none,"Stable middle third has 267 samples, shorter than the 400-sample FFT frame"
+train,17MTH,a.wav,-25.0,12.664760595224829,none,No speech frames found above the STE threshold
+train,17MTH,e.wav,-25.0,12.664760595224829,none,No speech frames found above the STE threshold
+train,17MTH,i.wav,-25.0,12.664760595224829,none,No speech frames found above the STE threshold
+train,17MTH,o.wav,-25.0,12.664760595224829,none,No speech frames found above the STE threshold
+train,17MTH,u.wav,-25.0,12.664760595224829,none,No speech frames found above the STE threshold
+train,18MNK,a.wav,-25.0,12.664760595224829,none,No speech frames found above the STE threshold
+train,18MNK,e.wav,-25.0,12.664760595224829,none,No speech frames found above the STE threshold
+train,18MNK,i.wav,-25.0,12.664760595224829,none,No speech frames found above the STE threshold
+train,18MNK,o.wav,-25.0,12.664760595224829,none,No speech frames found above the STE threshold
+train,18MNK,u.wav,-25.0,12.664760595224829,none,No speech frames found above the STE threshold
+train,19MXK,e.wav,-25.0,12.664760595224829,none,No speech frames found above the STE threshold
+train,19MXK,i.wav,-25.0,12.664760595224829,none,No speech frames found above the STE threshold
+train,19MXK,o.wav,-25.0,12.664760595224829,none,"Stable middle third has 133 samples, shorter than the 400-sample FFT frame"
+train,19MXK,u.wav,-25.0,12.664760595224829,none,No speech frames found above the STE threshold
+train,20MVK,a.wav,-25.0,12.664760595224829,none,No speech frames found above the STE threshold
+train,20MVK,e.wav,-25.0,12.664760595224829,none,No speech frames found above the STE threshold
+train,20MVK,i.wav,-25.0,12.664760595224829,none,No speech frames found above the STE threshold
+train,20MVK,o.wav,-25.0,12.664760595224829,none,No speech frames found above the STE threshold
+train,20MVK,u.wav,-25.0,12.664760595224829,none,No speech frames found above the STE threshold
+train,21MTL,a.wav,-25.0,12.664760595224829,none,No speech frames found above the STE threshold
+train,21MTL,e.wav,-25.0,12.664760595224829,none,No speech frames found above the STE threshold
+train,21MTL,i.wav,-25.0,12.664760595224829,none,No speech frames found above the STE threshold
+train,21MTL,o.wav,-25.0,12.664760595224829,none,No speech frames found above the STE threshold
+train,21MTL,u.wav,-25.0,12.664760595224829,none,No speech frames found above the STE threshold
+train,22MHL,a.wav,-25.0,12.664760595224829,none,"Stable middle third has 133 samples, shorter than the 400-sample FFT frame"
+train,22MHL,e.wav,-25.0,12.664760595224829,none,No speech frames found above the STE threshold
+train,22MHL,i.wav,-25.0,12.664760595224829,none,No speech frames found above the STE threshold
+train,22MHL,u.wav,-25.0,12.664760595224829,none,No speech frames found above the STE threshold
+train,23MTL,a.wav,-25.0,12.664760595224829,none,No speech frames found above the STE threshold
+train,23MTL,e.wav,-25.0,12.664760595224829,none,No speech frames found above the STE threshold
+train,23MTL,i.wav,-25.0,12.664760595224829,none,No speech frames found above the STE threshold
+train,23MTL,o.wav,-25.0,12.664760595224829,none,No speech frames found above the STE threshold
+train,23MTL,u.wav,-25.0,12.664760595224829,none,No speech frames found above the STE threshold
+train,24FTL,a.wav,-25.0,12.664760595224829,none,No speech frames found above the STE threshold
+train,24FTL,e.wav,-25.0,12.664760595224829,none,No speech frames found above the STE threshold
+train,24FTL,i.wav,-25.0,12.664760595224829,none,No speech frames found above the STE threshold
+train,24FTL,o.wav,-25.0,12.664760595224829,none,No speech frames found above the STE threshold
+train,24FTL,u.wav,-25.0,12.664760595224829,none,No speech frames found above the STE threshold
+train,25MLM,a.wav,-25.0,12.664760595224829,none,No speech frames found above the STE threshold
+train,25MLM,e.wav,-25.0,12.664760595224829,none,No speech frames found above the STE threshold
+train,25MLM,i.wav,-25.0,12.664760595224829,none,No speech frames found above the STE threshold
+train,25MLM,o.wav,-25.0,12.664760595224829,none,No speech frames found above the STE threshold
+train,25MLM,u.wav,-25.0,12.664760595224829,none,No speech frames found above the STE threshold
+train,27MCM,a.wav,-25.0,12.664760595224829,none,No speech frames found above the STE threshold
+train,27MCM,e.wav,-25.0,12.664760595224829,none,No speech frames found above the STE threshold
+train,27MCM,i.wav,-25.0,12.664760595224829,none,No speech frames found above the STE threshold
+train,27MCM,o.wav,-25.0,12.664760595224829,none,No speech frames found above the STE threshold
+train,27MCM,u.wav,-25.0,12.664760595224829,none,No speech frames found above the STE threshold
+train,28MVN,a.wav,-25.0,12.664760595224829,none,No speech frames found above the STE threshold
+train,28MVN,e.wav,-25.0,12.664760595224829,none,No speech frames found above the STE threshold
+train,28MVN,i.wav,-25.0,12.664760595224829,none,No speech frames found above the STE threshold
+train,28MVN,o.wav,-25.0,12.664760595224829,none,No speech frames found above the STE threshold
+train,28MVN,u.wav,-25.0,12.664760595224829,none,No speech frames found above the STE threshold
+train,29MHN,i.wav,-25.0,12.664760595224829,none,No speech frames found above the STE threshold
+train,29MHN,u.wav,-25.0,12.664760595224829,none,No speech frames found above the STE threshold
+train,30FTN,a.wav,-25.0,12.664760595224829,none,No speech frames found above the STE threshold
+train,30FTN,e.wav,-25.0,12.664760595224829,none,No speech frames found above the STE threshold
+train,30FTN,i.wav,-25.0,12.664760595224829,none,No speech frames found above the STE threshold
+train,30FTN,o.wav,-25.0,12.664760595224829,none,No speech frames found above the STE threshold
+train,30FTN,u.wav,-25.0,12.664760595224829,none,No speech frames found above the STE threshold
+train,24FTL,o.wav,-25.0,0.10330689304430658,l1,"Stable middle third has 133 samples, shorter than the 400-sample FFT frame"
+train,30FTN,i.wav,-25.0,0.10330689304430658,l1,"Stable middle third has 267 samples, shorter than the 400-sample FFT frame"
+train,04MHB,u.wav,-25.0,0.310061031455795,l1,"Stable middle third has 267 samples, shorter than the 400-sample FFT frame"
+train,14FHH,e.wav,-25.0,0.310061031455795,l1,No speech frames found above the STE threshold
+train,24FTL,a.wav,-25.0,0.310061031455795,l1,No speech frames found above the STE threshold
+train,24FTL,e.wav,-25.0,0.310061031455795,l1,No speech frames found above the STE threshold
+train,24FTL,o.wav,-25.0,0.310061031455795,l1,No speech frames found above the STE threshold
+train,30FTN,a.wav,-25.0,0.310061031455795,l1,No speech frames found above the STE threshold
+train,30FTN,e.wav,-25.0,0.310061031455795,l1,No speech frames found above the STE threshold
+train,30FTN,i.wav,-25.0,0.310061031455795,l1,No speech frames found above the STE threshold
+train,30FTN,o.wav,-25.0,0.310061031455795,l1,No speech frames found above the STE threshold
+train,30FTN,u.wav,-25.0,0.310061031455795,l1,No speech frames found above the STE threshold
+train,02FVA,i.wav,-25.0,0.8734631425957201,l1,No speech frames found above the STE threshold
+train,03MAB,i.wav,-25.0,0.8734631425957201,l1,"Stable middle third has 267 samples, shorter than the 400-sample FFT frame"
+train,03MAB,u.wav,-25.0,0.8734631425957201,l1,"Stable middle third has 133 samples, shorter than the 400-sample FFT frame"
+train,04MHB,i.wav,-25.0,0.8734631425957201,l1,No speech frames found above the STE threshold
+train,04MHB,u.wav,-25.0,0.8734631425957201,l1,No speech frames found above the STE threshold
+train,07FTC,i.wav,-25.0,0.8734631425957201,l1,No speech frames found above the STE threshold
+train,09MPD,e.wav,-25.0,0.8734631425957201,l1,"Stable middle third has 133 samples, shorter than the 400-sample FFT frame"
+train,09MPD,i.wav,-25.0,0.8734631425957201,l1,No speech frames found above the STE threshold
+train,09MPD,u.wav,-25.0,0.8734631425957201,l1,"Stable middle third has 133 samples, shorter than the 400-sample FFT frame"
+train,10MSD,i.wav,-25.0,0.8734631425957201,l1,No speech frames found above the STE threshold
+train,14FHH,a.wav,-25.0,0.8734631425957201,l1,No speech frames found above the STE threshold
+train,14FHH,e.wav,-25.0,0.8734631425957201,l1,No speech frames found above the STE threshold
+train,14FHH,i.wav,-25.0,0.8734631425957201,l1,No speech frames found above the STE threshold
+train,14FHH,o.wav,-25.0,0.8734631425957201,l1,No speech frames found above the STE threshold
+train,14FHH,u.wav,-25.0,0.8734631425957201,l1,No speech frames found above the STE threshold
+train,21MTL,i.wav,-25.0,0.8734631425957201,l1,"Stable middle third has 133 samples, shorter than the 400-sample FFT frame"
+train,21MTL,u.wav,-25.0,0.8734631425957201,l1,No speech frames found above the STE threshold
+train,24FTL,a.wav,-25.0,0.8734631425957201,l1,No speech frames found above the STE threshold
+train,24FTL,e.wav,-25.0,0.8734631425957201,l1,No speech frames found above the STE threshold
+train,24FTL,i.wav,-25.0,0.8734631425957201,l1,"Stable middle third has 133 samples, shorter than the 400-sample FFT frame"
+train,24FTL,o.wav,-25.0,0.8734631425957201,l1,No speech frames found above the STE threshold
+train,24FTL,u.wav,-25.0,0.8734631425957201,l1,"Stable middle third has 267 samples, shorter than the 400-sample FFT frame"
+train,25MLM,i.wav,-25.0,0.8734631425957201,l1,No speech frames found above the STE threshold
+train,28MVN,i.wav,-25.0,0.8734631425957201,l1,"Stable middle third has 133 samples, shorter than the 400-sample FFT frame"
+train,28MVN,u.wav,-25.0,0.8734631425957201,l1,No speech frames found above the STE threshold
+train,30FTN,a.wav,-25.0,0.8734631425957201,l1,No speech frames found above the STE threshold
+train,30FTN,e.wav,-25.0,0.8734631425957201,l1,No speech frames found above the STE threshold
+train,30FTN,i.wav,-25.0,0.8734631425957201,l1,No speech frames found above the STE threshold
+train,30FTN,o.wav,-25.0,0.8734631425957201,l1,No speech frames found above the STE threshold
+train,30FTN,u.wav,-25.0,0.8734631425957201,l1,No speech frames found above the STE threshold
+train,01MDA,e.wav,-25.0,1.8924546476018929,l1,"Stable middle third has 267 samples, shorter than the 400-sample FFT frame"
+train,01MDA,i.wav,-25.0,1.8924546476018929,l1,No speech frames found above the STE threshold
+train,02FVA,i.wav,-25.0,1.8924546476018929,l1,No speech frames found above the STE threshold
+train,02FVA,u.wav,-25.0,1.8924546476018929,l1,No speech frames found above the STE threshold
+train,03MAB,i.wav,-25.0,1.8924546476018929,l1,No speech frames found above the STE threshold
+train,03MAB,o.wav,-25.0,1.8924546476018929,l1,No speech frames found above the STE threshold
+train,03MAB,u.wav,-25.0,1.8924546476018929,l1,No speech frames found above the STE threshold
+train,04MHB,e.wav,-25.0,1.8924546476018929,l1,No speech frames found above the STE threshold
+train,04MHB,i.wav,-25.0,1.8924546476018929,l1,No speech frames found above the STE threshold
+train,04MHB,o.wav,-25.0,1.8924546476018929,l1,"Stable middle third has 133 samples, shorter than the 400-sample FFT frame"
+train,04MHB,u.wav,-25.0,1.8924546476018929,l1,No speech frames found above the STE threshold
+train,07FTC,i.wav,-25.0,1.8924546476018929,l1,No speech frames found above the STE threshold
+train,07FTC,u.wav,-25.0,1.8924546476018929,l1,No speech frames found above the STE threshold
+train,08MLD,e.wav,-25.0,1.8924546476018929,l1,No speech frames found above the STE threshold
+train,08MLD,i.wav,-25.0,1.8924546476018929,l1,No speech frames found above the STE threshold
+train,08MLD,u.wav,-25.0,1.8924546476018929,l1,"Stable middle third has 267 samples, shorter than the 400-sample FFT frame"
+train,09MPD,a.wav,-25.0,1.8924546476018929,l1,"Stable middle third has 267 samples, shorter than the 400-sample FFT frame"
+train,09MPD,e.wav,-25.0,1.8924546476018929,l1,No speech frames found above the STE threshold
+train,09MPD,i.wav,-25.0,1.8924546476018929,l1,No speech frames found above the STE threshold
+train,09MPD,u.wav,-25.0,1.8924546476018929,l1,No speech frames found above the STE threshold
+train,10MSD,i.wav,-25.0,1.8924546476018929,l1,No speech frames found above the STE threshold
+train,10MSD,u.wav,-25.0,1.8924546476018929,l1,No speech frames found above the STE threshold
+train,11MVD,e.wav,-25.0,1.8924546476018929,l1,No speech frames found above the STE threshold
+train,11MVD,i.wav,-25.0,1.8924546476018929,l1,"Stable middle third has 267 samples, shorter than the 400-sample FFT frame"
+train,11MVD,u.wav,-25.0,1.8924546476018929,l1,"Stable middle third has 267 samples, shorter than the 400-sample FFT frame"
+train,12FTD,a.wav,-25.0,1.8924546476018929,l1,No speech frames found above the STE threshold
+train,12FTD,e.wav,-25.0,1.8924546476018929,l1,No speech frames found above the STE threshold
+train,12FTD,i.wav,-25.0,1.8924546476018929,l1,No speech frames found above the STE threshold
+train,12FTD,o.wav,-25.0,1.8924546476018929,l1,"Stable middle third has 267 samples, shorter than the 400-sample FFT frame"
+train,12FTD,u.wav,-25.0,1.8924546476018929,l1,No speech frames found above the STE threshold
+train,14FHH,a.wav,-25.0,1.8924546476018929,l1,No speech frames found above the STE threshold
+train,14FHH,e.wav,-25.0,1.8924546476018929,l1,No speech frames found above the STE threshold
+train,14FHH,i.wav,-25.0,1.8924546476018929,l1,No speech frames found above the STE threshold
+train,14FHH,o.wav,-25.0,1.8924546476018929,l1,No speech frames found above the STE threshold
+train,14FHH,u.wav,-25.0,1.8924546476018929,l1,No speech frames found above the STE threshold
+train,17MTH,i.wav,-25.0,1.8924546476018929,l1,No speech frames found above the STE threshold
+train,17MTH,u.wav,-25.0,1.8924546476018929,l1,"Stable middle third has 133 samples, shorter than the 400-sample FFT frame"
+train,21MTL,a.wav,-25.0,1.8924546476018929,l1,"Stable middle third has 267 samples, shorter than the 400-sample FFT frame"
+train,21MTL,e.wav,-25.0,1.8924546476018929,l1,No speech frames found above the STE threshold
+train,21MTL,i.wav,-25.0,1.8924546476018929,l1,No speech frames found above the STE threshold
+train,21MTL,o.wav,-25.0,1.8924546476018929,l1,No speech frames found above the STE threshold
+train,21MTL,u.wav,-25.0,1.8924546476018929,l1,No speech frames found above the STE threshold
+train,24FTL,a.wav,-25.0,1.8924546476018929,l1,No speech frames found above the STE threshold
+train,24FTL,e.wav,-25.0,1.8924546476018929,l1,No speech frames found above the STE threshold
+train,24FTL,i.wav,-25.0,1.8924546476018929,l1,No speech frames found above the STE threshold
+train,24FTL,o.wav,-25.0,1.8924546476018929,l1,No speech frames found above the STE threshold
+train,24FTL,u.wav,-25.0,1.8924546476018929,l1,No speech frames found above the STE threshold
+train,25MLM,e.wav,-25.0,1.8924546476018929,l1,No speech frames found above the STE threshold
+train,25MLM,i.wav,-25.0,1.8924546476018929,l1,No speech frames found above the STE threshold
+train,25MLM,u.wav,-25.0,1.8924546476018929,l1,No speech frames found above the STE threshold
+train,27MCM,i.wav,-25.0,1.8924546476018929,l1,"Stable middle third has 133 samples, shorter than the 400-sample FFT frame"
+train,27MCM,u.wav,-25.0,1.8924546476018929,l1,No speech frames found above the STE threshold
+train,28MVN,e.wav,-25.0,1.8924546476018929,l1,"Stable middle third has 267 samples, shorter than the 400-sample FFT frame"
+train,28MVN,i.wav,-25.0,1.8924546476018929,l1,No speech frames found above the STE threshold
+train,28MVN,o.wav,-25.0,1.8924546476018929,l1,No speech frames found above the STE threshold
+train,28MVN,u.wav,-25.0,1.8924546476018929,l1,No speech frames found above the STE threshold
+train,30FTN,a.wav,-25.0,1.8924546476018929,l1,No speech frames found above the STE threshold
+train,30FTN,e.wav,-25.0,1.8924546476018929,l1,No speech frames found above the STE threshold
+train,30FTN,i.wav,-25.0,1.8924546476018929,l1,No speech frames found above the STE threshold
+train,30FTN,o.wav,-25.0,1.8924546476018929,l1,No speech frames found above the STE threshold
+train,30FTN,u.wav,-25.0,1.8924546476018929,l1,No speech frames found above the STE threshold
+train,01MDA,e.wav,-25.0,4.059837591526255,l1,No speech frames found above the STE threshold
+train,01MDA,i.wav,-25.0,4.059837591526255,l1,No speech frames found above the STE threshold
+train,01MDA,u.wav,-25.0,4.059837591526255,l1,No speech frames found above the STE threshold
+train,02FVA,e.wav,-25.0,4.059837591526255,l1,No speech frames found above the STE threshold
+train,02FVA,i.wav,-25.0,4.059837591526255,l1,No speech frames found above the STE threshold
+train,02FVA,u.wav,-25.0,4.059837591526255,l1,No speech frames found above the STE threshold
+train,03MAB,a.wav,-25.0,4.059837591526255,l1,"Stable middle third has 267 samples, shorter than the 400-sample FFT frame"
+train,03MAB,e.wav,-25.0,4.059837591526255,l1,"Stable middle third has 133 samples, shorter than the 400-sample FFT frame"
+train,03MAB,i.wav,-25.0,4.059837591526255,l1,No speech frames found above the STE threshold
+train,03MAB,o.wav,-25.0,4.059837591526255,l1,No speech frames found above the STE threshold
+train,03MAB,u.wav,-25.0,4.059837591526255,l1,No speech frames found above the STE threshold
+train,04MHB,a.wav,-25.0,4.059837591526255,l1,No speech frames found above the STE threshold
+train,04MHB,e.wav,-25.0,4.059837591526255,l1,No speech frames found above the STE threshold
+train,04MHB,i.wav,-25.0,4.059837591526255,l1,No speech frames found above the STE threshold
+train,04MHB,o.wav,-25.0,4.059837591526255,l1,No speech frames found above the STE threshold
+train,04MHB,u.wav,-25.0,4.059837591526255,l1,No speech frames found above the STE threshold
+train,05MVB,i.wav,-25.0,4.059837591526255,l1,No speech frames found above the STE threshold
+train,05MVB,u.wav,-25.0,4.059837591526255,l1,"Stable middle third has 133 samples, shorter than the 400-sample FFT frame"
+train,06FTB,a.wav,-25.0,4.059837591526255,l1,No speech frames found above the STE threshold
+train,06FTB,e.wav,-25.0,4.059837591526255,l1,No speech frames found above the STE threshold
+train,06FTB,o.wav,-25.0,4.059837591526255,l1,"Stable middle third has 267 samples, shorter than the 400-sample FFT frame"
+train,07FTC,e.wav,-25.0,4.059837591526255,l1,No speech frames found above the STE threshold
+train,07FTC,i.wav,-25.0,4.059837591526255,l1,No speech frames found above the STE threshold
+train,07FTC,u.wav,-25.0,4.059837591526255,l1,No speech frames found above the STE threshold
+train,08MLD,a.wav,-25.0,4.059837591526255,l1,No speech frames found above the STE threshold
+train,08MLD,e.wav,-25.0,4.059837591526255,l1,No speech frames found above the STE threshold
+train,08MLD,i.wav,-25.0,4.059837591526255,l1,No speech frames found above the STE threshold
+train,08MLD,u.wav,-25.0,4.059837591526255,l1,No speech frames found above the STE threshold
+train,09MPD,a.wav,-25.0,4.059837591526255,l1,No speech frames found above the STE threshold
+train,09MPD,e.wav,-25.0,4.059837591526255,l1,No speech frames found above the STE threshold
+train,09MPD,i.wav,-25.0,4.059837591526255,l1,No speech frames found above the STE threshold
+train,09MPD,o.wav,-25.0,4.059837591526255,l1,No speech frames found above the STE threshold
+train,09MPD,u.wav,-25.0,4.059837591526255,l1,No speech frames found above the STE threshold
+train,10MSD,a.wav,-25.0,4.059837591526255,l1,"Stable middle third has 267 samples, shorter than the 400-sample FFT frame"
+train,10MSD,e.wav,-25.0,4.059837591526255,l1,No speech frames found above the STE threshold
+train,10MSD,i.wav,-25.0,4.059837591526255,l1,No speech frames found above the STE threshold
+train,10MSD,o.wav,-25.0,4.059837591526255,l1,No speech frames found above the STE threshold
+train,10MSD,u.wav,-25.0,4.059837591526255,l1,No speech frames found above the STE threshold
+train,11MVD,a.wav,-25.0,4.059837591526255,l1,No speech frames found above the STE threshold
+train,11MVD,e.wav,-25.0,4.059837591526255,l1,No speech frames found above the STE threshold
+train,11MVD,i.wav,-25.0,4.059837591526255,l1,No speech frames found above the STE threshold
+train,11MVD,o.wav,-25.0,4.059837591526255,l1,"Stable middle third has 133 samples, shorter than the 400-sample FFT frame"
+train,11MVD,u.wav,-25.0,4.059837591526255,l1,No speech frames found above the STE threshold
+train,12FTD,a.wav,-25.0,4.059837591526255,l1,No speech frames found above the STE threshold
+train,12FTD,e.wav,-25.0,4.059837591526255,l1,No speech frames found above the STE threshold
+train,12FTD,i.wav,-25.0,4.059837591526255,l1,No speech frames found above the STE threshold
+train,12FTD,o.wav,-25.0,4.059837591526255,l1,No speech frames found above the STE threshold
+train,12FTD,u.wav,-25.0,4.059837591526255,l1,No speech frames found above the STE threshold
+train,14FHH,a.wav,-25.0,4.059837591526255,l1,No speech frames found above the STE threshold
+train,14FHH,e.wav,-25.0,4.059837591526255,l1,No speech frames found above the STE threshold
+train,14FHH,i.wav,-25.0,4.059837591526255,l1,No speech frames found above the STE threshold
+train,14FHH,o.wav,-25.0,4.059837591526255,l1,No speech frames found above the STE threshold
+train,14FHH,u.wav,-25.0,4.059837591526255,l1,No speech frames found above the STE threshold
+train,15MMH,i.wav,-25.0,4.059837591526255,l1,"Stable middle third has 267 samples, shorter than the 400-sample FFT frame"
+train,17MTH,e.wav,-25.0,4.059837591526255,l1,No speech frames found above the STE threshold
+train,17MTH,i.wav,-25.0,4.059837591526255,l1,No speech frames found above the STE threshold
+train,17MTH,u.wav,-25.0,4.059837591526255,l1,No speech frames found above the STE threshold
+train,18MNK,i.wav,-25.0,4.059837591526255,l1,No speech frames found above the STE threshold
+train,18MNK,u.wav,-25.0,4.059837591526255,l1,No speech frames found above the STE threshold
+train,20MVK,a.wav,-25.0,4.059837591526255,l1,"Stable middle third has 133 samples, shorter than the 400-sample FFT frame"
+train,20MVK,e.wav,-25.0,4.059837591526255,l1,No speech frames found above the STE threshold
+train,20MVK,i.wav,-25.0,4.059837591526255,l1,"Stable middle third has 267 samples, shorter than the 400-sample FFT frame"
+train,21MTL,a.wav,-25.0,4.059837591526255,l1,No speech frames found above the STE threshold
+train,21MTL,e.wav,-25.0,4.059837591526255,l1,No speech frames found above the STE threshold
+train,21MTL,i.wav,-25.0,4.059837591526255,l1,No speech frames found above the STE threshold
+train,21MTL,o.wav,-25.0,4.059837591526255,l1,No speech frames found above the STE threshold
+train,21MTL,u.wav,-25.0,4.059837591526255,l1,No speech frames found above the STE threshold
+train,22MHL,i.wav,-25.0,4.059837591526255,l1,No speech frames found above the STE threshold
+train,23MTL,e.wav,-25.0,4.059837591526255,l1,"Stable middle third has 133 samples, shorter than the 400-sample FFT frame"
+train,23MTL,i.wav,-25.0,4.059837591526255,l1,No speech frames found above the STE threshold
+train,24FTL,a.wav,-25.0,4.059837591526255,l1,No speech frames found above the STE threshold
+train,24FTL,e.wav,-25.0,4.059837591526255,l1,No speech frames found above the STE threshold
+train,24FTL,i.wav,-25.0,4.059837591526255,l1,No speech frames found above the STE threshold
+train,24FTL,o.wav,-25.0,4.059837591526255,l1,No speech frames found above the STE threshold
+train,24FTL,u.wav,-25.0,4.059837591526255,l1,No speech frames found above the STE threshold
+train,25MLM,a.wav,-25.0,4.059837591526255,l1,No speech frames found above the STE threshold
+train,25MLM,e.wav,-25.0,4.059837591526255,l1,No speech frames found above the STE threshold
+train,25MLM,i.wav,-25.0,4.059837591526255,l1,No speech frames found above the STE threshold
+train,25MLM,u.wav,-25.0,4.059837591526255,l1,No speech frames found above the STE threshold
+train,27MCM,e.wav,-25.0,4.059837591526255,l1,"Stable middle third has 267 samples, shorter than the 400-sample FFT frame"
+train,27MCM,i.wav,-25.0,4.059837591526255,l1,No speech frames found above the STE threshold
+train,27MCM,u.wav,-25.0,4.059837591526255,l1,No speech frames found above the STE threshold
+train,28MVN,a.wav,-25.0,4.059837591526255,l1,No speech frames found above the STE threshold
+train,28MVN,e.wav,-25.0,4.059837591526255,l1,No speech frames found above the STE threshold
+train,28MVN,i.wav,-25.0,4.059837591526255,l1,No speech frames found above the STE threshold
+train,28MVN,o.wav,-25.0,4.059837591526255,l1,No speech frames found above the STE threshold
+train,28MVN,u.wav,-25.0,4.059837591526255,l1,No speech frames found above the STE threshold
+train,30FTN,a.wav,-25.0,4.059837591526255,l1,No speech frames found above the STE threshold
+train,30FTN,e.wav,-25.0,4.059837591526255,l1,No speech frames found above the STE threshold
+train,30FTN,i.wav,-25.0,4.059837591526255,l1,No speech frames found above the STE threshold
+train,30FTN,o.wav,-25.0,4.059837591526255,l1,No speech frames found above the STE threshold
+train,30FTN,u.wav,-25.0,4.059837591526255,l1,No speech frames found above the STE threshold
+train,01MDA,a.wav,-25.0,12.664760595224829,l1,No speech frames found above the STE threshold
+train,01MDA,e.wav,-25.0,12.664760595224829,l1,No speech frames found above the STE threshold
+train,01MDA,i.wav,-25.0,12.664760595224829,l1,No speech frames found above the STE threshold
+train,01MDA,o.wav,-25.0,12.664760595224829,l1,No speech frames found above the STE threshold
+train,01MDA,u.wav,-25.0,12.664760595224829,l1,No speech frames found above the STE threshold
+train,02FVA,a.wav,-25.0,12.664760595224829,l1,No speech frames found above the STE threshold
+train,02FVA,e.wav,-25.0,12.664760595224829,l1,No speech frames found above the STE threshold
+train,02FVA,i.wav,-25.0,12.664760595224829,l1,No speech frames found above the STE threshold
+train,02FVA,o.wav,-25.0,12.664760595224829,l1,No speech frames found above the STE threshold
+train,02FVA,u.wav,-25.0,12.664760595224829,l1,No speech frames found above the STE threshold
+train,03MAB,a.wav,-25.0,12.664760595224829,l1,No speech frames found above the STE threshold
+train,03MAB,e.wav,-25.0,12.664760595224829,l1,No speech frames found above the STE threshold
+train,03MAB,i.wav,-25.0,12.664760595224829,l1,No speech frames found above the STE threshold
+train,03MAB,o.wav,-25.0,12.664760595224829,l1,No speech frames found above the STE threshold
+train,03MAB,u.wav,-25.0,12.664760595224829,l1,No speech frames found above the STE threshold
+train,04MHB,a.wav,-25.0,12.664760595224829,l1,No speech frames found above the STE threshold
+train,04MHB,e.wav,-25.0,12.664760595224829,l1,No speech frames found above the STE threshold
+train,04MHB,i.wav,-25.0,12.664760595224829,l1,No speech frames found above the STE threshold
+train,04MHB,o.wav,-25.0,12.664760595224829,l1,No speech frames found above the STE threshold
+train,04MHB,u.wav,-25.0,12.664760595224829,l1,No speech frames found above the STE threshold
+train,05MVB,a.wav,-25.0,12.664760595224829,l1,No speech frames found above the STE threshold
+train,05MVB,e.wav,-25.0,12.664760595224829,l1,No speech frames found above the STE threshold
+train,05MVB,i.wav,-25.0,12.664760595224829,l1,No speech frames found above the STE threshold
+train,05MVB,u.wav,-25.0,12.664760595224829,l1,No speech frames found above the STE threshold
+train,06FTB,a.wav,-25.0,12.664760595224829,l1,No speech frames found above the STE threshold
+train,06FTB,e.wav,-25.0,12.664760595224829,l1,No speech frames found above the STE threshold
+train,06FTB,i.wav,-25.0,12.664760595224829,l1,No speech frames found above the STE threshold
+train,06FTB,o.wav,-25.0,12.664760595224829,l1,No speech frames found above the STE threshold
+train,06FTB,u.wav,-25.0,12.664760595224829,l1,No speech frames found above the STE threshold
+train,07FTC,a.wav,-25.0,12.664760595224829,l1,No speech frames found above the STE threshold
+train,07FTC,e.wav,-25.0,12.664760595224829,l1,No speech frames found above the STE threshold
+train,07FTC,i.wav,-25.0,12.664760595224829,l1,No speech frames found above the STE threshold
+train,07FTC,u.wav,-25.0,12.664760595224829,l1,No speech frames found above the STE threshold
+train,08MLD,a.wav,-25.0,12.664760595224829,l1,No speech frames found above the STE threshold
+train,08MLD,e.wav,-25.0,12.664760595224829,l1,No speech frames found above the STE threshold
+train,08MLD,i.wav,-25.0,12.664760595224829,l1,No speech frames found above the STE threshold
+train,08MLD,o.wav,-25.0,12.664760595224829,l1,No speech frames found above the STE threshold
+train,08MLD,u.wav,-25.0,12.664760595224829,l1,No speech frames found above the STE threshold
+train,09MPD,a.wav,-25.0,12.664760595224829,l1,No speech frames found above the STE threshold
+train,09MPD,e.wav,-25.0,12.664760595224829,l1,No speech frames found above the STE threshold
+train,09MPD,i.wav,-25.0,12.664760595224829,l1,No speech frames found above the STE threshold
+train,09MPD,o.wav,-25.0,12.664760595224829,l1,No speech frames found above the STE threshold
+train,09MPD,u.wav,-25.0,12.664760595224829,l1,No speech frames found above the STE threshold
+train,10MSD,a.wav,-25.0,12.664760595224829,l1,No speech frames found above the STE threshold
+train,10MSD,e.wav,-25.0,12.664760595224829,l1,No speech frames found above the STE threshold
+train,10MSD,i.wav,-25.0,12.664760595224829,l1,No speech frames found above the STE threshold
+train,10MSD,o.wav,-25.0,12.664760595224829,l1,No speech frames found above the STE threshold
+train,10MSD,u.wav,-25.0,12.664760595224829,l1,No speech frames found above the STE threshold
+train,11MVD,a.wav,-25.0,12.664760595224829,l1,No speech frames found above the STE threshold
+train,11MVD,e.wav,-25.0,12.664760595224829,l1,No speech frames found above the STE threshold
+train,11MVD,i.wav,-25.0,12.664760595224829,l1,No speech frames found above the STE threshold
+train,11MVD,o.wav,-25.0,12.664760595224829,l1,No speech frames found above the STE threshold
+train,11MVD,u.wav,-25.0,12.664760595224829,l1,No speech frames found above the STE threshold
+train,12FTD,a.wav,-25.0,12.664760595224829,l1,No speech frames found above the STE threshold
+train,12FTD,e.wav,-25.0,12.664760595224829,l1,No speech frames found above the STE threshold
+train,12FTD,i.wav,-25.0,12.664760595224829,l1,No speech frames found above the STE threshold
+train,12FTD,o.wav,-25.0,12.664760595224829,l1,No speech frames found above the STE threshold
+train,12FTD,u.wav,-25.0,12.664760595224829,l1,No speech frames found above the STE threshold
+train,14FHH,a.wav,-25.0,12.664760595224829,l1,No speech frames found above the STE threshold
+train,14FHH,e.wav,-25.0,12.664760595224829,l1,No speech frames found above the STE threshold
+train,14FHH,i.wav,-25.0,12.664760595224829,l1,No speech frames found above the STE threshold
+train,14FHH,o.wav,-25.0,12.664760595224829,l1,No speech frames found above the STE threshold
+train,14FHH,u.wav,-25.0,12.664760595224829,l1,No speech frames found above the STE threshold
+train,15MMH,a.wav,-25.0,12.664760595224829,l1,No speech frames found above the STE threshold
+train,15MMH,e.wav,-25.0,12.664760595224829,l1,No speech frames found above the STE threshold
+train,15MMH,i.wav,-25.0,12.664760595224829,l1,No speech frames found above the STE threshold
+train,15MMH,o.wav,-25.0,12.664760595224829,l1,No speech frames found above the STE threshold
+train,15MMH,u.wav,-25.0,12.664760595224829,l1,"Stable middle third has 133 samples, shorter than the 400-sample FFT frame"
+train,16FTH,a.wav,-25.0,12.664760595224829,l1,No speech frames found above the STE threshold
+train,16FTH,i.wav,-25.0,12.664760595224829,l1,"Stable middle third has 267 samples, shorter than the 400-sample FFT frame"
+train,17MTH,a.wav,-25.0,12.664760595224829,l1,No speech frames found above the STE threshold
+train,17MTH,e.wav,-25.0,12.664760595224829,l1,No speech frames found above the STE threshold
+train,17MTH,i.wav,-25.0,12.664760595224829,l1,No speech frames found above the STE threshold
+train,17MTH,o.wav,-25.0,12.664760595224829,l1,No speech frames found above the STE threshold
+train,17MTH,u.wav,-25.0,12.664760595224829,l1,No speech frames found above the STE threshold
+train,18MNK,a.wav,-25.0,12.664760595224829,l1,No speech frames found above the STE threshold
+train,18MNK,e.wav,-25.0,12.664760595224829,l1,No speech frames found above the STE threshold
+train,18MNK,i.wav,-25.0,12.664760595224829,l1,No speech frames found above the STE threshold
+train,18MNK,o.wav,-25.0,12.664760595224829,l1,No speech frames found above the STE threshold
+train,18MNK,u.wav,-25.0,12.664760595224829,l1,No speech frames found above the STE threshold
+train,19MXK,e.wav,-25.0,12.664760595224829,l1,No speech frames found above the STE threshold
+train,19MXK,i.wav,-25.0,12.664760595224829,l1,No speech frames found above the STE threshold
+train,19MXK,o.wav,-25.0,12.664760595224829,l1,"Stable middle third has 133 samples, shorter than the 400-sample FFT frame"
+train,19MXK,u.wav,-25.0,12.664760595224829,l1,No speech frames found above the STE threshold
+train,20MVK,a.wav,-25.0,12.664760595224829,l1,No speech frames found above the STE threshold
+train,20MVK,e.wav,-25.0,12.664760595224829,l1,No speech frames found above the STE threshold
+train,20MVK,i.wav,-25.0,12.664760595224829,l1,No speech frames found above the STE threshold
+train,20MVK,o.wav,-25.0,12.664760595224829,l1,No speech frames found above the STE threshold
+train,20MVK,u.wav,-25.0,12.664760595224829,l1,No speech frames found above the STE threshold
+train,21MTL,a.wav,-25.0,12.664760595224829,l1,No speech frames found above the STE threshold
+train,21MTL,e.wav,-25.0,12.664760595224829,l1,No speech frames found above the STE threshold
+train,21MTL,i.wav,-25.0,12.664760595224829,l1,No speech frames found above the STE threshold
+train,21MTL,o.wav,-25.0,12.664760595224829,l1,No speech frames found above the STE threshold
+train,21MTL,u.wav,-25.0,12.664760595224829,l1,No speech frames found above the STE threshold
+train,22MHL,a.wav,-25.0,12.664760595224829,l1,"Stable middle third has 133 samples, shorter than the 400-sample FFT frame"
+train,22MHL,e.wav,-25.0,12.664760595224829,l1,No speech frames found above the STE threshold
+train,22MHL,i.wav,-25.0,12.664760595224829,l1,No speech frames found above the STE threshold
+train,22MHL,u.wav,-25.0,12.664760595224829,l1,No speech frames found above the STE threshold
+train,23MTL,a.wav,-25.0,12.664760595224829,l1,No speech frames found above the STE threshold
+train,23MTL,e.wav,-25.0,12.664760595224829,l1,No speech frames found above the STE threshold
+train,23MTL,i.wav,-25.0,12.664760595224829,l1,No speech frames found above the STE threshold
+train,23MTL,o.wav,-25.0,12.664760595224829,l1,No speech frames found above the STE threshold
+train,23MTL,u.wav,-25.0,12.664760595224829,l1,No speech frames found above the STE threshold
+train,24FTL,a.wav,-25.0,12.664760595224829,l1,No speech frames found above the STE threshold
+train,24FTL,e.wav,-25.0,12.664760595224829,l1,No speech frames found above the STE threshold
+train,24FTL,i.wav,-25.0,12.664760595224829,l1,No speech frames found above the STE threshold
+train,24FTL,o.wav,-25.0,12.664760595224829,l1,No speech frames found above the STE threshold
+train,24FTL,u.wav,-25.0,12.664760595224829,l1,No speech frames found above the STE threshold
+train,25MLM,a.wav,-25.0,12.664760595224829,l1,No speech frames found above the STE threshold
+train,25MLM,e.wav,-25.0,12.664760595224829,l1,No speech frames found above the STE threshold
+train,25MLM,i.wav,-25.0,12.664760595224829,l1,No speech frames found above the STE threshold
+train,25MLM,o.wav,-25.0,12.664760595224829,l1,No speech frames found above the STE threshold
+train,25MLM,u.wav,-25.0,12.664760595224829,l1,No speech frames found above the STE threshold
+train,27MCM,a.wav,-25.0,12.664760595224829,l1,No speech frames found above the STE threshold
+train,27MCM,e.wav,-25.0,12.664760595224829,l1,No speech frames found above the STE threshold
+train,27MCM,i.wav,-25.0,12.664760595224829,l1,No speech frames found above the STE threshold
+train,27MCM,o.wav,-25.0,12.664760595224829,l1,No speech frames found above the STE threshold
+train,27MCM,u.wav,-25.0,12.664760595224829,l1,No speech frames found above the STE threshold
+train,28MVN,a.wav,-25.0,12.664760595224829,l1,No speech frames found above the STE threshold
+train,28MVN,e.wav,-25.0,12.664760595224829,l1,No speech frames found above the STE threshold
+train,28MVN,i.wav,-25.0,12.664760595224829,l1,No speech frames found above the STE threshold
+train,28MVN,o.wav,-25.0,12.664760595224829,l1,No speech frames found above the STE threshold
+train,28MVN,u.wav,-25.0,12.664760595224829,l1,No speech frames found above the STE threshold
+train,29MHN,i.wav,-25.0,12.664760595224829,l1,No speech frames found above the STE threshold
+train,29MHN,u.wav,-25.0,12.664760595224829,l1,No speech frames found above the STE threshold
+train,30FTN,a.wav,-25.0,12.664760595224829,l1,No speech frames found above the STE threshold
+train,30FTN,e.wav,-25.0,12.664760595224829,l1,No speech frames found above the STE threshold
+train,30FTN,i.wav,-25.0,12.664760595224829,l1,No speech frames found above the STE threshold
+train,30FTN,o.wav,-25.0,12.664760595224829,l1,No speech frames found above the STE threshold
+train,30FTN,u.wav,-25.0,12.664760595224829,l1,No speech frames found above the STE threshold

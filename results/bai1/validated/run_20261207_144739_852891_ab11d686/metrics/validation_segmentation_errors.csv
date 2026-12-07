@@ -1,0 +1,2 @@
+﻿split,speaker_id,filename,threshold_db,error
+train,03MAB,a.wav,-10.0,"Stable middle third has 160 samples, shorter than the 400-sample FFT frame"

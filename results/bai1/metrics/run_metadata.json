@@ -1,0 +1,66 @@
+{
+  "dataset": {
+    "train_directory": "NguyenAmHuanLuyen-16k",
+    "train_speakers": 28,
+    "train_wav_files": 140,
+    "test_directory": "NguyenAmKiemThu-16k",
+    "test_speakers": 14,
+    "test_wav_files": 70,
+    "sample_rate_hz": 16000
+  },
+  "features": {
+    "n_fft_values": [
+      512,
+      1024,
+      2048
+    ],
+    "fft_frame_length_ms": 25.0,
+    "fft_frame_length_samples": 400,
+    "fft_frame_shift_ms": 10.0,
+    "fft_frame_shift_samples": 160,
+    "window": "symmetric Hamming",
+    "spectrum": "full-length FFT magnitude (NFFT bins)",
+    "stable_region": "middle third of detected vowel interval",
+    "template_averaging": "frames per speaker, then speaker vectors",
+    "distance": "Euclidean"
+  },
+  "segmentation": {
+    "method": "relative-frame-rms",
+    "status": "provisional_requires_course_confirmation",
+    "frame_ms": 10.0,
+    "relative_rms_threshold_db": -25.0,
+    "course_reference_available_in_docs": false
+  },
+  "best_nfft_candidates": [
+    512,
+    1024,
+    2048
+  ],
+  "selected_best_nfft_tie_break": "smallest NFFT",
+  "accuracy_summary": [
+    {
+      "n_fft": 512,
+      "correct": 49,
+      "total": 70,
+      "accuracy_percent": 70.0,
+      "is_accuracy_max": true,
+      "selected_best": true
+    },
+    {
+      "n_fft": 1024,
+      "correct": 49,
+      "total": 70,
+      "accuracy_percent": 70.0,
+      "is_accuracy_max": true,
+      "selected_best": false
+    },
+    {
+      "n_fft": 2048,
+      "correct": 49,
+      "total": 70,
+      "accuracy_percent": 70.0,
+      "is_accuracy_max": true,
+      "selected_best": false
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+﻿n_fft,threshold_db,correct,total,accuracy_percent,status,validation_selected_nfft,threshold_tie_break
+512,-20.0,96,140,68.57142857142857,valid,True,closest to baseline -25 dB
+1024,-20.0,96,140,68.57142857142857,valid,False,closest to baseline -25 dB
+2048,-20.0,96,140,68.57142857142857,valid,False,closest to baseline -25 dB

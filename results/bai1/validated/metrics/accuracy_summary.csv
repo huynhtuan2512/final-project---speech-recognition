@@ -1,0 +1,4 @@
+﻿n_fft,threshold_db,correct,total,accuracy_percent,validation_accuracy_percent,validation_selected_nfft
+512,-20.0,57,70,81.42857142857143,68.57142857142857,True
+1024,-20.0,57,70,81.42857142857143,68.57142857142857,False
+2048,-20.0,57,70,81.42857142857143,68.57142857142857,False
