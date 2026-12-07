@@ -1,4 +1,0 @@
-﻿n_fft,correct,total,accuracy_percent,is_accuracy_max,selected_best
-512,49,70,70.0,True,True
-1024,49,70,70.0,True,False
-2048,49,70,70.0,True,False

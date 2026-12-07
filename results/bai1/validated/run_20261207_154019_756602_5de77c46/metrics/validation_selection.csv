@@ -1,4 +1,0 @@
-﻿n_fft,spectrum_normalization,threshold_quantile,threshold_ste,correct,total,accuracy_percent,mean_nfft_validation_accuracy_percent,status,validation_selected_nfft,threshold_tie_break
-512,l1,0.7675000000000001,0.027482025031931718,34,35,97.14285714285714,97.14285714285715,valid,True,"normalization order none, l1; then highest STE candidate"
-1024,l1,0.7675000000000001,0.027482025031931718,34,35,97.14285714285714,97.14285714285715,valid,False,"normalization order none, l1; then highest STE candidate"
-2048,l1,0.7675000000000001,0.027482025031931718,34,35,97.14285714285714,97.14285714285715,valid,False,"normalization order none, l1; then highest STE candidate"
