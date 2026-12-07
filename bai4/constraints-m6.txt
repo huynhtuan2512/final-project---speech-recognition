@@ -1,0 +1,2 @@
+# Verified compatibility pin for hmmlearn 0.3.3
+numpy==2.4.6

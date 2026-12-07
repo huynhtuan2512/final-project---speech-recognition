@@ -1,0 +1,22 @@
+.venv/
+.uv-cache/
+.wheelhouse/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+/data/
+/artifacts/
+/results/
+/references/exam/
+/references/literature/
+/references/source-baseline/
+
+# Curate evidence explicitly. Runtime output and local corpora remain ignored.
+*.zip
+*.7z
+*.wav
+*.mp3
+*.flac
+*.pkl
+.env
+.env.*

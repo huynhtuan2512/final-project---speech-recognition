@@ -1,0 +1,18 @@
+{
+  "dataset": "validation-A-D",
+  "split": "validation",
+  "model_id": "bt4-optimized-rehearsal",
+  "total": 208,
+  "predicted": 208,
+  "scored": 208,
+  "correct": 204,
+  "accuracy": 98.07692307692308,
+  "failed": 0,
+  "viterbi_examples": 5,
+  "inference_seconds": 4.111481399995682,
+  "inference_median_ms": 19.15414999893983,
+  "elapsed_seconds": 8.30207689999952,
+  "viterbi_failed": 0,
+  "shared_speaker_codes": [],
+  "warnings": []
+}

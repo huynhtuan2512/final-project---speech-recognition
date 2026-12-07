@@ -1,0 +1,6 @@
+{
+  "numpy": "2.4.6",
+  "predictions_equal": 208,
+  "scores_compared": 10816,
+  "max_abs_score_diff": 0.0
+}

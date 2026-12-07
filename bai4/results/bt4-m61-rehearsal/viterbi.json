@@ -1,0 +1,47 @@
+{
+  "seed": 42,
+  "requested": 5,
+  "selected": [
+    {
+      "sample_id": "D/D08.wav",
+      "status": "ok",
+      "error": "",
+      "n_frames": 45,
+      "path_score": -1883.3096360940544,
+      "csv": "viterbi/sample-01.csv"
+    },
+    {
+      "sample_id": "A/A29.wav",
+      "status": "ok",
+      "error": "",
+      "n_frames": 52,
+      "path_score": -2726.3766607786692,
+      "csv": "viterbi/sample-02.csv"
+    },
+    {
+      "sample_id": "A/A07.wav",
+      "status": "ok",
+      "error": "",
+      "n_frames": 53,
+      "path_score": -2467.151528798906,
+      "csv": "viterbi/sample-03.csv"
+    },
+    {
+      "sample_id": "D/D34.wav",
+      "status": "ok",
+      "error": "",
+      "n_frames": 54,
+      "path_score": -2097.627438808953,
+      "csv": "viterbi/sample-04.csv"
+    },
+    {
+      "sample_id": "B/B19.wav",
+      "status": "ok",
+      "error": "",
+      "n_frames": 52,
+      "path_score": -2442.561360576948,
+      "csv": "viterbi/sample-05.csv"
+    }
+  ],
+  "valid_samples": 208
+}
