@@ -1,3 +1,37 @@
-data/
+# Python
 __pycache__/
-*.pyc
+*.py[cod]
+*$py.class
+
+# Virtual environments and local secrets
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+
+# IDE and editor files
+.vscode/
+.idea/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Large audio data
+datasets/**/*.wav
+datasets/**/*.mp3
+datasets/**/*.flac
+datasets/**/*.ogg
+datasets/**/*.m4a
+
+# Generated results and intermediate artifacts
+results/**
+!results/**/.gitkeep
+*.npy
+*.pkl
+*.joblib
+
+# Slide thuyet trinh (khong dua len repo)
+reports/slides/
+*.pptx
