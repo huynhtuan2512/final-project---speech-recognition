@@ -3,14 +3,13 @@
 import csv
 import json
 import logging
+import shutil
 from dataclasses import dataclass, replace
-from datetime import datetime
 from pathlib import Path
 from typing import Any
-from uuid import uuid4
 
 import numpy as np
-from sklearn.model_selection import GroupKFold, GroupShuffleSplit
+from sklearn.model_selection import GroupKFold
 
 from src.common.audio_loader import AudioSignal, load_audio
 from src.common.evaluation import (
@@ -31,9 +30,14 @@ from src.common.segmentation import (
 from src.common.visualization import (
     plot_accuracy_comparison,
     plot_confusion_matrix,
+    plot_euclidean_distances,
+    plot_fft_bin_scatter,
     plot_fft_templates,
+    plot_per_class_accuracy,
     plot_pca_features,
     plot_ste_segmentation_diagnostics,
+    plot_template_variability,
+    plot_training_ste_histogram,
     plot_spectrogram,
 )
 from src.features.fft_features import mean_fft_feature
@@ -43,16 +47,10 @@ from src.models.euclidean import build_templates, predict_label
 LABELS = ("a", "e", "i", "o", "u")
 N_FFT_VALUES = (512, 1024, 2048)
 BASELINE_SEGMENTATION_THRESHOLD_DB = -25.0
-SEGMENTATION_THRESHOLD_CANDIDATES_DB = (-10.0, -15.0, -20.0, -25.0, -30.0)
 VALIDATION_FOLDS = 5
 VALIDATION_SEED = 42
-PROTOTYPE_TRAIN_SPEAKERS = 21
-VALIDATION_SPEAKERS = 7
-SPEAKER_SPLIT_SEED = 42
-STE_THRESHOLD_QUANTILES = tuple(np.linspace(0.10, 0.99, 25))
-SPECTRUM_NORMALIZATIONS = ("none", "l1")
 SEGMENTATION_METHOD = "linear-ste-longest-run-minimum-silence-300ms"
-SEGMENTATION_STATUS = "threshold-selected-on-training-validation"
+SEGMENTATION_STATUS = "otsu-threshold-from-training-ste"
 
 
 @dataclass(frozen=True)
@@ -418,310 +416,73 @@ def _speaker_folds(
     return folds
 
 
-def _speaker_train_validation_split(
-    speakers: list[str],
-    train_count: int = PROTOTYPE_TRAIN_SPEAKERS,
-    validation_count: int = VALIDATION_SPEAKERS,
-    seed: int = SPEAKER_SPLIT_SEED,
-) -> tuple[set[str], set[str]]:
-    """Create the reproducible 21/7 speaker split without touching test data."""
-    speaker_array = np.asarray(sorted(speakers), dtype=object)
-    if len(set(speaker_array.tolist())) != len(speaker_array):
-        raise ValueError("Speaker IDs must be unique when splitting training data")
-    if train_count + validation_count != len(speaker_array):
-        raise ValueError(
-            f"Expected {train_count + validation_count} speakers, "
-            f"found {len(speaker_array)}"
-        )
+def _otsu_ste_threshold(ste_values: np.ndarray, bins: int = 256) -> float:
+    """Estimate an STE boundary by Otsu thresholding its log-domain histogram."""
+    ste_values = np.asarray(ste_values, dtype=np.float64)
+    if ste_values.ndim != 1 or ste_values.size == 0:
+        raise ValueError("Training STE values must be a non-empty one-dimensional array")
+    if not np.isfinite(ste_values).all() or np.any(ste_values < 0):
+        raise ValueError("Training STE values must be finite and non-negative")
+    positive_values = ste_values[ste_values > 0]
+    if positive_values.size == 0:
+        raise ValueError("Cannot estimate an STE threshold without positive energy")
+    maximum = float(np.max(positive_values))
+    minimum_positive = float(np.min(positive_values))
+    if maximum <= minimum_positive and not np.any(ste_values == 0):
+        raise ValueError("Cannot estimate an STE threshold from a constant distribution")
 
-    splitter = GroupShuffleSplit(
-        n_splits=1,
-        train_size=train_count,
-        test_size=validation_count,
-        random_state=seed,
+    floor = minimum_positive / 10.0
+    log_ste_values = np.log10(np.maximum(ste_values, floor))
+    log_minimum = float(np.min(log_ste_values))
+    log_maximum = float(np.max(log_ste_values))
+    if log_maximum <= log_minimum:
+        raise ValueError("Cannot estimate an STE threshold from a constant distribution")
+    counts, bin_edges = np.histogram(
+        log_ste_values,
+        bins=bins,
+        range=(log_minimum, log_maximum),
     )
-    train_indices, validation_indices = next(
-        splitter.split(speaker_array, groups=speaker_array)
+    probabilities = counts.astype(np.float64) / log_ste_values.size
+    bin_centers = (bin_edges[:-1] + bin_edges[1:]) / 2.0
+    cumulative_probability = np.cumsum(probabilities)
+    cumulative_mean = np.cumsum(probabilities * bin_centers)
+    total_mean = cumulative_mean[-1]
+    denominator = cumulative_probability * (1.0 - cumulative_probability)
+    between_class_variance = np.zeros_like(denominator)
+    valid = denominator > 0
+    between_class_variance[valid] = (
+        (total_mean * cumulative_probability[valid] - cumulative_mean[valid]) ** 2
+        / denominator[valid]
     )
-    train_speakers = set(speaker_array[train_indices].tolist())
-    validation_speakers = set(speaker_array[validation_indices].tolist())
-    if (
-        len(train_speakers) != train_count
-        or len(validation_speakers) != validation_count
-        or train_speakers & validation_speakers
-        or train_speakers | validation_speakers != set(speakers)
-    ):
-        raise RuntimeError("The deterministic speaker split is invalid")
-    return train_speakers, validation_speakers
+    threshold_index = int(np.argmax(between_class_variance))
+    threshold = float(10.0 ** bin_edges[threshold_index + 1])
+    if not np.isfinite(threshold) or threshold <= 0 or threshold >= maximum:
+        raise ValueError("Training STE histogram did not yield a usable threshold")
+    return threshold
 
 
-def _ste_threshold_candidates(
+def _training_ste_threshold(
     train_files: list[DatasetFile],
-    prototype_speakers: set[str],
     config: PipelineConfig,
     audio_cache: dict[Path, AudioSignal],
-) -> tuple[tuple[float, float], ...]:
-    """Derive a deterministic STE threshold grid from prototype-train WAVs only."""
+) -> tuple[float, np.ndarray]:
+    """Estimate one global STE threshold using every training WAV, never test data."""
     energy_vectors = []
     for dataset_file in train_files:
-        if dataset_file.speaker_id not in prototype_speakers:
-            continue
         audio = audio_cache.get(dataset_file.path)
         if audio is None:
             audio = load_audio(dataset_file.path, config.expected_sample_rate)
             audio_cache[dataset_file.path] = audio
-        _, ste = short_time_energy(
+        _, ste_values = short_time_energy(
             audio.samples,
             audio.sample_rate,
             config.segmentation_frame_ms,
         )
-        energy_vectors.append(ste)
+        energy_vectors.append(ste_values)
     if not energy_vectors:
-        raise ValueError("No prototype-training STE frames were available")
-
-    training_ste = np.concatenate(energy_vectors)
-    candidates = []
-    seen = set()
-    for quantile in np.linspace(0.10, 0.99, 25):
-        threshold = float(np.quantile(training_ste, quantile))
-        if threshold > 0 and threshold not in seen:
-            candidates.append((float(quantile), threshold))
-            seen.add(threshold)
-    if not candidates:
-        raise ValueError("Prototype-training STE does not provide positive thresholds")
-    return tuple(candidates)
-
-
-def _validation_rows(
-    train_files: list[DatasetFile],
-    config: PipelineConfig,
-    threshold_candidates: tuple[tuple[float, float], ...],
-    n_fft_values: tuple[int, ...],
-    metrics_dir: Path,
-    prototype_speakers: set[str],
-    validation_speakers: set[str],
-    audio_cache: dict[Path, AudioSignal],
-) -> tuple[str, dict[int, float], int, list[dict[str, Any]]]:
-    """Select spectrum normalization, STE threshold, and NFFT on the 21/7 split."""
-    if prototype_speakers & validation_speakers:
-        raise RuntimeError("Speaker leakage detected in train/validation split")
-    if prototype_speakers | validation_speakers != {
-        record.speaker_id for record in train_files
-    }:
-        raise ValueError("The 21/7 split does not cover the training speakers")
-
-    score_rows = []
-    error_rows = []
-    scores_by_configuration: dict[tuple[str, float], dict[int, dict[str, Any]]] = {}
-    expected_validation_files = len(validation_speakers) * len(LABELS)
-
-    for normalization in SPECTRUM_NORMALIZATIONS:
-        for threshold_quantile, threshold_ste in threshold_candidates:
-            candidate_config = replace(
-                config,
-                segmentation_method="ste",
-                segmentation_threshold_ste=threshold_ste,
-                spectrum_normalization=normalization,
-            )
-            records, errors = _prepare_records_with_errors(
-                train_files,
-                "train",
-                candidate_config,
-                audio_cache,
-            )
-            if errors:
-                error_rows.extend(
-                    {
-                        **error,
-                        "threshold_ste": threshold_ste,
-                        "spectrum_normalization": normalization,
-                    }
-                    for error in errors
-                )
-                for n_fft in n_fft_values:
-                    score_rows.append(
-                        {
-                            "n_fft": n_fft,
-                            "spectrum_normalization": normalization,
-                            "threshold_quantile": threshold_quantile,
-                            "threshold_ste": threshold_ste,
-                            "correct": "",
-                            "total": expected_validation_files,
-                            "accuracy_percent": "",
-                            "status": "invalid_training_segmentation",
-                        }
-                    )
-                continue
-            if len(records) != len(train_files):
-                raise RuntimeError(
-                    f"Validation preparation returned {len(records)} records, "
-                    f"expected {len(train_files)}"
-                )
-
-            prototype_records = [
-                record for record in records if record.speaker_id in prototype_speakers
-            ]
-            validation_records = [
-                record for record in records if record.speaker_id in validation_speakers
-            ]
-            if (
-                len(prototype_records) != PROTOTYPE_TRAIN_SPEAKERS * len(LABELS)
-                or len(validation_records) != expected_validation_files
-            ):
-                raise RuntimeError("Prepared records do not match the fixed 21/7 split")
-
-            configuration_key = (normalization, threshold_ste)
-            scores_by_configuration[configuration_key] = {}
-            for n_fft in n_fft_values:
-                speaker_features = _extract_speaker_features(
-                    prototype_records,
-                    n_fft,
-                    candidate_config,
-                )
-                templates = _templates_from_speaker_features(
-                    speaker_features,
-                    sorted(prototype_speakers),
-                )
-                predictions = _predict_records(
-                    validation_records,
-                    templates,
-                    n_fft,
-                    candidate_config,
-                )
-                correct, total, accuracy_percent = accuracy(predictions)
-                if total != expected_validation_files:
-                    raise RuntimeError(
-                        f"Validation evaluated {total} files; "
-                        f"expected {expected_validation_files}"
-                    )
-                score = {
-                    "n_fft": n_fft,
-                    "spectrum_normalization": normalization,
-                    "threshold_quantile": threshold_quantile,
-                    "threshold_ste": threshold_ste,
-                    "correct": correct,
-                    "total": total,
-                    "accuracy_percent": accuracy_percent,
-                    "status": "valid",
-                }
-                scores_by_configuration[configuration_key][n_fft] = score
-                score_rows.append(score)
-
-    if error_rows:
-        write_csv(
-            metrics_dir / "validation_segmentation_errors.csv",
-            (
-                "split",
-                "speaker_id",
-                "filename",
-                "threshold_db",
-                "threshold_ste",
-                "spectrum_normalization",
-                "error",
-            ),
-            error_rows,
-        )
-
-    if not scores_by_configuration:
-        raise ValueError("Every candidate threshold failed training-only validation")
-
-    configuration_scores = {
-        configuration: float(
-            np.mean(
-                [
-                    nfft_scores[n_fft]["accuracy_percent"]
-                    for n_fft in n_fft_values
-                ]
-            )
-        )
-        for configuration, nfft_scores in scores_by_configuration.items()
-        if all(n_fft in nfft_scores for n_fft in n_fft_values)
-    }
-    if not configuration_scores:
-        raise ValueError(
-            "No normalization/STE-threshold pair produced valid scores for all NFFT"
-        )
-    best_configuration_score = max(configuration_scores.values())
-    best_configurations = [
-        configuration
-        for configuration, score in configuration_scores.items()
-        if score == best_configuration_score
-    ]
-    selected_normalization, selected_threshold_ste = min(
-        best_configurations,
-        key=lambda item: (SPECTRUM_NORMALIZATIONS.index(item[0]), -item[1]),
-    )
-    selected_threshold_quantile = next(
-        quantile
-        for quantile, threshold in threshold_candidates
-        if threshold == selected_threshold_ste
-    )
-    selected_thresholds = {
-        n_fft: selected_threshold_ste for n_fft in n_fft_values
-    }
-    selection_rows = [
-        {
-            **scores_by_configuration[
-                (selected_normalization, selected_threshold_ste)
-            ][n_fft],
-            "mean_nfft_validation_accuracy_percent": best_configuration_score,
-            "validation_selected_nfft": False,
-            "threshold_tie_break": (
-                "normalization order none, l1; then highest STE candidate"
-            ),
-        }
-        for n_fft in n_fft_values
-    ]
-    best_accuracy = max(row["accuracy_percent"] for row in selection_rows)
-    best_nffts = [
-        row["n_fft"]
-        for row in selection_rows
-        if row["accuracy_percent"] == best_accuracy
-    ]
-    selected_nfft = min(best_nffts)
-    for row in selection_rows:
-        row["validation_selected_nfft"] = row["n_fft"] == selected_nfft
-        row["threshold_quantile"] = selected_threshold_quantile
-    write_csv(
-        metrics_dir / "validation_scores.csv",
-        (
-            "n_fft",
-            "spectrum_normalization",
-            "threshold_quantile",
-            "threshold_ste",
-            "correct",
-            "total",
-            "accuracy_percent",
-            "status",
-        ),
-        score_rows,
-    )
-    write_csv(
-        metrics_dir / "validation_selection.csv",
-        (
-            "n_fft",
-            "spectrum_normalization",
-            "threshold_quantile",
-            "threshold_ste",
-            "correct",
-            "total",
-            "accuracy_percent",
-            "mean_nfft_validation_accuracy_percent",
-            "status",
-            "validation_selected_nfft",
-            "threshold_tie_break",
-        ),
-        selection_rows,
-    )
-    write_csv(
-        metrics_dir / "ste_threshold_candidates.csv",
-        ("quantile", "threshold_ste"),
-        [
-            {"quantile": quantile, "threshold_ste": threshold}
-            for quantile, threshold in threshold_candidates
-        ],
-    )
-    return selected_normalization, selected_thresholds, selected_nfft, selection_rows
+        raise ValueError("No training STE frames are available")
+    all_training_ste = np.concatenate(energy_vectors)
+    return _otsu_ste_threshold(all_training_ste), all_training_ste
 
 
 def _write_model(
@@ -815,6 +576,8 @@ def _save_diagnostic_figures(
             title,
             config.frame_length,
             config.frame_shift,
+            vowel_bounds,
+            stable_bounds,
         )
 
 
@@ -834,25 +597,27 @@ def _baseline_comparison_rows(
         {
             "n_fft": row["n_fft"],
             "baseline_accuracy_percent": baseline_by_nfft.get(row["n_fft"], ""),
-            "validated_accuracy_percent": row["accuracy_percent"],
+            "accuracy_percent": row["accuracy_percent"],
             "delta_percentage_points": (
                 row["accuracy_percent"] - baseline_by_nfft[row["n_fft"]]
                 if row["n_fft"] in baseline_by_nfft
                 else ""
             ),
-            "validation_threshold_ste": row["threshold_ste"],
+            "threshold_ste": row["threshold_ste"],
             "spectrum_normalization": row["spectrum_normalization"],
         }
         for row in summary_rows
     ]
 
 
-def _new_validation_result_root(project_root: Path) -> Path:
-    validated_root = project_root / "results" / "bai1" / "validated"
-    timestamp = datetime.now().strftime("%Y%m%d_%H%M%S_%f")
-    run_root = validated_root / f"run_{timestamp}_{uuid4().hex[:8]}"
-    run_root.mkdir(parents=True, exist_ok=False)
-    return run_root
+def _prepare_latest_bai1_result_root(project_root: Path) -> Path:
+    latest_root = project_root / "results" / "bai1" / "latest"
+    if latest_root.is_symlink() or (latest_root.exists() and not latest_root.is_dir()):
+        raise ValueError(f"Bài 1 latest result path is not a directory: {latest_root}")
+    if latest_root.exists():
+        shutil.rmtree(latest_root)
+    latest_root.mkdir(parents=True, exist_ok=False)
+    return latest_root
 
 
 def run_pipeline(config: PipelineConfig) -> dict[int, list[dict[str, Any]]]:
@@ -865,18 +630,13 @@ def run_pipeline(config: PipelineConfig) -> dict[int, list[dict[str, Any]]]:
             "Expected the unchanged training split to contain 28 speakers and 140 WAVs; "
             f"found {len(train_speakers)} speakers and {len(train_files)} WAVs"
         )
-    prototype_speakers, validation_speakers = _speaker_train_validation_split(
-        sorted(train_speakers)
-    )
     audio_cache: dict[Path, AudioSignal] = {}
-    threshold_candidates = _ste_threshold_candidates(
+    threshold_ste, training_ste_values = _training_ste_threshold(
         train_files,
-        prototype_speakers,
         config,
         audio_cache,
     )
-
-    result_root = _new_validation_result_root(config.project_root)
+    result_root = _prepare_latest_bai1_result_root(config.project_root)
     model_dir = result_root / "models"
     prediction_dir = result_root / "predictions"
     metrics_dir = result_root / "metrics"
@@ -884,30 +644,23 @@ def run_pipeline(config: PipelineConfig) -> dict[int, list[dict[str, Any]]]:
     for directory in (model_dir, prediction_dir, metrics_dir, figure_dir):
         directory.mkdir(parents=True, exist_ok=True)
 
-    (
-        selected_normalization,
-        selected_thresholds,
-        selected_nfft,
-        selection_rows,
-    ) = _validation_rows(
-        train_files,
+    final_config = replace(
         config,
-        threshold_candidates,
-        N_FFT_VALUES,
-        metrics_dir,
-        prototype_speakers,
-        validation_speakers,
-        audio_cache,
+        segmentation_method="ste",
+        segmentation_threshold_ste=threshold_ste,
+        spectrum_normalization="none",
     )
-    selected_threshold_ste = selected_thresholds[selected_nfft]
     logging.info(
-        "Training-only validation selected normalization=%s, STE T=%.8g, NFFT=%d",
-        selected_normalization,
-        selected_threshold_ste,
-        selected_nfft,
+        "Using all %d training speakers, unnormalized FFT, and training-derived Otsu STE T=%.8g",
+        len(train_speakers),
+        threshold_ste,
+    )
+    plot_training_ste_histogram(
+        training_ste_values,
+        threshold_ste,
+        figure_dir / "training_ste_threshold.png",
     )
 
-    # Test data is not discovered or loaded until all parameters are fixed above.
     test_root = find_dataset_split(dataset_root, "test")
     test_files = discover_dataset_files(test_root)
     test_speakers = {record.speaker_id for record in test_files}
@@ -929,12 +682,6 @@ def run_pipeline(config: PipelineConfig) -> dict[int, list[dict[str, Any]]]:
         len(test_files),
     )
 
-    final_config = replace(
-        config,
-        segmentation_method="ste",
-        segmentation_threshold_ste=selected_threshold_ste,
-        spectrum_normalization=selected_normalization,
-    )
     train_records, train_errors = _prepare_records_with_errors(
         train_files,
         "train",
@@ -961,43 +708,40 @@ def run_pipeline(config: PipelineConfig) -> dict[int, list[dict[str, Any]]]:
             segmentation_errors,
         )
         raise ValueError(
-            f"Selected STE threshold failed to segment "
+            f"Configured STE threshold failed to segment "
             f"{len(segmentation_errors)} WAV file(s); see "
             f"{metrics_dir / 'final_segmentation_errors.csv'}"
         )
     if len(train_records) != len(train_files) or len(test_records) != len(test_files):
         raise RuntimeError("Final preparation did not retain every WAV file")
 
-    prototype_records = [
-        record for record in train_records if record.speaker_id in prototype_speakers
-    ]
     if (
-        len(prototype_records) != PROTOTYPE_TRAIN_SPEAKERS * len(LABELS)
-        or {record.speaker_id for record in prototype_records} != prototype_speakers
+        len(train_records) != len(train_speakers) * len(LABELS)
+        or {record.speaker_id for record in train_records} != train_speakers
     ):
-        raise RuntimeError("Final prototypes must use all 21 selected training speakers")
+        raise RuntimeError("Final templates must use all 28 training speakers")
 
     predictions_by_nfft: dict[int, list[dict[str, Any]]] = {}
     summary_rows = []
     segmentation_rows = []
-    speaker_features_by_nfft = {}
     train_records_by_nfft = {}
     test_records_by_nfft = {}
+    speaker_features_by_nfft = {}
     for n_fft in N_FFT_VALUES:
-        train_records_by_nfft[n_fft] = prototype_records
+        train_records_by_nfft[n_fft] = train_records
         test_records_by_nfft[n_fft] = test_records
         segmentation_rows.extend(
             _segment_rows(train_records + test_records, n_fft, final_config)
         )
         speaker_features = _extract_speaker_features(
-            prototype_records,
+            train_records,
             n_fft,
             final_config,
         )
         speaker_features_by_nfft[n_fft] = speaker_features
         templates = _templates_from_speaker_features(
             speaker_features,
-            sorted(prototype_speakers),
+            sorted(train_speakers),
         )
         _write_model(model_dir / f"fft_{n_fft}.npz", templates, n_fft, final_config)
         predictions = _predict_records(
@@ -1016,22 +760,11 @@ def run_pipeline(config: PipelineConfig) -> dict[int, list[dict[str, Any]]]:
         summary_rows.append(
             {
                 "n_fft": n_fft,
-                "threshold_ste": selected_thresholds[n_fft],
-                "spectrum_normalization": selected_normalization,
+                "threshold_ste": threshold_ste,
+                "spectrum_normalization": final_config.spectrum_normalization,
                 "correct": correct,
                 "total": total,
                 "accuracy_percent": accuracy_percent,
-                "validation_accuracy_percent": next(
-                    row["accuracy_percent"]
-                    for row in selection_rows
-                    if row["n_fft"] == n_fft
-                ),
-                "mean_nfft_validation_accuracy_percent": next(
-                    row["mean_nfft_validation_accuracy_percent"]
-                    for row in selection_rows
-                    if row["n_fft"] == n_fft
-                ),
-                "validation_selected_nfft": n_fft == selected_nfft,
             }
         )
         plot_fft_templates(
@@ -1046,6 +779,22 @@ def run_pipeline(config: PipelineConfig) -> dict[int, list[dict[str, Any]]]:
             LABELS,
             n_fft,
             figure_dir / f"pca_features_{n_fft}.png",
+        )
+        plot_fft_bin_scatter(
+            speaker_features,
+            templates,
+            LABELS,
+            n_fft,
+            config.expected_sample_rate,
+            figure_dir / f"fft_bins_2d_{n_fft}.png",
+        )
+        plot_template_variability(
+            speaker_features,
+            templates,
+            LABELS,
+            n_fft,
+            config.expected_sample_rate,
+            figure_dir / f"template_variability_{n_fft}.png",
         )
 
     if len(summary_rows) != len(N_FFT_VALUES):
@@ -1078,9 +827,6 @@ def run_pipeline(config: PipelineConfig) -> dict[int, list[dict[str, Any]]]:
             "correct",
             "total",
             "accuracy_percent",
-            "validation_accuracy_percent",
-            "mean_nfft_validation_accuracy_percent",
-            "validation_selected_nfft",
         ),
         summary_rows,
     )
@@ -1106,6 +852,29 @@ def run_pipeline(config: PipelineConfig) -> dict[int, list[dict[str, Any]]]:
         summary_rows,
         figure_dir / "accuracy_by_nfft.png",
     )
+    plot_per_class_accuracy(
+        best_predictions,
+        LABELS,
+        best_test_nfft,
+        figure_dir / "per_vowel_accuracy_best.png",
+    )
+    correct_examples = [row for row in best_predictions if row["is_correct"]]
+    incorrect_examples = [row for row in best_predictions if not row["is_correct"]]
+    if not correct_examples:
+        raise RuntimeError("Cannot create the correct-example distance plot")
+    if not incorrect_examples:
+        logging.warning(
+            "No incorrect test predictions at NFFT=%d; distance figure will show "
+            "only a correct example",
+            best_test_nfft,
+        )
+    plot_euclidean_distances(
+        correct_examples[0],
+        incorrect_examples[0] if incorrect_examples else None,
+        LABELS,
+        best_test_nfft,
+        figure_dir / "euclidean_distances_examples.png",
+    )
     for n_fft, predictions in predictions_by_nfft.items():
         per_class = per_class_metrics(confusion_matrix(predictions, LABELS), LABELS)
         write_csv(
@@ -1124,7 +893,7 @@ def run_pipeline(config: PipelineConfig) -> dict[int, list[dict[str, Any]]]:
         test_records_by_nfft[best_test_nfft],
         figure_dir,
         final_config,
-        selected_threshold_ste,
+        threshold_ste,
     )
     baseline_comparison = _baseline_comparison_rows(
         summary_rows,
@@ -1136,27 +905,14 @@ def run_pipeline(config: PipelineConfig) -> dict[int, list[dict[str, Any]]]:
             (
                 "n_fft",
                 "baseline_accuracy_percent",
-                "validated_accuracy_percent",
+                "accuracy_percent",
                 "delta_percentage_points",
-                "validation_threshold_ste",
+                "threshold_ste",
                 "spectrum_normalization",
             ),
             baseline_comparison,
         )
 
-    write_csv(
-        metrics_dir / "speaker_split.csv",
-        ("role", "speaker_id"),
-        [
-            {"role": "prototype_train", "speaker_id": speaker}
-            for speaker in sorted(prototype_speakers)
-        ]
-        + [
-            {"role": "validation", "speaker_id": speaker}
-            for speaker in sorted(validation_speakers)
-        ],
-    )
-    selected_threshold_quantile = selection_rows[0]["threshold_quantile"]
     metadata = {
         "dataset": {
             "train_directory": train_root.name,
@@ -1175,43 +931,24 @@ def run_pipeline(config: PipelineConfig) -> dict[int, list[dict[str, Any]]]:
             "fft_frame_shift_samples": config.frame_shift,
             "window": "symmetric Hamming",
             "spectrum": (
-                "full-length FFT magnitude (NFFT bins), normalized per frame "
-                "by L1 sum when selected"
+                "full-length FFT magnitude (NFFT bins), not normalized"
             ),
-            "spectrum_normalization_candidates": list(SPECTRUM_NORMALIZATIONS),
-            "selected_spectrum_normalization": selected_normalization,
+            "spectrum_normalization": "none",
             "stable_region": "middle third of detected vowel interval",
             "template_averaging": "frames per speaker, then speaker vectors",
             "distance": "Euclidean",
-            "prototype_speaker_count": len(prototype_speakers),
-            "prototype_speakers": sorted(prototype_speakers),
+            "template_speaker_count": len(train_speakers),
+            "template_speakers": sorted(train_speakers),
         },
-        "validation": {
-            "method": "fixed 21/7 speaker GroupShuffleSplit",
-            "seed": SPEAKER_SPLIT_SEED,
-            "prototype_speakers": sorted(prototype_speakers),
-            "validation_speakers": sorted(validation_speakers),
-            "selection_metric": (
-                "mean validation accuracy across NFFT values for normalization/STE "
-                "threshold; then validation accuracy for NFFT"
+        "parameters": {
+            "training_speakers_used_for_templates": len(train_speakers),
+            "held_out_training_speakers": 0,
+            "spectrum_normalization": "none",
+            "segmentation_threshold_ste": threshold_ste,
+            "segmentation_threshold_method": (
+                "Otsu on log10 STE frames from all training WAVs"
             ),
-            "threshold_candidate_quantiles": [
-                quantile for quantile, _ in threshold_candidates
-            ],
-            "threshold_candidates_ste": [
-                threshold for _, threshold in threshold_candidates
-            ],
-            "selected_threshold_quantile": selected_threshold_quantile,
-            "selected_threshold_ste": selected_threshold_ste,
-            "selected_spectrum_normalization": selected_normalization,
-            "selected_thresholds_by_nfft": {
-                str(n_fft): selected_thresholds[n_fft]
-                for n_fft in N_FFT_VALUES
-            },
-            "selected_nfft_by_validation": selected_nfft,
-            "nfft_tie_break": "smallest NFFT",
-            "threshold_tie_break": "highest STE candidate among validation ties",
-            "test_used_for_parameter_selection": False,
+            "n_fft_values_evaluated": list(N_FFT_VALUES),
         },
         "segmentation": {
             "method": SEGMENTATION_METHOD,
@@ -1222,7 +959,6 @@ def run_pipeline(config: PipelineConfig) -> dict[int, list[dict[str, Any]]]:
             "speech_frame_rule": "STE >= threshold",
             "course_reference_file": "Chapter6_SPEECH SIGNAL PROCESSING_NKDuy.pdf",
         },
-        "selected_nfft_by_validation": selected_nfft,
         "best_test_nfft_for_confusion_matrix": best_test_nfft,
         "accuracy_summary": summary_rows,
     }
@@ -1238,7 +974,7 @@ def run_pipeline(config: PipelineConfig) -> dict[int, list[dict[str, Any]]]:
             row["total"],
             row["accuracy_percent"],
         )
-    logging.info("Validation-selected NFFT=%d", selected_nfft)
+    logging.info("Confusion matrix uses highest-accuracy test NFFT=%d", best_test_nfft)
     logging.info("Results written to %s", result_root)
     return predictions_by_nfft
 
