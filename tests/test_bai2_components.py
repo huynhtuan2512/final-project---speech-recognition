@@ -21,6 +21,7 @@ from src.common.bai2_visualization import (
     _confusion_matrix_highlight_indices,
     plot_kmeans_accuracy,
     plot_kmeans_confusion_matrix,
+    plot_mfcc_2d_by_vowel,
     plot_mfcc_means,
 )
 from src.features.mfcc_features import extract_mfcc_frames, mean_mfcc_feature
@@ -257,6 +258,10 @@ class Bai2ComponentTests(unittest.TestCase):
 
     def test_bai2_visualizations_are_written(self):
         means = {label: np.full(13, index, dtype=np.float64) for index, label in enumerate(LABELS)}
+        frames = {
+            label: np.full((4, 13), index, dtype=np.float64)
+            for index, label in enumerate(LABELS)
+        }
         summary = [
             {"k": 2, "accuracy_percent": 70.0},
             {"k": 3, "accuracy_percent": 75.0},
@@ -267,6 +272,11 @@ class Bai2ComponentTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temporary_directory:
             output_dir = Path(temporary_directory)
             plot_mfcc_means(means, LABELS, output_dir / "mfcc.png")
+            plot_mfcc_2d_by_vowel(
+                frames,
+                LABELS,
+                output_dir / "mfcc_2d.png",
+            )
             plot_kmeans_accuracy(summary, output_dir / "accuracy.png")
             plot_kmeans_confusion_matrix(
                 matrix,
@@ -276,8 +286,37 @@ class Bai2ComponentTests(unittest.TestCase):
             )
 
             self.assertTrue((output_dir / "mfcc.png").is_file())
+            self.assertTrue((output_dir / "mfcc_2d.png").is_file())
             self.assertTrue((output_dir / "accuracy.png").is_file())
             self.assertTrue((output_dir / "confusion.png").is_file())
+
+    def test_confusion_legend_names_vowels_and_counts_for_highlights(self):
+        matrix = np.diag([5, 4, 3, 2, 1])
+        matrix[1, 0] = 2
+        matrix[2, 1] = 2
+        figure = Mock()
+        axis = Mock()
+
+        with patch(
+            "src.common.bai2_visualization.plt.subplots",
+            return_value=(figure, axis),
+        ):
+            plot_kmeans_confusion_matrix(
+                matrix,
+                LABELS,
+                2,
+                Path("confusion.png"),
+            )
+
+        handles = axis.legend.call_args.kwargs["handles"]
+        legend_labels = [handle.get_label() for handle in handles]
+        self.assertEqual(
+            legend_labels,
+            [
+                "Most correctly recognized: /a/ (5 correct)",
+                "Most misclassified: /e/ (2 errors), /i/ (2 errors)",
+            ],
+        )
 
 
 if __name__ == "__main__":

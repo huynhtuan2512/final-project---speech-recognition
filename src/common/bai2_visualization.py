@@ -40,6 +40,44 @@ def plot_mfcc_means(
     plt.close(figure)
 
 
+def plot_mfcc_2d_by_vowel(
+    frames_by_vowel: dict[str, np.ndarray],
+    labels: tuple[str, ...],
+    path: Path,
+) -> None:
+    """Plot training stable-region MFCC frames using coefficients 2 and 3."""
+    dimensions = (1, 2)
+    figure, axis = plt.subplots(figsize=(8, 6), constrained_layout=True)
+    colors = plt.get_cmap("tab10")
+    for index, label in enumerate(labels):
+        if label not in frames_by_vowel:
+            raise ValueError(f"Missing MFCC frames for vowel {label!r}")
+        frames = np.asarray(frames_by_vowel[label], dtype=np.float64)
+        if frames.ndim != 2 or frames.shape[1] != 13 or frames.shape[0] == 0:
+            raise ValueError(
+                f"MFCC frames for {label!r} must have non-empty shape (n, 13)"
+            )
+        if not np.isfinite(frames).all():
+            raise ValueError(f"MFCC frames for {label!r} contain non-finite values")
+        axis.scatter(
+            frames[:, dimensions[0]],
+            frames[:, dimensions[1]],
+            s=18,
+            alpha=0.55,
+            color=colors(index),
+            label=f"/{label}/ (n={frames.shape[0]})",
+        )
+    axis.set(
+        title="Training stable-region MFCC frames (coefficients 2 and 3)",
+        xlabel="MFCC coefficient 2",
+        ylabel="MFCC coefficient 3",
+    )
+    axis.grid(True, alpha=0.25)
+    axis.legend(title="Vowel / frame count")
+    figure.savefig(path, dpi=200)
+    plt.close(figure)
+
+
 def plot_kmeans_accuracy(
     summary_rows: list[dict[str, Any]],
     path: Path,
@@ -125,21 +163,30 @@ def plot_kmeans_confusion_matrix(
 
     legend_handles = []
     if correct_ties:
+        correct_labels = ", ".join(
+            f"/{labels[index]}/ ({int(matrix[index, index])} correct)"
+            for index in correct_ties
+        )
         legend_handles.append(
             Patch(
                 edgecolor="#2a9d8f",
                 facecolor="none",
                 linewidth=2.5,
-                label="Most correctly recognized (ties)",
+                label=f"Most correctly recognized: {correct_labels}",
             )
         )
     if error_row_ties:
+        row_errors = matrix.sum(axis=1) - np.diag(matrix)
+        error_labels = ", ".join(
+            f"/{labels[index]}/ ({int(row_errors[index])} errors)"
+            for index in error_row_ties
+        )
         legend_handles.append(
             Patch(
                 edgecolor="#f4a261",
                 facecolor="none",
                 linewidth=2.5,
-                label="Most errors by true-label row (ties)",
+                label=f"Most misclassified: {error_labels}",
             )
         )
     if legend_handles:

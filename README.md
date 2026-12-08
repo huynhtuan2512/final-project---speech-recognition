@@ -134,7 +134,7 @@ Các thư mục Python có thể chứa `__init__.py` rỗng để tổ chức p
 ## 8. Công nghệ và thư viện dự kiến sử dụng
 
 - Python.
-- `numpy`, `scipy`, `librosa`, `matplotlib`, `scikit-learn`, `pandas`, `soundfile`.
+- `numpy`, `scipy`, `librosa`, `soxr`, `matplotlib`, `scikit-learn`, `soundfile`.
 
 Bài 1 sử dụng `numpy`, `scipy`, `matplotlib` và `soundfile`. Bài 2 sử dụng `librosa` để trích xuất MFCC và `scikit-learn` để chạy K-means.
 
@@ -148,7 +148,7 @@ py -3.11 -m venv .venv
 python -m pip install -r requirements.txt
 ```
 
-Không dùng Python hệ thống nếu chưa cài các dependency của project. Nếu Windows Application Control vẫn chặn DLL native `soxr_ext` trong môi trường được quản trị, không tắt/chỉnh chính sách; chạy cùng môi trường dependency trên máy Linux hoặc Google Colab được cho phép.
+Không dùng Python hệ thống nếu chưa cài các dependency của project; hãy kích hoạt `.venv` trước khi chạy. Trên máy Windows được quản lý, nếu chính sách bảo mật chặn DLL `soxr_ext`, không tắt/bỏ qua chính sách; hãy dùng Linux/Colab được phép hoặc nhờ quản trị viên phê duyệt dependency.
 
 ## 10. Hướng dẫn sử dụng và chạy chương trình
 
@@ -170,9 +170,9 @@ python -m src.bai2
 
 Bài 2 đọc ngưỡng STE và cấu hình phân đoạn từ metadata của run Bài 1 đã hoàn tất gần nhất; vì vậy hãy chạy Bài 1 trước nếu chưa có kết quả Bài 1. Bài 1 chọn ngưỡng từ phân bố STE của speaker train prototype và đánh giá các ngưỡng trên 7 speaker validation cũng thuộc train; metadata phải xác nhận `test_used_for_parameter_selection=false`. Bài 2 kiểm tra split metadata khớp đủ 28 speaker train hiện tại và kiểm tra không có speaker trùng giữa toàn bộ train và test. Sau khi cố định ngưỡng, Bài 2 dùng đủ 28 speaker train cho cả vector cơ bản và K-means.
 
-Mỗi file được phân đoạn bằng cùng STE và lấy 1/3 giữa. Librosa trích xuất 13 MFCC theo frame 25 ms, shift 10 ms, cửa sổ Hamming và không padding tâm frame. Mô hình cơ bản tính mean frame cho từng speaker/nguyên âm, rồi lấy trung bình 28 vector speaker; kết quả được lưu trong `predictions/basic_mean_prototype.csv` và `metrics/basic_model_accuracy.csv`, còn đồ thị 5 vector nằm trong `figures/mfcc_mean_by_vowel.png`. Với mỗi nguyên âm, K-means dùng toàn bộ vector MFCC frame của cả 28 speaker, fit riêng cho K = 2, 3, 4, 5 với `random_state=42` và `n_init=10`; nhận dạng dùng Euclidean đến toàn bộ tâm cụm.
+Mỗi file được phân đoạn bằng cùng STE và lấy 1/3 giữa. Librosa trích xuất 13 MFCC theo frame 25 ms, shift 10 ms, cửa sổ Hamming và không padding tâm frame. Mô hình cơ bản tính mean frame cho từng speaker/nguyên âm, rồi lấy trung bình 28 vector speaker; kết quả được lưu trong `predictions/basic_mean_prototype.csv` và `metrics/basic_model_accuracy.csv`, còn đồ thị 5 vector nằm trong `figures/mfcc_mean_by_vowel.png`. Để trực quan hóa mức phân biệt giữa các nguyên âm, `figures/mfcc_2d_training_scatter.png` vẽ các frame MFCC vùng ổn định của tập train trên hai chiều hệ số 2 và 3; biểu đồ này chỉ minh họa, không tham gia phân loại. Với mỗi nguyên âm, K-means dùng toàn bộ vector MFCC frame của cả 28 speaker, fit riêng cho K = 2, 3, 4, 5 với `random_state=42` và `n_init=10`; nhận dạng dùng Euclidean đến toàn bộ tâm cụm.
 
-Mỗi lần chạy lưu vào thư mục mới `results/bai2/run_<timestamp>_<id>/`, gồm model tâm cụm, dự đoán K-means theo từng K, accuracy của mô hình cơ bản và từng K, confusion matrix, precision/recall/F1, đồ thị MFCC trung bình và đồ thị accuracy. Confusion matrix tô các nguyên âm có số nhận đúng cao nhất và số lỗi cao nhất theo hàng; các trường hợp đồng hạng đều được đánh dấu. Nếu một file test không phân đoạn hoặc trích xuất được, lỗi của file đó được ghi trong `metrics/test_errors.csv`; accuracy vẫn chia cho toàn bộ 70 file để không bỏ lỗi khỏi mẫu số. `n_mels=40` là cấu hình triển khai của chương trình, không được xem là thông số chính thức của đề nếu tài liệu môn học không quy định.
+Mỗi lần chạy lưu vào thư mục mới `results/bai2/run_<timestamp>_<id>/`, gồm model tâm cụm, dự đoán K-means theo từng K, accuracy của mô hình cơ bản và từng K, confusion matrix, precision/recall/F1, đồ thị MFCC trung bình, scatter plot 2D MFCC và đồ thị accuracy. Confusion matrix tô các nguyên âm có số nhận đúng cao nhất và số lỗi cao nhất theo hàng; chú giải ghi tên nguyên âm và số lượng, bao gồm cả các trường hợp đồng hạng. Nếu một file test không phân đoạn hoặc trích xuất được, lỗi của file đó được ghi trong `metrics/test_errors.csv`; accuracy vẫn chia cho toàn bộ 70 file để không bỏ lỗi khỏi mẫu số. `n_mels=40` là cấu hình triển khai của chương trình, không được xem là thông số chính thức của đề nếu tài liệu môn học không quy định.
 
 **Lưu ý phương pháp:** slide `Chapter6_SPEECH SIGNAL PROCESSING_NKDuy.pdf` hiện có ở thư mục gốc. Pipeline chọn STE threshold bằng accuracy của 7 speaker validation thuộc tập train; công cụ rà soát STE thủ công bên dưới vẫn độc lập và không thay đổi cấu hình pipeline. Tối ưu validation không đảm bảo accuracy test vượt 80%; kết quả test chỉ được báo cáo sau khi cấu hình đã khóa.
 

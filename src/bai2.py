@@ -22,6 +22,7 @@ from src.bai1 import (
 from src.common.bai2_visualization import (
     plot_kmeans_accuracy,
     plot_kmeans_confusion_matrix,
+    plot_mfcc_2d_by_vowel,
     plot_mfcc_means,
 )
 from src.common.evaluation import (
@@ -455,6 +456,11 @@ def run_pipeline(config: Bai2Config) -> dict[int, list[dict[str, Any]]]:
         LABELS,
         figure_dir / "mfcc_mean_by_vowel.png",
     )
+    plot_mfcc_2d_by_vowel(
+        frames_by_vowel,
+        LABELS,
+        figure_dir / "mfcc_2d_training_scatter.png",
+    )
 
     # K-means is fully trained before test files are discovered or loaded.
     test_root = find_dataset_split(dataset_root, "test")
@@ -623,6 +629,13 @@ def run_pipeline(config: Bai2Config) -> dict[int, list[dict[str, Any]]]:
                 "mean frames per speaker and vowel, then mean of 28 speakers"
             ),
             "test_vector": "mean of the 13 MFCC values over stable-region frames",
+        },
+        "visualizations": {
+            "mfcc_2d_scatter": {
+                "file": "figures/mfcc_2d_training_scatter.png",
+                "data": "training stable-region MFCC frames only",
+                "coefficients_1_based": [2, 3],
+            }
         },
         "kmeans": {
             "k_values": list(K_VALUES),
