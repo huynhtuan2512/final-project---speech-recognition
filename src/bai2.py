@@ -21,9 +21,14 @@ from src.bai1 import (
 )
 from src.common.bai2_visualization import (
     plot_kmeans_accuracy,
+    plot_kmeans_clusters_2d,
     plot_kmeans_confusion_matrix,
     plot_mfcc_2d_by_vowel,
+    plot_mfcc_distributions,
+    plot_mfcc_heatmaps,
     plot_mfcc_means,
+    plot_segmentation_examples,
+    plot_vowel_accuracy,
 )
 from src.common.evaluation import (
     confusion_matrix,
@@ -421,10 +426,23 @@ def run_pipeline(config: Bai2Config) -> dict[int, list[dict[str, Any]]]:
         metadata_train_speakers,
         pipeline_config,
     )
+    representative_records = {}
+    for record in training_records:
+        representative_records.setdefault(record.true_label, record)
     frames_by_vowel, means_by_vowel, frame_counts = _extract_training_frames(
         training_records,
         pipeline_config,
     )
+    representative_frames = {
+        label: extract_mfcc_frames(
+            record.stable_samples,
+            record.sample_rate,
+            pipeline_config.frame_length,
+            pipeline_config.frame_shift,
+            N_MFCC,
+        )
+        for label, record in representative_records.items()
+    }
 
     centers_by_k: dict[int, dict[str, np.ndarray]] = {}
     for n_clusters in K_VALUES:
@@ -461,6 +479,29 @@ def run_pipeline(config: Bai2Config) -> dict[int, list[dict[str, Any]]]:
         LABELS,
         figure_dir / "mfcc_2d_training_scatter.png",
     )
+    plot_mfcc_distributions(
+        frames_by_vowel,
+        LABELS,
+        figure_dir / "mfcc_coefficient_distributions.png",
+    )
+    plot_mfcc_heatmaps(
+        representative_frames,
+        LABELS,
+        figure_dir / "mfcc_heatmaps_representative_files.png",
+    )
+    plot_segmentation_examples(
+        representative_records,
+        LABELS,
+        figure_dir / "segmentation_examples.png",
+    )
+    for n_clusters, centers_by_vowel in centers_by_k.items():
+        plot_kmeans_clusters_2d(
+            frames_by_vowel,
+            centers_by_vowel,
+            LABELS,
+            n_clusters,
+            figure_dir / f"kmeans_clusters_2d_k{n_clusters}.png",
+        )
 
     # K-means is fully trained before test files are discovered or loaded.
     test_root = find_dataset_split(dataset_root, "test")
@@ -582,6 +623,11 @@ def run_pipeline(config: Bai2Config) -> dict[int, list[dict[str, Any]]]:
         best_k,
         figure_dir / "confusion_matrix_best.png",
     )
+    plot_vowel_accuracy(
+        best_confusion,
+        LABELS,
+        figure_dir / "per_vowel_accuracy_best.png",
+    )
     plot_kmeans_accuracy(summary_rows, figure_dir / "accuracy_by_k.png")
 
     segmentation = bai1_metadata["segmentation"]
@@ -635,7 +681,17 @@ def run_pipeline(config: Bai2Config) -> dict[int, list[dict[str, Any]]]:
                 "file": "figures/mfcc_2d_training_scatter.png",
                 "data": "training stable-region MFCC frames only",
                 "coefficients_1_based": [2, 3],
-            }
+            },
+            "additional_figures": [
+                "figures/mfcc_coefficient_distributions.png",
+                "figures/mfcc_heatmaps_representative_files.png",
+                "figures/segmentation_examples.png",
+                *[
+                    f"figures/kmeans_clusters_2d_k{k}.png"
+                    for k in K_VALUES
+                ],
+                "figures/per_vowel_accuracy_best.png",
+            ],
         },
         "kmeans": {
             "k_values": list(K_VALUES),

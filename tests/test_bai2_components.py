@@ -20,9 +20,14 @@ from src.bai2 import (
 from src.common.bai2_visualization import (
     _confusion_matrix_highlight_indices,
     plot_kmeans_accuracy,
+    plot_kmeans_clusters_2d,
     plot_kmeans_confusion_matrix,
     plot_mfcc_2d_by_vowel,
+    plot_mfcc_distributions,
+    plot_mfcc_heatmaps,
     plot_mfcc_means,
+    plot_segmentation_examples,
+    plot_vowel_accuracy,
 )
 from src.features.mfcc_features import extract_mfcc_frames, mean_mfcc_feature
 from src.models.kmeans_model import (
@@ -262,6 +267,22 @@ class Bai2ComponentTests(unittest.TestCase):
             label: np.full((4, 13), index, dtype=np.float64)
             for index, label in enumerate(LABELS)
         }
+        centers = {
+            label: np.full((2, 13), index + cluster, dtype=np.float64)
+            for index, label in enumerate(LABELS)
+            for cluster in range(2)
+        }
+        representative_records = {
+            label: SimpleNamespace(
+                samples=np.zeros(800, dtype=np.float32),
+                sample_rate=16_000,
+                segment=SimpleNamespace(start_sample=100, end_sample=700),
+                stable_start_sample=300,
+                stable_end_sample=500,
+                speaker_id=f"speaker-{index}",
+            )
+            for index, label in enumerate(LABELS)
+        }
         summary = [
             {"k": 2, "accuracy_percent": 70.0},
             {"k": 3, "accuracy_percent": 75.0},
@@ -277,6 +298,33 @@ class Bai2ComponentTests(unittest.TestCase):
                 LABELS,
                 output_dir / "mfcc_2d.png",
             )
+            plot_kmeans_clusters_2d(
+                frames,
+                centers,
+                LABELS,
+                2,
+                output_dir / "clusters_2d.png",
+            )
+            plot_mfcc_distributions(
+                frames,
+                LABELS,
+                output_dir / "distributions.png",
+            )
+            plot_mfcc_heatmaps(
+                frames,
+                LABELS,
+                output_dir / "heatmaps.png",
+            )
+            plot_segmentation_examples(
+                representative_records,
+                LABELS,
+                output_dir / "segmentation.png",
+            )
+            plot_vowel_accuracy(
+                matrix,
+                LABELS,
+                output_dir / "vowel_accuracy.png",
+            )
             plot_kmeans_accuracy(summary, output_dir / "accuracy.png")
             plot_kmeans_confusion_matrix(
                 matrix,
@@ -287,6 +335,11 @@ class Bai2ComponentTests(unittest.TestCase):
 
             self.assertTrue((output_dir / "mfcc.png").is_file())
             self.assertTrue((output_dir / "mfcc_2d.png").is_file())
+            self.assertTrue((output_dir / "clusters_2d.png").is_file())
+            self.assertTrue((output_dir / "distributions.png").is_file())
+            self.assertTrue((output_dir / "heatmaps.png").is_file())
+            self.assertTrue((output_dir / "segmentation.png").is_file())
+            self.assertTrue((output_dir / "vowel_accuracy.png").is_file())
             self.assertTrue((output_dir / "accuracy.png").is_file())
             self.assertTrue((output_dir / "confusion.png").is_file())
 
@@ -308,7 +361,7 @@ class Bai2ComponentTests(unittest.TestCase):
                 Path("confusion.png"),
             )
 
-        handles = axis.legend.call_args.kwargs["handles"]
+        handles = figure.legend.call_args.kwargs["handles"]
         legend_labels = [handle.get_label() for handle in handles]
         self.assertEqual(
             legend_labels,
