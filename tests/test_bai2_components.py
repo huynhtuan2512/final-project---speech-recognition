@@ -16,6 +16,7 @@ from src.bai2 import (
     _basic_prediction_row,
     _extract_training_frames,
     _load_bai1_settings,
+    _publish_latest_result,
 )
 from src.common.bai2_visualization import (
     _confusion_matrix_highlight_indices,
@@ -207,9 +208,8 @@ class Bai2ComponentTests(unittest.TestCase):
         self.assertEqual(correct_ties, (0, 1))
         self.assertEqual(error_row_ties, (1, 2))
 
-    def test_bai2_reuses_persisted_bai1_train_partition_and_ste_settings(self):
-        prototype_speakers = [f"speaker-{index:02d}" for index in range(21)]
-        validation_speakers = [f"speaker-{index:02d}" for index in range(21, 28)]
+    def test_bai2_loads_latest_bai1_train_derived_settings(self):
+        template_speakers = [f"speaker-{index:02d}" for index in range(28)]
         metadata = {
             "dataset": {
                 "sample_rate_hz": 16_000,
@@ -219,15 +219,16 @@ class Bai2ComponentTests(unittest.TestCase):
             "features": {
                 "fft_frame_length_ms": 25.0,
                 "fft_frame_shift_ms": 10.0,
-                "prototype_speaker_count": 21,
-                "prototype_speakers": prototype_speakers,
+                "template_speaker_count": 28,
+                "template_speakers": template_speakers,
             },
-            "validation": {
-                "selected_threshold_ste": 0.027,
-                "selected_threshold_quantile": 0.76,
-                "selection_metric": "training-only validation accuracy",
-                "validation_speakers": validation_speakers,
-                "test_used_for_parameter_selection": False,
+            "parameters": {
+                "segmentation_threshold_ste": 0.0265102073,
+                "segmentation_threshold_method": (
+                    "Otsu on log10 STE frames from all training WAVs"
+                ),
+                "training_speakers_used_for_templates": 28,
+                "held_out_training_speakers": 0,
             },
             "segmentation": {
                 "method": SEGMENTATION_METHOD,
@@ -242,8 +243,7 @@ class Bai2ComponentTests(unittest.TestCase):
                 project_root
                 / "results"
                 / "bai1"
-                / "validated"
-                / "run_20261207_120000_test"
+                / "latest"
                 / "metrics"
             )
             metrics_dir.mkdir(parents=True)
@@ -255,11 +255,34 @@ class Bai2ComponentTests(unittest.TestCase):
             config, speakers, source_run, _ = _load_bai1_settings(project_root)
 
         self.assertEqual(speakers, tuple(f"speaker-{index:02d}" for index in range(28)))
-        self.assertEqual(source_run, "run_20261207_120000_test")
+        self.assertEqual(source_run, "latest")
         self.assertEqual(config.expected_sample_rate, 16_000)
-        self.assertEqual(config.segmentation_threshold_ste, 0.027)
+        self.assertEqual(config.segmentation_threshold_ste, 0.0265102073)
         self.assertEqual(config.frame_length, 400)
         self.assertEqual(config.frame_shift, 160)
+
+    def test_bai2_publishes_latest_without_deleting_historical_runs(self):
+        with tempfile.TemporaryDirectory() as temporary_directory:
+            result_parent = Path(temporary_directory) / "results" / "bai2"
+            latest_root = result_parent / "latest"
+            latest_root.mkdir(parents=True)
+            (latest_root / "old.txt").write_text("old", encoding="utf-8")
+
+            stale_run = result_parent / "run_stale"
+            stale_run.mkdir()
+            result_root = result_parent / "run_complete"
+            result_root.mkdir()
+            (result_root / "new.txt").write_text("new", encoding="utf-8")
+
+            published_root = _publish_latest_result(result_root)
+
+            self.assertEqual(published_root, latest_root)
+            self.assertEqual(
+                (latest_root / "new.txt").read_text(encoding="utf-8"),
+                "new",
+            )
+            self.assertFalse((latest_root / "old.txt").exists())
+            self.assertTrue(stale_run.exists())
 
     def test_bai2_visualizations_are_written(self):
         means = {label: np.full(13, index, dtype=np.float64) for index, label in enumerate(LABELS)}

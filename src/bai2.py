@@ -2,6 +2,7 @@
 
 import json
 import logging
+import shutil
 from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
@@ -102,82 +103,111 @@ class Bai2Config:
 def _load_bai1_settings(
     project_root: Path,
 ) -> tuple[PipelineConfig, tuple[str, ...], str, dict[str, Any]]:
-    """Reuse Bài 1 STE settings and verify its split covers all train speakers."""
-    validated_root = project_root / "results" / "bai1" / "validated"
-    metadata_paths = sorted(
-        validated_root.glob("run_*/metrics/run_metadata.json"),
-        key=lambda path: path.parents[1].name,
-        reverse=True,
+    """Reuse the latest Bài 1 train-derived STE settings and all template speakers."""
+    metadata_path = (
+        project_root
+        / "results"
+        / "bai1"
+        / "latest"
+        / "metrics"
+        / "run_metadata.json"
     )
-    for metadata_path in metadata_paths:
-        with metadata_path.open(encoding="utf-8") as file:
-            metadata = json.load(file)
-        segmentation = metadata.get("segmentation", {})
-        validation = metadata.get("validation", {})
-        if (
-            segmentation.get("method") != SEGMENTATION_METHOD
-            or validation.get("test_used_for_parameter_selection") is not False
-        ):
-            continue
-
-        dataset = metadata["dataset"]
-        features = metadata["features"]
-        prototype_speakers = set(features["prototype_speakers"])
-        validation_speakers = set(validation.get("validation_speakers", ()))
-        if not prototype_speakers or not validation_speakers:
-            raise ValueError("Bài 1 metadata must include both training speaker groups")
-        if prototype_speakers & validation_speakers:
-            raise ValueError("Bài 1 metadata contains overlapping train speaker groups")
-        training_speakers = tuple(sorted(prototype_speakers | validation_speakers))
-        if len(training_speakers) != EXPECTED_TRAIN_SPEAKERS:
-            raise ValueError(
-                f"Bài 1 metadata must cover all {EXPECTED_TRAIN_SPEAKERS} "
-                "training speakers"
-            )
-        if (
-            dataset.get("train_speakers") != EXPECTED_TRAIN_SPEAKERS
-            or dataset.get("train_wav_files") != EXPECTED_TRAIN_FILES
-        ):
-            continue
-        if dataset["sample_rate_hz"] != 16_000:
-            raise ValueError("Bài 2 requires the Bài 1 setup to use 16 kHz audio")
-        if features["prototype_speaker_count"] != len(prototype_speakers):
-            raise ValueError("Bài 1 prototype speaker metadata is inconsistent")
-
-        selected_threshold_ste = float(validation["selected_threshold_ste"])
-        if not np.isfinite(selected_threshold_ste) or selected_threshold_ste < 0:
-            raise ValueError("Bài 1 selected an invalid STE threshold")
-
-        pipeline_config = PipelineConfig(
-            project_root=project_root,
-            expected_sample_rate=int(dataset["sample_rate_hz"]),
-            frame_length_ms=float(features["fft_frame_length_ms"]),
-            frame_shift_ms=float(features["fft_frame_shift_ms"]),
-            segmentation_frame_ms=float(segmentation["frame_ms"]),
-            segmentation_threshold_ste=selected_threshold_ste,
-            minimum_silence_ms=float(segmentation["minimum_silence_ms"]),
-            segmentation_method="ste",
-        )
-        return (
-            pipeline_config,
-            training_speakers,
-            metadata_path.parents[1].name,
-            metadata,
+    if not metadata_path.is_file():
+        raise FileNotFoundError(
+            "Bài 1 latest metadata was not found at "
+            f"{metadata_path}. Run Bài 1 first."
         )
 
-    raise FileNotFoundError(
-        "No completed Bài 1 STE run with train-only threshold selection and "
-        f"metadata for all {EXPECTED_TRAIN_SPEAKERS} training speakers was found "
-        f"under {validated_root}. Run Bài 1 first."
+    with metadata_path.open(encoding="utf-8") as file:
+        metadata = json.load(file)
+
+    dataset = metadata["dataset"]
+    features = metadata["features"]
+    parameters = metadata["parameters"]
+    segmentation = metadata["segmentation"]
+    if (
+        dataset.get("train_speakers") != EXPECTED_TRAIN_SPEAKERS
+        or dataset.get("train_wav_files") != EXPECTED_TRAIN_FILES
+    ):
+        raise ValueError(
+            "Bài 1 metadata must describe all 28 training speakers and 140 WAVs"
+        )
+    if dataset.get("sample_rate_hz") != 16_000:
+        raise ValueError("Bài 2 requires the Bài 1 setup to use 16 kHz audio")
+    if segmentation.get("method") != SEGMENTATION_METHOD:
+        raise ValueError(
+            "Bài 1 metadata uses an unsupported segmentation method: "
+            f"{segmentation.get('method')!r}"
+        )
+
+    training_speakers = tuple(features.get("template_speakers", ()))
+    if (
+        len(training_speakers) != EXPECTED_TRAIN_SPEAKERS
+        or len(set(training_speakers)) != EXPECTED_TRAIN_SPEAKERS
+        or features.get("template_speaker_count") != EXPECTED_TRAIN_SPEAKERS
+        or parameters.get("training_speakers_used_for_templates")
+        != EXPECTED_TRAIN_SPEAKERS
+        or parameters.get("held_out_training_speakers") != 0
+    ):
+        raise ValueError(
+            "Bài 1 metadata must confirm that all 28 training speakers "
+            "were used for the final templates"
+        )
+
+    if "segmentation_threshold_ste" not in parameters:
+        raise ValueError("Bài 1 metadata is missing its train-derived STE threshold")
+    threshold_method = parameters.get("segmentation_threshold_method")
+    if not isinstance(threshold_method, str) or not threshold_method.strip():
+        raise ValueError(
+            "Bài 1 metadata is missing its STE threshold calculation method"
+        )
+    selected_threshold_ste = float(parameters["segmentation_threshold_ste"])
+    if not np.isfinite(selected_threshold_ste) or selected_threshold_ste < 0:
+        raise ValueError("Bài 1 metadata contains an invalid STE threshold")
+
+    pipeline_config = PipelineConfig(
+        project_root=project_root,
+        expected_sample_rate=int(dataset["sample_rate_hz"]),
+        frame_length_ms=float(features["fft_frame_length_ms"]),
+        frame_shift_ms=float(features["fft_frame_shift_ms"]),
+        segmentation_frame_ms=float(segmentation["frame_ms"]),
+        segmentation_threshold_ste=selected_threshold_ste,
+        minimum_silence_ms=float(segmentation["minimum_silence_ms"]),
+        segmentation_method="ste",
     )
+    return pipeline_config, tuple(sorted(training_speakers)), "latest", metadata
 
 
 def _new_result_root(project_root: Path) -> Path:
     result_parent = project_root / "results" / "bai2"
+    result_parent.mkdir(parents=True, exist_ok=True)
     timestamp = datetime.now().strftime("%Y%m%d_%H%M%S_%f")
     result_root = result_parent / f"run_{timestamp}_{uuid4().hex[:8]}"
     result_root.mkdir(parents=True, exist_ok=False)
     return result_root
+
+
+def _publish_latest_result(result_root: Path) -> Path:
+    result_parent = result_root.parent
+    latest_root = result_parent / "latest"
+    if latest_root.is_symlink() or (
+        latest_root.exists() and not latest_root.is_dir()
+    ):
+        raise ValueError(f"Bài 2 latest result path is not a directory: {latest_root}")
+
+    backup_root = result_parent / f".latest_backup_{uuid4().hex[:8]}"
+    if latest_root.exists():
+        latest_root.rename(backup_root)
+    try:
+        result_root.rename(latest_root)
+    except OSError:
+        if backup_root.exists():
+            backup_root.rename(latest_root)
+        raise
+
+    if backup_root.exists():
+        shutil.rmtree(backup_root)
+    return latest_root
 
 
 def _prepare_training_records(
@@ -631,6 +661,7 @@ def run_pipeline(config: Bai2Config) -> dict[int, list[dict[str, Any]]]:
     plot_kmeans_accuracy(summary_rows, figure_dir / "accuracy_by_k.png")
 
     segmentation = bai1_metadata["segmentation"]
+    bai1_parameters = bai1_metadata["parameters"]
     metadata = {
         "dataset": {
             "train_directory": train_root.name,
@@ -644,18 +675,14 @@ def run_pipeline(config: Bai2Config) -> dict[int, list[dict[str, Any]]]:
         },
         "source_bai1_run": bai1_run,
         "segmentation": {
-            "source": "latest completed Bài 1 validation metadata",
+            "source": "results/bai1/latest/metrics/run_metadata.json",
             "method": segmentation["method"],
             "threshold_ste": pipeline_config.segmentation_threshold_ste,
-            "threshold_quantile": bai1_metadata["validation"][
-                "selected_threshold_quantile"
+            "threshold_selection_method": bai1_parameters[
+                "segmentation_threshold_method"
             ],
-            "threshold_selection_metric": bai1_metadata["validation"][
-                "selection_metric"
-            ],
-            "test_used_for_threshold_selection": bai1_metadata["validation"][
-                "test_used_for_parameter_selection"
-            ],
+            "threshold_calibration_data": "all training WAVs",
+            "test_used_for_threshold_selection": False,
             "frame_ms": pipeline_config.segmentation_frame_ms,
             "minimum_silence_ms": pipeline_config.minimum_silence_ms,
             "stable_region": "middle third of detected vowel interval",
@@ -713,6 +740,8 @@ def run_pipeline(config: Bai2Config) -> dict[int, list[dict[str, Any]]]:
     with (metrics_dir / "run_metadata.json").open("w", encoding="utf-8") as file:
         json.dump(metadata, file, indent=2)
         file.write("\n")
+
+    result_root = _publish_latest_result(result_root)
 
     for row in summary_rows:
         logging.info(
