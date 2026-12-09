@@ -158,7 +158,7 @@ Chạy Bài 1 từ thư mục gốc:
 python -m src.bai1
 ```
 
-Pipeline Bài 1 giữ nguyên split dữ liệu 28 speaker/140 WAV train và 14 speaker/70 WAV test. Bên trong train, `GroupShuffleSplit` seed 42 cố định 21 speaker tạo prototype và 7 speaker validation; danh sách được lưu trong `speaker_split.csv`. Phân đoạn dùng STE tuyến tính theo frame 25 ms/400 mẫu, khoảng lặng ngắn hơn 300 ms bên trong speech được nối. Trên 21 speaker prototype, chương trình tạo 25 candidate T từ quantile STE; validation so sánh T kết hợp với phổ FFT gốc hoặc chuẩn hóa L1 theo frame. Chọn cặp normalization/T có accuracy validation trung bình cao nhất trên ba NFFT, rồi chọn NFFT trên cùng validation; không dùng test hoặc Otsu để chọn tham số. Chỉ sau khi khóa cấu hình chương trình mới đọc và đánh giá test; prototype cuối dùng đủ 21 speaker, mỗi người đủ 5 nguyên âm. Mỗi lần chạy tạo thư mục `run_<timestamp>` mới trong `results/bai1/validated/`, không ghi đè baseline hay kết quả cũ.
+Pipeline Bài 1 dùng toàn bộ 28 speaker/140 WAV của tập huấn luyện để tạo vector mẫu và 14 speaker/70 WAV của tập kiểm thử để đánh giá; không giữ riêng speaker validation. Ngưỡng phân đoạn được ước lượng một lần bằng Otsu trên log10(STE) (frame 25 ms/400 mẫu) của toàn bộ WAV train; không dùng nhãn test. Khoảng lặng nội bộ ngắn hơn 300 ms được nối. Với mỗi NFFT (512, 1024, 2048), chương trình lấy phổ biên độ FFT chưa chuẩn hóa, tính trung bình các khung trong một phần ba giữa vùng nguyên âm, rồi trung bình vector theo 28 speaker. Nhận dạng bằng khoảng cách Euclidean. Ngoài hình STE, template FFT, accuracy tổng, confusion matrix, PCA và waveform/STE, hình spectrogram đánh dấu vùng nguyên âm/vùng ổn định; các hình bổ sung thể hiện khoảng cách Euclidean cho một test đúng/sai, accuracy từng nguyên âm, hai bin FFT gốc cùng template trung bình, và template trung bình ± độ lệch chuẩn giữa speaker. Kết quả chạy Bài 1 luôn được ghi đè tại `results/bai1/latest/`, không tạo thư mục `run_*` mới; các file baseline và công cụ rà soát STE độc lập không bị ảnh hưởng.
 
 ### Chạy Bài 2 – MFCC + K-means
 
@@ -206,11 +206,11 @@ python src\bai4.py
 
 ## 11. Cấu trúc lưu trữ kết quả
 
-Kết quả baseline hiện có được giữ trong `results/bai1/`. Bài 2 cập nhật kết quả mới nhất trong `results/bai2/latest/` sau mỗi lần chạy thành công. Các thư mục `results/bai3/` và `results/bai4/` dành cho kết quả các bài còn lại.
+Kết quả chạy mới nhất của Bài 1 nằm trong `results/bai1/latest/`, gồm bảng dự đoán từng file test, accuracy theo NFFT và từng nguyên âm, confusion matrix, precision/recall/F1, vector mẫu, PCA, STE/waveform và spectrogram được phủ ranh giới vùng. Các biểu đồ mở rộng gồm khoảng cách Euclidean của ví dụ đúng/sai, hai bin FFT gốc, và template trung bình ± độ lệch chuẩn. Mỗi lần chạy thay thế nội dung trong `latest/`; không tạo thư mục run theo timestamp. Các kết quả baseline cũ và thư mục rà soát STE độc lập được giữ nguyên. Các thư mục `results/bai2/`, `results/bai3/` và `results/bai4/` dành cho kết quả các bài còn lại.
 
 ## 12. Kết quả thực nghiệm
 
-Khi chạy `python -m src.bai1`, các kết quả được ghi theo cấu hình của phiên bản Bài 1 hiện hành. Khi chạy `python -m src.bai2`, vector cơ bản và K-means được fit trên MFCC frame của đủ 28 speaker train trước khi test được đọc; dự đoán, accuracy, confusion matrix và biểu đồ mới nhất được ghi trong `results/bai2/latest/`. Các số liệu được tính lại từ WAV khi chạy.
+Khi chạy `python -m src.bai1`, chương trình ghi accuracy theo NFFT, dự đoán từng file, confusion matrix của NFFT có test accuracy cao nhất, danh sách nhận dạng sai, khoảng phân đoạn, số frame và model vào `results/bai1/latest/`. Hình ảnh gồm phân phối STE train và ngưỡng Otsu, năm vector FFT nguyên âm trên cùng đồ thị (mỗi NFFT), accuracy theo NFFT, accuracy từng nguyên âm, confusion matrix được tô nổi bật các ô đúng/lỗi nhiều nhất, khoảng cách Euclidean của một test đúng và một test sai, hai bin FFT gốc cùng template, template trung bình ± độ lệch chuẩn speaker, các vector train chiếu PCA, waveform/STE, và spectrogram được phủ vùng nguyên âm/vùng ổn định. Các biểu đồ chỉ phục vụ quan sát, không tham gia phép nhận dạng.
 
 ## 13. Tài liệu tham khảo
 
