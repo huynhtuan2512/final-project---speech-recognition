@@ -31,3 +31,8 @@ results/**
 *.npy
 *.pkl
 *.joblib
+# Allow result images to be committed
+!results/
+!results/**/*.png
+!results/**/*.jpg
+!results/**/*.jpeg
