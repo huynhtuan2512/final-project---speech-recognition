@@ -1,8 +1,6 @@
 import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from types import SimpleNamespace
-from unittest.mock import patch
 
 import numpy as np
 from sklearn.model_selection import GroupKFold
@@ -14,17 +12,25 @@ from src.common.segmentation import (
     detect_vowel_segment_ste,
     short_time_energy,
 )
-from src.common.visualization import _confusion_matrix_highlights
+from src.common.visualization import (
+    _confusion_matrix_highlights,
+    _most_confused_pairs,
+    plot_euclidean_distances,
+    plot_fft_bin_scatter,
+    plot_per_class_accuracy,
+    plot_spectrogram,
+    plot_template_variability,
+)
 from src.features.fft_features import extract_fft_frames
 from src.common.evaluation import per_class_metrics
 from src.bai1 import (
     DatasetFile,
     PipelineConfig,
-    _new_validation_result_root,
+    _otsu_ste_threshold,
     _prepare_record,
+    _prepare_latest_bai1_result_root,
     _speaker_folds,
-    _speaker_train_validation_split,
-    _validation_rows,
+    _templates_from_speaker_features,
 )
 from src.models.euclidean import build_templates, predict_label
 
@@ -184,95 +190,134 @@ class Bai1ComponentTests(unittest.TestCase):
                 all(fold.isdisjoint(other) for other in folds[index + 1 :])
             )
 
-    def test_prototype_and_validation_split_is_reproducible_21_7(self):
+    def test_templates_average_features_from_all_28_training_speakers(self):
         speakers = [f"speaker-{index:02d}" for index in range(28)]
-
-        prototype_speakers, validation_speakers = _speaker_train_validation_split(
-            speakers
-        )
-        repeated_prototypes, repeated_validation = _speaker_train_validation_split(
-            speakers
-        )
-
-        self.assertEqual(len(prototype_speakers), 21)
-        self.assertEqual(len(validation_speakers), 7)
-        self.assertFalse(prototype_speakers & validation_speakers)
-        self.assertEqual(prototype_speakers | validation_speakers, set(speakers))
-        self.assertEqual(prototype_speakers, repeated_prototypes)
-        self.assertEqual(validation_speakers, repeated_validation)
-
-    def test_validation_results_use_new_run_directories(self):
-        with TemporaryDirectory() as temporary_directory:
-            project_root = Path(temporary_directory)
-            validated_root = project_root / "results" / "bai1" / "validated"
-            validated_root.mkdir(parents=True)
-            baseline_result = validated_root / "existing_summary.csv"
-            baseline_result.write_text("keep", encoding="utf-8")
-
-            first = _new_validation_result_root(project_root)
-            second = _new_validation_result_root(project_root)
-
-            self.assertNotEqual(first, second)
-            self.assertTrue(first.is_dir())
-            self.assertTrue(second.is_dir())
-            self.assertEqual(baseline_result.read_text(encoding="utf-8"), "keep")
-
-    def test_validation_selects_ste_threshold_using_seven_heldout_train_speakers(self):
-        speakers = [f"speaker-{index:02d}" for index in range(28)]
-        prototype_speakers, validation_speakers = _speaker_train_validation_split(
-            speakers
-        )
-        train_files = [
-            DatasetFile(speaker, Path(f"{speaker}/{label}.wav"), label)
-            for speaker in speakers
-            for label in ("a", "e", "i", "o", "u")
-        ]
-        prepared_records = [
-            SimpleNamespace(speaker_id=record.speaker_id)
-            for record in train_files
-        ]
-        correct_by_configuration = {
-            ("none", 0.1): 20,
-            ("none", 0.2): 21,
-            ("l1", 0.1): 30,
-            ("l1", 0.2): 30,
+        speaker_features = {
+            speaker: {
+                label: np.array([index, index * 2.0])
+                for label in ("a", "e", "i", "o", "u")
+            }
+            for index, speaker in enumerate(speakers)
         }
 
-        def fake_predict_records(records, templates, n_fft, config):
-            correct_count = correct_by_configuration[
-                (config.spectrum_normalization, config.segmentation_threshold_ste)
-            ]
-            return [
-                {"is_correct": index < correct_count}
-                for index in range(len(records))
-            ]
+        templates = _templates_from_speaker_features(speaker_features, speakers)
+
+        expected = np.mean(np.arange(28, dtype=np.float64))
+        for label in ("a", "e", "i", "o", "u"):
+            np.testing.assert_allclose(templates[label], [expected, expected * 2])
+
+    def test_otsu_ste_threshold_separates_training_silence_and_speech_frames(self):
+        ste_values = np.concatenate(
+            (np.zeros(1000, dtype=np.float64), np.full(1000, 4.0))
+        )
+
+        threshold = _otsu_ste_threshold(ste_values)
+
+        self.assertGreater(threshold, 0)
+        self.assertLess(threshold, 4.0)
+
+    def test_otsu_ste_threshold_rejects_constant_energy(self):
+        with self.assertRaisesRegex(ValueError, "constant distribution"):
+            _otsu_ste_threshold(np.full(100, 1.0))
+
+    def test_bai1_results_use_one_latest_directory_and_replace_old_contents(self):
+        with TemporaryDirectory() as temporary_directory:
+            project_root = Path(temporary_directory)
+            latest_root = project_root / "results" / "bai1" / "latest"
+            latest_root.mkdir(parents=True)
+            stale_result = latest_root / "old_result.csv"
+            stale_result.write_text("stale", encoding="utf-8")
+            baseline_result = project_root / "results" / "bai1" / "metrics" / "baseline.csv"
+            baseline_result.parent.mkdir(parents=True)
+            baseline_result.write_text("keep", encoding="utf-8")
+
+            first = _prepare_latest_bai1_result_root(project_root)
+
+            second = _prepare_latest_bai1_result_root(project_root)
+
+            self.assertEqual(first, latest_root)
+            self.assertEqual(second, latest_root)
+            self.assertTrue(first.is_dir())
+            self.assertTrue(second.is_dir())
+            self.assertFalse(stale_result.exists())
+            self.assertEqual(baseline_result.read_text(encoding="utf-8"), "keep")
+
+    def test_new_visualizations_write_figures(self):
+        labels = ("a", "e", "i", "o", "u")
+        speakers = ("speaker-1", "speaker-2")
+        speaker_features = {
+            speaker: {
+                label: np.arange(64, dtype=np.float64) + speaker_index + label_index
+                for label_index, label in enumerate(labels)
+            }
+            for speaker_index, speaker in enumerate(speakers)
+        }
+        templates = {
+            label: np.mean(
+                [speaker_features[speaker][label] for speaker in speakers],
+                axis=0,
+            )
+            for label in labels
+        }
+        correct = {
+            "filename": "correct.wav",
+            "true_label": "a",
+            "predicted_label": "a",
+            **{f"distance_{label}": float(index + 1) for index, label in enumerate(labels)},
+        }
+        incorrect = {
+            "filename": "incorrect.wav",
+            "true_label": "a",
+            "predicted_label": "e",
+            **{f"distance_{label}": float(index + 1) for index, label in enumerate(labels)},
+        }
+        predictions = [
+            {"true_label": "a", "predicted_label": "a"},
+            {"true_label": "e", "predicted_label": "a"},
+            {"true_label": "i", "predicted_label": "i"},
+            {"true_label": "o", "predicted_label": "o"},
+            {"true_label": "u", "predicted_label": "u"},
+        ]
 
         with TemporaryDirectory() as temporary_directory:
-            with (
-                patch(
-                    "src.bai1._prepare_records_with_errors",
-                    return_value=(prepared_records, []),
-                ),
-                patch("src.bai1._extract_speaker_features", return_value={}),
-                patch("src.bai1._templates_from_speaker_features", return_value={}),
-                patch("src.bai1._predict_records", side_effect=fake_predict_records),
-            ):
-                normalization, thresholds, selected_n_fft, selection = _validation_rows(
-                    train_files,
-                    PipelineConfig(project_root=Path(temporary_directory)),
-                    ((0.5, 0.1), (0.75, 0.2)),
-                    (512,),
-                    Path(temporary_directory),
-                    prototype_speakers,
-                    validation_speakers,
-                    {},
-                )
+            output = Path(temporary_directory)
+            paths = (
+                output / "spectrogram.png",
+                output / "fft_bins.png",
+                output / "variability.png",
+                output / "distances.png",
+                output / "per_class_accuracy.png",
+            )
+            plot_spectrogram(
+                np.sin(np.arange(128, dtype=np.float32)),
+                6400,
+                paths[0],
+                "test signal",
+                32,
+                16,
+                (16, 112),
+                (48, 80),
+            )
+            plot_fft_bin_scatter(
+                speaker_features,
+                templates,
+                labels,
+                64,
+                6400,
+                paths[1],
+            )
+            plot_template_variability(
+                speaker_features,
+                templates,
+                labels,
+                64,
+                6400,
+                paths[2],
+            )
+            plot_euclidean_distances(correct, incorrect, labels, 64, paths[3])
+            plot_per_class_accuracy(predictions, labels, 64, paths[4])
 
-        self.assertEqual(normalization, "l1")
-        self.assertEqual(thresholds, {512: 0.2})
-        self.assertEqual(selected_n_fft, 512)
-        self.assertEqual(selection[0]["total"], 35)
-        self.assertAlmostEqual(selection[0]["accuracy_percent"], 100 * 30 / 35)
+            self.assertTrue(all(path.is_file() and path.stat().st_size > 0 for path in paths))
 
     def test_per_class_metrics_follow_confusion_matrix(self):
         metrics = per_class_metrics(
@@ -317,6 +362,30 @@ class Bai1ComponentTests(unittest.TestCase):
         self.assertEqual(correct_count, 1)
         self.assertEqual(error_rows, (0, 1, 2, 3, 4))
         self.assertEqual(error_count, 0)
+
+    def test_confusion_highlights_largest_off_diagonal_pair(self):
+        matrix = np.array(
+            [
+                [8, 2, 1, 0, 0],
+                [1, 7, 0, 0, 0],
+                [0, 3, 6, 0, 0],
+                [0, 0, 0, 5, 0],
+                [0, 0, 0, 0, 4],
+            ],
+            dtype=np.int64,
+        )
+
+        pairs, count = _most_confused_pairs(matrix)
+
+        self.assertEqual(pairs, ((2, 1),))
+        self.assertEqual(count, 3)
+
+    def test_confusion_largest_off_diagonal_pair_handles_ties_and_no_errors(self):
+        tied_matrix = np.array([[4, 2], [2, 4]], dtype=np.int64)
+        clean_matrix = np.eye(2, dtype=np.int64)
+
+        self.assertEqual(_most_confused_pairs(tied_matrix), (((0, 1), (1, 0)), 2))
+        self.assertEqual(_most_confused_pairs(clean_matrix), ((), 0))
 
 
 if __name__ == "__main__":

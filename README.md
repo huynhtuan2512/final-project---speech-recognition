@@ -16,13 +16,14 @@
 
 ## 1. Giới thiệu dự án
 
-Speech Recognition là dự án bài tập lớn học phần **Nhận dạng tiếng nói**, tập trung vào xử lý tín hiệu tiếng nói và nhận dạng nguyên âm, từ rời rạc. Dự án gồm bốn bài tập; Bài 1 đã có pipeline nhận dạng nguyên âm bằng FFT đầy đủ và so khớp Euclidean.
+Speech Recognition là dự án bài tập lớn học phần **Nhận dạng tiếng nói**, tập trung vào xử lý tín hiệu tiếng nói và nhận dạng nguyên âm, từ rời rạc. Bài 1 dùng FFT và Euclidean; Bài 2 mở rộng nhận dạng nguyên âm bằng MFCC, K-means và Euclidean.
 
 ## 2. Mục tiêu thực hiện
 
 - Tổ chức mã nguồn theo các phần dùng chung, trích xuất đặc trưng và mô hình.
 - Chuẩn bị cấu trúc lưu dữ liệu, kết quả và tài liệu cho bốn bài tập.
-- Dự kiến khảo sát FFT, MFCC, K-means và GMM-HMM theo yêu cầu từng bài.
+- Triển khai FFT/Euclidean cho Bài 1 và MFCC/K-means/Euclidean cho Bài 2.
+- Dự kiến triển khai GMM-HMM cho Bài 3 và Bài 4.
 - Đánh giá các cấu hình bằng độ chính xác và ma trận nhầm lẫn khi phần triển khai được thực hiện.
 
 ## 3. Phạm vi và nội dung 4 bài tập
@@ -58,7 +59,7 @@ Speech Recognition là dự án bài tập lớn học phần **Nhận dạng ti
 - Dùng tập huấn luyện để thiết lập và hiệu chỉnh siêu tham số.
 - Chuẩn bị khả năng nạp tập kiểm thử mới do giảng viên cung cấp; đánh giá độ chính xác và ma trận nhầm lẫn.
 
-> Bài 1 đã được triển khai theo mô tả trên. Bài 2–4 hiện vẫn là phạm vi dự kiến, chưa được triển khai.
+> Bài 1 và Bài 2 đã được triển khai. Bài 3–4 hiện vẫn là phạm vi dự kiến.
 
 ## 4. Danh sách thành viên và phân công công việc
 
@@ -83,7 +84,7 @@ Dữ liệu nguyên âm nằm trong `datasets/vowels/`. Hiện tại tập huấ
 | 3 | MFCC 13/26/39 chiều; GMM-HMM theo từng nguyên âm; khảo sát 3/4/5 trạng thái và 1/2/3 Gaussian mixture; EM/Baum-Welch, Forward và Viterbi. |
 | 4 | MFCC 39 chiều; GMM-HMM cho 52 từ; khảo sát 1–3 Gaussian mixture và lựa chọn số trạng thái theo cấu trúc, số âm vị của từ. |
 
-Bài 1 đã triển khai FFT và Euclidean; các phương pháp Bài 2–4 chưa được triển khai. Các bài dùng tập test riêng và báo accuracy/confusion matrix khi có chương trình tương ứng.
+Bài 1 dùng FFT và Euclidean. Bài 2 dùng MFCC 13 chiều, K-means riêng cho từng nguyên âm và Euclidean đến các tâm cụm. Bài 3–4 chưa được triển khai.
 
 ## 7. Cấu trúc thư mục dự án
 
@@ -133,21 +134,21 @@ Các thư mục Python có thể chứa `__init__.py` rỗng để tổ chức p
 ## 8. Công nghệ và thư viện dự kiến sử dụng
 
 - Python.
-- `numpy`, `scipy`, `librosa`, `matplotlib`, `scikit-learn`, `pandas`, `soundfile`.
+- `numpy`, `scipy`, `librosa`, `soxr`, `matplotlib`, `scikit-learn`, `soundfile`.
 
-Bài 1 sử dụng `numpy`, `scipy`, `matplotlib` và `soundfile`; các thư viện khác trong danh sách được khai báo cho những phần còn lại của dự án.
+Bài 1 sử dụng `numpy`, `scipy`, `matplotlib` và `soundfile`. Bài 2 sử dụng `librosa` để trích xuất MFCC và `scikit-learn` để chạy K-means.
 
 ## 9. Hướng dẫn cài đặt môi trường
 
-Sau khi có Python phù hợp trên máy, có thể tạo môi trường ảo và cài các thư viện dự kiến như sau:
+Môi trường đã kiểm thử với Python 3.11.9. Các phiên bản thư viện tương thích đã chạy thành công được pin trong `requirements.txt`; tạo môi trường ảo sạch và cài như sau:
 
 ```powershell
-py -m venv .venv
+py -3.11 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
 ```
 
-Các thư viện FFT, đọc âm thanh và trực quan hóa cần thiết đã được khai báo trong `requirements.txt`.
+Không dùng Python hệ thống nếu chưa cài các dependency của project; hãy kích hoạt `.venv` trước khi chạy. Trên máy Windows được quản lý, nếu chính sách bảo mật chặn DLL `soxr_ext`, không tắt/bỏ qua chính sách; hãy dùng Linux/Colab được phép hoặc nhờ quản trị viên phê duyệt dependency.
 
 ## 10. Hướng dẫn sử dụng và chạy chương trình
 
@@ -157,9 +158,23 @@ Chạy Bài 1 từ thư mục gốc:
 python -m src.bai1
 ```
 
-Pipeline Bài 1 giữ nguyên split dữ liệu 28 speaker/140 WAV train và 14 speaker/70 WAV test. Bên trong train, `GroupShuffleSplit` seed 42 cố định 21 speaker tạo prototype và 7 speaker validation; danh sách được lưu trong `speaker_split.csv`. Phân đoạn dùng STE tuyến tính theo frame 25 ms/400 mẫu, khoảng lặng ngắn hơn 300 ms bên trong speech được nối. Trên 21 speaker prototype, chương trình tạo 25 candidate T từ quantile STE; validation so sánh T kết hợp với phổ FFT gốc hoặc chuẩn hóa L1 theo frame. Chọn cặp normalization/T có accuracy validation trung bình cao nhất trên ba NFFT, rồi chọn NFFT trên cùng validation; không dùng test hoặc Otsu để chọn tham số. Chỉ sau khi khóa cấu hình chương trình mới đọc và đánh giá test; prototype cuối dùng đủ 21 speaker, mỗi người đủ 5 nguyên âm. Mỗi lần chạy tạo thư mục `run_<timestamp>` mới trong `results/bai1/validated/`, không ghi đè baseline hay kết quả cũ.
+Pipeline Bài 1 dùng toàn bộ 28 speaker/140 WAV của tập huấn luyện để tạo vector mẫu và 14 speaker/70 WAV của tập kiểm thử để đánh giá; không giữ riêng speaker validation. Ngưỡng phân đoạn được ước lượng một lần bằng Otsu trên log10(STE) (frame 25 ms/400 mẫu) của toàn bộ WAV train; không dùng nhãn test. Khoảng lặng nội bộ ngắn hơn 300 ms được nối. Với mỗi NFFT (512, 1024, 2048), chương trình lấy phổ biên độ FFT chưa chuẩn hóa, tính trung bình các khung trong một phần ba giữa vùng nguyên âm, rồi trung bình vector theo 28 speaker. Nhận dạng bằng khoảng cách Euclidean. Ngoài hình STE, template FFT, accuracy tổng, confusion matrix, PCA và waveform/STE, hình spectrogram đánh dấu vùng nguyên âm/vùng ổn định; các hình bổ sung thể hiện khoảng cách Euclidean cho một test đúng/sai, accuracy từng nguyên âm, hai bin FFT gốc cùng template trung bình, và template trung bình ± độ lệch chuẩn giữa speaker. Kết quả chạy Bài 1 luôn được ghi đè tại `results/bai1/latest/`, không tạo thư mục `run_*` mới; các file baseline và công cụ rà soát STE độc lập không bị ảnh hưởng.
 
-**Lưu ý phương pháp:** slide `Chapter6_SPEECH SIGNAL PROCESSING_NKDuy.pdf` hiện có ở thư mục gốc. Pipeline chọn STE threshold bằng accuracy của 7 speaker validation thuộc tập train; công cụ rà soát STE thủ công bên dưới vẫn độc lập và không thay đổi cấu hình pipeline. Tối ưu validation không đảm bảo accuracy test vượt 80%; kết quả test chỉ được báo cáo sau khi cấu hình đã khóa.
+### Chạy Bài 2 – MFCC + K-means
+
+Chạy từ thư mục gốc:
+
+```powershell
+python -m src.bai2
+```
+
+Bài 2 đọc cấu hình phân đoạn từ `results/bai1/latest/metrics/run_metadata.json`; cần dùng phiên bản Bài 1 mới để tạo metadata này. Metadata cũ trong `results/bai1/validated/run_*` không tương thích. Metadata mới phải xác nhận đủ 28 speaker train/140 WAV, đủ 28 `template_speakers`, và ngưỡng STE trong `parameters` được tính từ toàn bộ WAV huấn luyện. Bài 2 kiểm tra danh sách speaker khớp với tập train hiện tại và không có speaker trùng giữa train và test. Sau khi nạp ngưỡng, Bài 2 dùng đủ 28 speaker train cho cả vector cơ bản và K-means; không cần validation split.
+
+Mỗi file được phân đoạn bằng cùng STE và lấy 1/3 giữa. Librosa trích xuất 13 MFCC theo frame 25 ms, shift 10 ms, cửa sổ Hamming và không padding tâm frame. Mô hình cơ bản tính mean frame cho từng speaker/nguyên âm, rồi lấy trung bình 28 vector speaker; kết quả được lưu trong `predictions/basic_mean_prototype.csv` và `metrics/basic_model_accuracy.csv`, còn đồ thị 5 vector nằm trong `figures/mfcc_mean_by_vowel.png`. Để trực quan hóa mức phân biệt giữa các nguyên âm, `figures/mfcc_2d_training_scatter.png` vẽ các frame MFCC vùng ổn định của tập train trên hai chiều hệ số 2 và 3; các hình `figures/kmeans_clusters_2d_k2.png` đến `k5.png` bổ sung phân cụm và tâm cụm trên cùng hai hệ số, nhưng K-means vẫn fit trên đủ 13 chiều nên các hình này chỉ minh họa. `figures/mfcc_coefficient_distributions.png` so sánh phân bố hệ số MFCC, `figures/mfcc_heatmaps_representative_files.png` minh họa chuỗi MFCC theo frame, `figures/segmentation_examples.png` đánh dấu đoạn nguyên âm và 1/3 giữa; `figures/per_vowel_accuracy_best.png` thể hiện accuracy từng nguyên âm cho K tốt nhất. Các hình này không tham gia phân loại. Với mỗi nguyên âm, K-means dùng toàn bộ vector MFCC frame của cả 28 speaker, fit riêng cho K = 2, 3, 4, 5 với `random_state=42` và `n_init=10`; nhận dạng dùng Euclidean đến toàn bộ tâm cụm.
+
+Mỗi lần chạy ghi kết quả tạm riêng, rồi chỉ thay `results/bai2/latest/` sau khi pipeline hoàn tất thành công; nếu chạy lỗi, kết quả latest trước đó được giữ nguyên. Thư mục gồm model tâm cụm, dự đoán K-means theo từng K, accuracy của mô hình cơ bản và từng K, confusion matrix, precision/recall/F1 và các đồ thị trực quan hóa MFCC, phân đoạn, phân cụm và accuracy. Confusion matrix tô các nguyên âm có số nhận đúng cao nhất và số lỗi cao nhất theo hàng; chú giải ghi tên nguyên âm và số lượng, bao gồm cả các trường hợp đồng hạng. Nếu một file test không phân đoạn hoặc trích xuất được, lỗi của file đó được ghi trong `metrics/test_errors.csv`; accuracy vẫn chia cho toàn bộ 70 file để không bỏ lỗi khỏi mẫu số. `n_mels=40` là cấu hình triển khai của chương trình, không được xem là thông số chính thức của đề nếu tài liệu môn học không quy định.
+
+**Lưu ý phương pháp:** Bài 2 dùng ngưỡng Otsu trên log10(STE) của toàn bộ WAV huấn luyện theo metadata Bài 1 mới; tập test chỉ dùng để đánh giá cuối cùng. Công cụ rà soát STE thủ công bên dưới độc lập và không thay đổi cấu hình pipeline. Accuracy test không được dùng để hiệu chỉnh ngưỡng hoặc mô hình.
 
 ### Rà soát ngưỡng STE bằng đánh dấu thủ công
 
@@ -182,21 +197,20 @@ STE là tổng bình phương mẫu trên frame 25 ms (400 mẫu tại 16 kHz), 
 
 Mỗi lần chạy tạo thư mục mới trong `results/bai1/validated/ste_manual_review_<timestamp>_<id>/` (hoặc dùng `--output-dir` cho thư mục chưa tồn tại). Các file chính gồm `manifest.json`, `manual_segments.csv`, `ste_group_summary.csv`, `ste_distribution.csv`, `threshold_review.csv` và các biểu đồ waveform/STE, histogram theo fold. Kết quả baseline và các run trước không bị ghi đè.
 
-Các bài còn lại có thể chạy từ thư mục gốc bằng:
+Các bài còn lại chưa được triển khai; ví dụ Bài 3 và Bài 4:
 
 ```powershell
-python src\bai2.py
 python src\bai3.py
 python src\bai4.py
 ```
 
 ## 11. Cấu trúc lưu trữ kết quả
 
-Kết quả baseline hiện có được giữ trong `results/bai1/`. Mỗi lần chạy Bài 1 lưu riêng trong `results/bai1/validated/`, gồm danh sách speaker split, threshold/NFFT validation, bảng dự đoán từng file test, accuracy theo NFFT, confusion matrix, precision/recall/F1, vector mẫu, PCA, STE/waveform và spectrogram. Các thư mục `results/bai2/`, `results/bai3/` và `results/bai4/` dành cho kết quả các bài còn lại.
+Kết quả chạy mới nhất của Bài 1 nằm trong `results/bai1/latest/`, gồm bảng dự đoán từng file test, accuracy theo NFFT và từng nguyên âm, confusion matrix, precision/recall/F1, vector mẫu, PCA, STE/waveform và spectrogram được phủ ranh giới vùng. Các biểu đồ mở rộng gồm khoảng cách Euclidean của ví dụ đúng/sai, hai bin FFT gốc, và template trung bình ± độ lệch chuẩn. Mỗi lần chạy thay thế nội dung trong `latest/`; không tạo thư mục run theo timestamp. Các kết quả baseline cũ và thư mục rà soát STE độc lập được giữ nguyên. Các thư mục `results/bai2/`, `results/bai3/` và `results/bai4/` dành cho kết quả các bài còn lại.
 
 ## 12. Kết quả thực nghiệm
 
-Khi chạy `python -m src.bai1`, validation scores/selection, accuracy theo NFFT, precision/recall/F1, confusion matrix của NFFT có test accuracy cao nhất, danh sách nhận dạng sai, khoảng phân đoạn, số frame, model và hình chẩn đoán mới được ghi trong thư mục run riêng dưới `results/bai1/validated/`. PCA chỉ minh họa đặc trưng train, không tham gia nhận dạng. Các số liệu được tính lại từ WAV khi chạy.
+Khi chạy `python -m src.bai1`, chương trình ghi accuracy theo NFFT, dự đoán từng file, confusion matrix của NFFT có test accuracy cao nhất, danh sách nhận dạng sai, khoảng phân đoạn, số frame và model vào `results/bai1/latest/`. Hình ảnh gồm phân phối STE train và ngưỡng Otsu, năm vector FFT nguyên âm trên cùng đồ thị (mỗi NFFT), accuracy theo NFFT, accuracy từng nguyên âm, confusion matrix được tô nổi bật các ô đúng/lỗi nhiều nhất, khoảng cách Euclidean của một test đúng và một test sai, hai bin FFT gốc cùng template, template trung bình ± độ lệch chuẩn speaker, các vector train chiếu PCA, waveform/STE, và spectrogram được phủ vùng nguyên âm/vùng ổn định. Các biểu đồ chỉ phục vụ quan sát, không tham gia phép nhận dạng.
 
 ## 13. Tài liệu tham khảo
 
