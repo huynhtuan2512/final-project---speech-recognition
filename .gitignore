@@ -18,21 +18,11 @@ venv/
 .DS_Store
 Thumbs.db
 
-# Large audio data
-datasets/**/*.wav
-datasets/**/*.mp3
-datasets/**/*.flac
-datasets/**/*.ogg
-datasets/**/*.m4a
-
-# Generated results and intermediate artifacts
-results/**
-!results/**/.gitkeep
+# Generated intermediate artifacts outside results
 *.npy
 *.pkl
 *.joblib
-# Allow result images to be committed
-!results/
-!results/**/*.png
-!results/**/*.jpg
-!results/**/*.jpeg
+# Keep model/intermediate outputs under results trackable
+!results/**/*.npy
+!results/**/*.pkl
+!results/**/*.joblib
