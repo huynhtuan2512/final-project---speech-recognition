@@ -106,10 +106,14 @@ Speech-Recognition/
 │   │   ├── preprocessing.py
 │   │   ├── segmentation.py
 │   │   ├── evaluation.py
-│   │   └── visualization.py
+│   │   ├── visualization.py
+│   │   ├── bai2_visualization.py
+│   │   ├── bai3_context.py
+│   │   └── bai3_visualization.py
 │   ├── features/
 │   │   ├── fft_features.py
-│   │   └── mfcc_features.py
+│   │   ├── mfcc_features.py
+│   │   └── mfcc_dynamic.py
 │   ├── models/
 │   │   ├── euclidean.py
 │   │   ├── kmeans_model.py
@@ -117,6 +121,8 @@ Speech-Recognition/
 │   ├── bai1.py
 │   ├── bai2.py
 │   ├── bai3.py
+│   ├── bai3_steps.py
+│   ├── bai3_experiments.py
 │   └── bai4.py
 ├── results/
 │   ├── bai1/
@@ -124,9 +130,10 @@ Speech-Recognition/
 │   ├── bai3/
 │   └── bai4/
 ├── reports/
-│   ├── figures/
-│   └── tables/
+│   ├── figures/bai3/
+│   └── tables/bai3/
 └── docs/
+    └── bai3.md
 ```
 
 Các thư mục Python có thể chứa `__init__.py` rỗng để tổ chức package. Những thư mục dữ liệu, kết quả và tài liệu hiện được giữ bằng `.gitkeep`.
@@ -134,9 +141,9 @@ Các thư mục Python có thể chứa `__init__.py` rỗng để tổ chức p
 ## 8. Công nghệ và thư viện dự kiến sử dụng
 
 - Python.
-- `numpy`, `scipy`, `librosa`, `soxr`, `matplotlib`, `scikit-learn`, `soundfile`.
+- `numpy`, `scipy`, `librosa`, `soxr`, `matplotlib`, `scikit-learn`, `soundfile`, `hmmlearn`.
 
-Bài 1 sử dụng `numpy`, `scipy`, `matplotlib` và `soundfile`. Bài 2 sử dụng `librosa` để trích xuất MFCC và `scikit-learn` để chạy K-means.
+Bài 1 sử dụng `numpy`, `scipy`, `matplotlib` và `soundfile`. Bài 2 sử dụng `librosa` để trích xuất MFCC và `scikit-learn` để chạy K-means. Bài 3 dùng thêm `hmmlearn` cho GMM-HMM.
 
 ## 9. Hướng dẫn cài đặt môi trường
 
@@ -197,20 +204,33 @@ STE là tổng bình phương mẫu trên frame 25 ms (400 mẫu tại 16 kHz), 
 
 Mỗi lần chạy tạo thư mục mới trong `results/bai1/validated/ste_manual_review_<timestamp>_<id>/` (hoặc dùng `--output-dir` cho thư mục chưa tồn tại). Các file chính gồm `manifest.json`, `manual_segments.csv`, `ste_group_summary.csv`, `ste_distribution.csv`, `threshold_review.csv` và các biểu đồ waveform/STE, histogram theo fold. Kết quả baseline và các run trước không bị ghi đè.
 
-Các bài còn lại chưa được triển khai; ví dụ Bài 3 và Bài 4:
+### Chạy Bài 3 – MFCC + GMM-HMM
+
+Chạy từ thư mục gốc, sau Bài 1 và Bài 2:
 
 ```powershell
-python src\bai3.py
+python -m src.bai3                # CV 27 cấu hình theo người nói → huấn luyện lại → test → Viterbi
+python -m src.bai3_steps          # 29 hình trực quan từng bước B0–B7 vào reports/figures/bai3/
+python -m src.bai3_experiments    # 7 thí nghiệm phụ E1–E7 vào reports/figures/bai3/ và reports/tables/bai3/
+```
+
+Bài 3 dùng lại ngưỡng STE của Bài 1 và bộ trích MFCC của Bài 2, quan sát toàn vùng nguyên âm, thêm Δ/ΔΔ (13, 26, 39 chiều) và huấn luyện một GMM-HMM trái→phải cho mỗi nguyên âm (3–5 trạng thái, 1–3 Gauss). Cấu hình được chọn chỉ bằng 4-fold CV chia theo người nói trên tập train, rồi huấn luyện lại trên đủ 140 file. Kết quả mới nhất được ghi vào `results/bai3/latest/` (mô hình `.pkl` không đưa lên repo). Chi tiết, bảng CV và giải thích các hình: [docs/bai3.md](docs/bai3.md).
+
+Bài 4 chưa được triển khai:
+
+```powershell
 python src\bai4.py
 ```
 
 ## 11. Cấu trúc lưu trữ kết quả
 
-Kết quả chạy mới nhất của Bài 1 nằm trong `results/bai1/latest/`, gồm bảng dự đoán từng file test, accuracy theo NFFT và từng nguyên âm, confusion matrix, precision/recall/F1, vector mẫu, PCA, STE/waveform và spectrogram được phủ ranh giới vùng. Các biểu đồ mở rộng gồm khoảng cách Euclidean của ví dụ đúng/sai, hai bin FFT gốc, và template trung bình ± độ lệch chuẩn. Mỗi lần chạy thay thế nội dung trong `latest/`; không tạo thư mục run theo timestamp. Các kết quả baseline cũ và thư mục rà soát STE độc lập được giữ nguyên. Các thư mục `results/bai2/`, `results/bai3/` và `results/bai4/` dành cho kết quả các bài còn lại.
+Kết quả chạy mới nhất của Bài 1 nằm trong `results/bai1/latest/`, gồm bảng dự đoán từng file test, accuracy theo NFFT và từng nguyên âm, confusion matrix, precision/recall/F1, vector mẫu, PCA, STE/waveform và spectrogram được phủ ranh giới vùng. Các biểu đồ mở rộng gồm khoảng cách Euclidean của ví dụ đúng/sai, hai bin FFT gốc, và template trung bình ± độ lệch chuẩn. Mỗi lần chạy thay thế nội dung trong `latest/`; không tạo thư mục run theo timestamp. Các kết quả baseline cũ và thư mục rà soát STE độc lập được giữ nguyên. Kết quả Bài 2 nằm trong `results/bai2/latest/`, Bài 3 trong `results/bai3/latest/`; `results/bai4/` dành cho Bài 4.
 
 ## 12. Kết quả thực nghiệm
 
 Khi chạy `python -m src.bai1`, chương trình ghi accuracy theo NFFT, dự đoán từng file, confusion matrix của NFFT có test accuracy cao nhất, danh sách nhận dạng sai, khoảng phân đoạn, số frame và model vào `results/bai1/latest/`. Hình ảnh gồm phân phối STE train và ngưỡng Otsu, năm vector FFT nguyên âm trên cùng đồ thị (mỗi NFFT), accuracy theo NFFT, accuracy từng nguyên âm, confusion matrix được tô nổi bật các ô đúng/lỗi nhiều nhất, khoảng cách Euclidean của một test đúng và một test sai, hai bin FFT gốc cùng template, template trung bình ± độ lệch chuẩn speaker, các vector train chiếu PCA, waveform/STE, và spectrogram được phủ vùng nguyên âm/vùng ổn định. Các biểu đồ chỉ phục vụ quan sát, không tham gia phép nhận dạng.
+
+Bài 3 (`python -m src.bai3`): mô hình chọn bằng CV là MFCC 26 chiều (13 + Δ), 4 trạng thái, 3 Gauss/trạng thái (CV 92,86 %), đạt 95,71 % (67/70) trên tập test; BT1 đạt 84,29 %, BT2 K-means tốt nhất (K = 5) đạt 95,71 %. Xem [docs/bai3.md](docs/bai3.md).
 
 ## 13. Tài liệu tham khảo
 
