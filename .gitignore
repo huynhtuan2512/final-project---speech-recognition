@@ -18,11 +18,18 @@ venv/
 .DS_Store
 Thumbs.db
 
-# Generated intermediate artifacts outside results
+# Generated results and intermediate artifacts
+results/**
+!results/**/.gitkeep
 *.npy
 *.pkl
 *.joblib
-# Keep model/intermediate outputs under results trackable
-!results/**/*.npy
-!results/**/*.pkl
-!results/**/*.joblib
+
+# Keep the latest Bài 1 and Bài 2 results trackable
+!results/
+!results/bai1/
+!results/bai1/latest/
+!results/bai1/latest/**
+!results/bai2/
+!results/bai2/latest/
+!results/bai2/latest/**

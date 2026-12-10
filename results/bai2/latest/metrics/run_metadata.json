@@ -1,0 +1,154 @@
+{
+  "dataset": {
+    "train_directory": "NguyenAmHuanLuyen-16k",
+    "train_speakers_total": 28,
+    "train_wav_files_total": 140,
+    "training_speakers": [
+      "01MDA",
+      "02FVA",
+      "03MAB",
+      "04MHB",
+      "05MVB",
+      "06FTB",
+      "07FTC",
+      "08MLD",
+      "09MPD",
+      "10MSD",
+      "11MVD",
+      "12FTD",
+      "14FHH",
+      "15MMH",
+      "16FTH",
+      "17MTH",
+      "18MNK",
+      "19MXK",
+      "20MVK",
+      "21MTL",
+      "22MHL",
+      "23MTL",
+      "24FTL",
+      "25MLM",
+      "27MCM",
+      "28MVN",
+      "29MHN",
+      "30FTN"
+    ],
+    "test_directory": "NguyenAmKiemThu-16k",
+    "test_speakers": 14,
+    "test_wav_files": 70,
+    "sample_rate_hz": 16000
+  },
+  "source_bai1_run": "latest",
+  "segmentation": {
+    "source": "results/bai1/latest/metrics/run_metadata.json",
+    "method": "linear-ste-longest-run-minimum-silence-300ms",
+    "threshold_ste": 0.026510207303304733,
+    "threshold_selection_method": "Otsu on log10 STE frames from all training WAVs",
+    "threshold_calibration_data": "all training WAVs",
+    "test_used_for_threshold_selection": false,
+    "frame_ms": 25.0,
+    "minimum_silence_ms": 300.0,
+    "stable_region": "middle third of detected vowel interval"
+  },
+  "mfcc": {
+    "library": "librosa",
+    "n_mfcc": 13,
+    "n_mels": 40,
+    "frame_length_ms": 25.0,
+    "frame_length_samples": 400,
+    "frame_shift_ms": 10.0,
+    "frame_shift_samples": 160,
+    "window": "Hamming",
+    "center": false,
+    "training_frame_counts_by_vowel": {
+      "a": 286,
+      "e": 264,
+      "i": 251,
+      "o": 285,
+      "u": 239
+    },
+    "basic_template_averaging": "mean frames per speaker and vowel, then mean of 28 speakers",
+    "test_vector": "mean of the 13 MFCC values over stable-region frames"
+  },
+  "visualizations": {
+    "mfcc_2d_scatter": {
+      "file": "figures/mfcc_2d_training_scatter.png",
+      "data": "training stable-region MFCC frames only",
+      "coefficients_1_based": [
+        2,
+        3
+      ]
+    },
+    "additional_figures": [
+      "figures/mfcc_coefficient_distributions.png",
+      "figures/mfcc_heatmaps_representative_files.png",
+      "figures/segmentation_examples.png",
+      "figures/kmeans_clusters_2d_k2.png",
+      "figures/kmeans_clusters_2d_k3.png",
+      "figures/kmeans_clusters_2d_k4.png",
+      "figures/kmeans_clusters_2d_k5.png",
+      "figures/per_vowel_accuracy_best.png"
+    ]
+  },
+  "kmeans": {
+    "k_values": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "fit_scope": "independent model for each vowel using train frames only",
+    "random_state": 42,
+    "n_init": 10,
+    "algorithm": "lloyd",
+    "distance": "Euclidean",
+    "training_speaker_count": 28,
+    "test_used_for_fitting": false
+  },
+  "evaluation": {
+    "basic_model": {
+      "model": "mean MFCC per speaker, then mean of 28 speaker vectors",
+      "correct": 58,
+      "total_files": 70,
+      "evaluated_files": 70,
+      "error_count": 0,
+      "accuracy_percent": 82.85714285714286
+    },
+    "best_k_for_confusion_matrix": 5,
+    "confusion_matrix_uses_valid_predictions_only": true,
+    "summary": [
+      {
+        "k": 2,
+        "correct": 63,
+        "total_files": 70,
+        "evaluated_files": 70,
+        "error_count": 0,
+        "accuracy_percent": 90.0
+      },
+      {
+        "k": 3,
+        "correct": 63,
+        "total_files": 70,
+        "evaluated_files": 70,
+        "error_count": 0,
+        "accuracy_percent": 90.0
+      },
+      {
+        "k": 4,
+        "correct": 65,
+        "total_files": 70,
+        "evaluated_files": 70,
+        "error_count": 0,
+        "accuracy_percent": 92.85714285714286
+      },
+      {
+        "k": 5,
+        "correct": 67,
+        "total_files": 70,
+        "evaluated_files": 70,
+        "error_count": 0,
+        "accuracy_percent": 95.71428571428571
+      }
+    ]
+  }
+}

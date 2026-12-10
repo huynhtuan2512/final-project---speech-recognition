@@ -1,0 +1,2 @@
+﻿model,correct,total_files,evaluated_files,error_count,accuracy_percent
+"mean MFCC per speaker, then mean of 28 speaker vectors",58,70,70,0,82.85714285714286
