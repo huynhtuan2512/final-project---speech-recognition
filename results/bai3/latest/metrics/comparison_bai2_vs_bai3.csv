@@ -1,0 +1,7 @@
+﻿exercise,method,correct,total_files,accuracy_percent
+BT2,BT2: MFCC-13 + 1 vector/nguyên âm,58,70,82.85714285714286
+BT2,BT2: MFCC-13 + K-means K=2,63,70,90.0
+BT2,BT2: MFCC-13 + K-means K=3,63,70,90.0
+BT2,BT2: MFCC-13 + K-means K=4,65,70,92.85714285714286
+BT2,BT2: MFCC-13 + K-means K=5,67,70,95.71428571428571
+BT3,"BT3: HMM N_MFCC=26, 4 states, 3 mix",67,70,95.71428571428571

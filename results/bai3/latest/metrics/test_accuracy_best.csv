@@ -1,0 +1,2 @@
+﻿n_mfcc,n_states,n_mix,correct,total_files,evaluated_files,error_count,accuracy_percent
+26,4,3,67,70,70,0,95.71428571428571
