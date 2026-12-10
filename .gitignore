@@ -24,13 +24,6 @@ results/**
 *.npy
 *.pkl
 *.joblib
-<<<<<<< HEAD
-# Allow result images to be committed
-!results/
-!results/**/*.png
-!results/**/*.jpg
-!results/**/*.jpeg
-=======
 
 # Keep the latest Bài 1 and Bài 2 results trackable
 !results/
@@ -40,4 +33,3 @@ results/**
 !results/bai2/
 !results/bai2/latest/
 !results/bai2/latest/**
->>>>>>> 97862e2 (Add Bai 2 latest results)
