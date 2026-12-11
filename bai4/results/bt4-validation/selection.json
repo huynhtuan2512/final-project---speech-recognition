@@ -1,0 +1,12 @@
+{
+  "config_id": "S6M1",
+  "n_states": 6,
+  "n_mixes": 1,
+  "valid_folds": 1,
+  "expected_folds": 1,
+  "mean_accuracy": 94.71153846153847,
+  "std_accuracy": 0.0,
+  "pooled_accuracy": 94.71153846153847,
+  "parameters": 473,
+  "rank": 1
+}

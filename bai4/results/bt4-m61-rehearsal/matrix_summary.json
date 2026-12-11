@@ -1,0 +1,274 @@
+{
+  "most_correct": [
+    {
+      "class_id": "VC001",
+      "label": "Chủ",
+      "count": 4
+    },
+    {
+      "class_id": "VC002",
+      "label": "Về",
+      "count": 4
+    },
+    {
+      "class_id": "VC003",
+      "label": "Vào",
+      "count": 4
+    },
+    {
+      "class_id": "VC004",
+      "label": "Tải",
+      "count": 4
+    },
+    {
+      "class_id": "VC005",
+      "label": "Đầu",
+      "count": 4
+    },
+    {
+      "class_id": "VC006",
+      "label": "Cuối",
+      "count": 4
+    },
+    {
+      "class_id": "VC007",
+      "label": "Kế",
+      "count": 4
+    },
+    {
+      "class_id": "VC008",
+      "label": "Trước",
+      "count": 4
+    },
+    {
+      "class_id": "VC009",
+      "label": "Dừng",
+      "count": 4
+    },
+    {
+      "class_id": "VC011",
+      "label": "Đọc",
+      "count": 4
+    },
+    {
+      "class_id": "VC012",
+      "label": "Tiếp",
+      "count": 4
+    },
+    {
+      "class_id": "VC013",
+      "label": "Lui",
+      "count": 4
+    },
+    {
+      "class_id": "VC014",
+      "label": "Tới",
+      "count": 4
+    },
+    {
+      "class_id": "VC015",
+      "label": "Tăng",
+      "count": 4
+    },
+    {
+      "class_id": "VC017",
+      "label": "Giảm",
+      "count": 4
+    },
+    {
+      "class_id": "VC018",
+      "label": "Nhỏ",
+      "count": 4
+    },
+    {
+      "class_id": "VC019",
+      "label": "Lại",
+      "count": 4
+    },
+    {
+      "class_id": "VC020",
+      "label": "Lặp",
+      "count": 4
+    },
+    {
+      "class_id": "VC021",
+      "label": "Nhanh",
+      "count": 4
+    },
+    {
+      "class_id": "VC022",
+      "label": "Chậm",
+      "count": 4
+    },
+    {
+      "class_id": "VC023",
+      "label": "Lưu",
+      "count": 4
+    },
+    {
+      "class_id": "VC024",
+      "label": "Xóa",
+      "count": 4
+    },
+    {
+      "class_id": "VC025",
+      "label": "Hủy",
+      "count": 4
+    },
+    {
+      "class_id": "VC026",
+      "label": "Chạy",
+      "count": 4
+    },
+    {
+      "class_id": "VC027",
+      "label": "Xong",
+      "count": 4
+    },
+    {
+      "class_id": "VC028",
+      "label": "Đúng",
+      "count": 4
+    },
+    {
+      "class_id": "VC029",
+      "label": "Sai",
+      "count": 4
+    },
+    {
+      "class_id": "VC030",
+      "label": "Giúp",
+      "count": 4
+    },
+    {
+      "class_id": "VC031",
+      "label": "Giờ",
+      "count": 4
+    },
+    {
+      "class_id": "VC032",
+      "label": "Ngày",
+      "count": 4
+    },
+    {
+      "class_id": "VC033",
+      "label": "Tươi",
+      "count": 4
+    },
+    {
+      "class_id": "VC034",
+      "label": "Có",
+      "count": 4
+    },
+    {
+      "class_id": "VC035",
+      "label": "Không",
+      "count": 4
+    },
+    {
+      "class_id": "VC036",
+      "label": "Mục",
+      "count": 4
+    },
+    {
+      "class_id": "VC038",
+      "label": "Một",
+      "count": 4
+    },
+    {
+      "class_id": "VC039",
+      "label": "Hai",
+      "count": 4
+    },
+    {
+      "class_id": "VC040",
+      "label": "Ba",
+      "count": 4
+    },
+    {
+      "class_id": "VC041",
+      "label": "Bốn",
+      "count": 4
+    },
+    {
+      "class_id": "VC042",
+      "label": "Năm",
+      "count": 4
+    },
+    {
+      "class_id": "VC043",
+      "label": "Sáu",
+      "count": 4
+    },
+    {
+      "class_id": "VC044",
+      "label": "Bảy",
+      "count": 4
+    },
+    {
+      "class_id": "VC045",
+      "label": "Tám",
+      "count": 4
+    },
+    {
+      "class_id": "VC046",
+      "label": "Chín",
+      "count": 4
+    },
+    {
+      "class_id": "VC048",
+      "label": "E",
+      "count": 4
+    },
+    {
+      "class_id": "VC049",
+      "label": "I",
+      "count": 4
+    },
+    {
+      "class_id": "VC050",
+      "label": "O",
+      "count": 4
+    },
+    {
+      "class_id": "VC051",
+      "label": "U",
+      "count": 4
+    },
+    {
+      "class_id": "VC052",
+      "label": "Thổ địa",
+      "count": 4
+    }
+  ],
+  "top_confusions": [
+    {
+      "true_id": "VC010",
+      "true_label": "Ngừng",
+      "pred_id": "VC005",
+      "pred_label": "Đầu",
+      "count": 1
+    },
+    {
+      "true_id": "VC016",
+      "true_label": "To",
+      "pred_id": "VC050",
+      "pred_label": "O",
+      "count": 1
+    },
+    {
+      "true_id": "VC037",
+      "true_label": "Bài",
+      "pred_id": "VC004",
+      "pred_label": "Tải",
+      "count": 1
+    },
+    {
+      "true_id": "VC047",
+      "true_label": "A",
+      "pred_id": "VC045",
+      "pred_label": "Tám",
+      "count": 1
+    }
+  ]
+}

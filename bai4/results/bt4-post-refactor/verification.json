@@ -1,0 +1,90 @@
+{
+  "pcm_unique": 1040,
+  "partitions": {
+    "bt4-final": {
+      "train_speakers": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H",
+        "I",
+        "J",
+        "K",
+        "L",
+        "M",
+        "N",
+        "O",
+        "P",
+        "Q",
+        "R",
+        "S",
+        "T"
+      ],
+      "held_speakers": [],
+      "train_count": 1040,
+      "held_count": 0,
+      "hash_overlap": 0,
+      "scaler_exact": true
+    },
+    "bt4-rehearsal": {
+      "train_speakers": [
+        "E",
+        "F",
+        "G",
+        "H",
+        "I",
+        "J",
+        "K",
+        "L",
+        "M",
+        "N",
+        "O",
+        "P",
+        "Q",
+        "R",
+        "S",
+        "T"
+      ],
+      "held_speakers": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "train_count": 832,
+      "held_count": 208,
+      "hash_overlap": 0,
+      "scaler_exact": true
+    }
+  },
+  "cache_sample_exact": true,
+  "renamed_wave_same_scores": true,
+  "rehearsal": {
+    "dataset": "validation-A-D",
+    "split": "validation",
+    "model_id": "bt4-rehearsal",
+    "total": 208,
+    "predicted": 208,
+    "scored": 208,
+    "correct": 197,
+    "accuracy": 94.71153846153847,
+    "failed": 0,
+    "viterbi_examples": 5,
+    "inference_seconds": 3.4794518999333377,
+    "inference_median_ms": 14.198299999407027,
+    "elapsed_seconds": 7.061410499998601,
+    "viterbi_failed": 0,
+    "shared_speaker_codes": [],
+    "warnings": []
+  },
+  "training_set": {
+    "correct": 958,
+    "total": 1040,
+    "accuracy": 92.11538461538461
+  },
+  "oof_errors": 250
+}

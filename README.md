@@ -23,7 +23,7 @@ Speech Recognition là dự án bài tập lớn học phần **Nhận dạng ti
 - Tổ chức mã nguồn theo các phần dùng chung, trích xuất đặc trưng và mô hình.
 - Chuẩn bị cấu trúc lưu dữ liệu, kết quả và tài liệu cho bốn bài tập.
 - Triển khai FFT/Euclidean cho Bài 1 và MFCC/K-means/Euclidean cho Bài 2.
-- Dự kiến triển khai GMM-HMM cho Bài 3 và Bài 4.
+- Triển khai GMM-HMM cho Bài 3 và [Bài 4](bai4/README.md).
 - Đánh giá các cấu hình bằng độ chính xác và ma trận nhầm lẫn khi phần triển khai được thực hiện.
 
 ## 3. Phạm vi và nội dung 4 bài tập
@@ -59,7 +59,7 @@ Speech Recognition là dự án bài tập lớn học phần **Nhận dạng ti
 - Dùng tập huấn luyện để thiết lập và hiệu chỉnh siêu tham số.
 - Chuẩn bị khả năng nạp tập kiểm thử mới do giảng viên cung cấp; đánh giá độ chính xác và ma trận nhầm lẫn.
 
-> Bài 1 và Bài 2 đã được triển khai. Bài 3–4 hiện vẫn là phạm vi dự kiến.
+> Bốn bài đã được triển khai. Xem [Bài 3](docs/bai3.md) và [Bài 4](bai4/README.md) để biết cách chạy và kết quả.
 
 ## 4. Danh sách thành viên và phân công công việc
 
@@ -73,7 +73,7 @@ GitHub ID của Châu Văn Thành Đạt và Phạm Bá Thành: **[Cập nhật 
 
 ## 5. Thông tin bộ dữ liệu
 
-Dữ liệu nguyên âm nằm trong `datasets/vowels/`. Hiện tại tập huấn luyện `NguyenAmHuanLuyen-16k` có 28 người nói/140 WAV và tập kiểm thử `NguyenAmKiemThu-16k` có 14 người nói/70 WAV. Các file là mono, 16.000 Hz; chương trình vẫn tự kiểm tra cấu trúc, nhãn và sampling rate mỗi lần chạy. Không đưa dữ liệu WAV lên Git.
+Dữ liệu nguyên âm nằm trong `datasets/vowels/`. Hiện tại tập huấn luyện `NguyenAmHuanLuyen-16k` có 28 người nói/140 WAV và tập kiểm thử `NguyenAmKiemThu-16k` có 14 người nói/70 WAV. Các file là mono, 16.000 Hz; chương trình vẫn tự kiểm tra cấu trúc, nhãn và sampling rate mỗi lần chạy. Bản sao trên GitHub có dữ liệu nguyên âm. Bộ dữ liệu huấn luyện Bài 4 gồm 1.040 WAV của 20 người nói và bảng nhãn `TextLabels.docx`, có sẵn tại [bai4/data/Dataset_NhanDangTuRoiRac/](bai4/data/Dataset_NhanDangTuRoiRac/). Xem [mô tả dữ liệu BT4](bai4/docs/DATASET.md) để biết cấu trúc và cách nhận nhãn.
 
 ## 6. Phương pháp thực hiện từng bài
 
@@ -84,7 +84,7 @@ Dữ liệu nguyên âm nằm trong `datasets/vowels/`. Hiện tại tập huấ
 | 3 | MFCC 13/26/39 chiều; GMM-HMM theo từng nguyên âm; khảo sát 3/4/5 trạng thái và 1/2/3 Gaussian mixture; EM/Baum-Welch, Forward và Viterbi. |
 | 4 | MFCC 39 chiều; GMM-HMM cho 52 từ; khảo sát 1–3 Gaussian mixture và lựa chọn số trạng thái theo cấu trúc, số âm vị của từ. |
 
-Bài 1 dùng FFT và Euclidean. Bài 2 dùng MFCC 13 chiều, K-means riêng cho từng nguyên âm và Euclidean đến các tâm cụm. Bài 3–4 chưa được triển khai.
+Bài 1 dùng FFT và Euclidean. Bài 2 dùng MFCC 13 chiều, K-means riêng cho từng nguyên âm và Euclidean đến các tâm cụm. Bài 3 dùng GMM-HMM cho nguyên âm. Bài 4 dùng MFCC 39 chiều và GMM-HMM cho 52 lớp từ.
 
 ## 7. Cấu trúc thư mục dự án
 
@@ -123,7 +123,8 @@ Speech-Recognition/
 │   ├── bai3.py
 │   ├── bai3_steps.py
 │   ├── bai3_experiments.py
-│   └── bai4.py
+│   └── bai4.py              # File giữ chỗ; mã BT4 nằm trong bai4/
+├── bai4/                    # Project BT4 và môi trường Python riêng
 ├── results/
 │   ├── bai1/
 │   ├── bai2/
@@ -216,15 +217,26 @@ python -m src.bai3_experiments    # 7 thí nghiệm phụ E1–E7 vào reports/f
 
 Bài 3 dùng lại ngưỡng STE của Bài 1 và bộ trích MFCC của Bài 2, quan sát toàn vùng nguyên âm, thêm Δ/ΔΔ (13, 26, 39 chiều) và huấn luyện một GMM-HMM trái→phải cho mỗi nguyên âm (3–5 trạng thái, 1–3 Gauss). Cấu hình được chọn chỉ bằng 4-fold CV chia theo người nói trên tập train, rồi huấn luyện lại trên đủ 140 file. Kết quả mới nhất được ghi vào `results/bai3/latest/` (mô hình `.pkl` không đưa lên repo). Chi tiết, bảng CV và giải thích các hình: [docs/bai3.md](docs/bai3.md).
 
-Bài 4 chưa được triển khai:
+### Chạy Bài 4 – MFCC 39 chiều và GMM-HMM
+
+Từ thư mục gốc repository, chuyển vào `bai4/` rồi tạo môi trường riêng. Bản BT4 đã được xác minh với Python 3.14.0 trên Windows x64.
 
 ```powershell
-python src\bai4.py
+cd bai4
+$env:PYTHONUTF8 = "1"
+py -3.14 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements-win-py314.txt -r requirements-ui.txt
+.\.venv\Scripts\python.exe -m pip install --no-build-isolation --no-deps -e .
+.\.venv\Scripts\python.exe -m streamlit run app.py
 ```
+
+Ứng dụng có sẵn bộ mô hình để nhận dạng một WAV hoặc chấm một thư mục WAV. Xem [README BT4](bai4/README.md) để chạy bằng CLI và [hướng dẫn chạy thi](bai4/docs/EXAM_RUNBOOK.md) để chuẩn bị bộ WAV kiểm thử.
+
+Xem [bảng so sánh phương pháp cơ sở và cải tiến của BT4](bai4/results/README.md).
 
 ## 11. Cấu trúc lưu trữ kết quả
 
-Kết quả chạy mới nhất của Bài 1 nằm trong `results/bai1/latest/`, gồm bảng dự đoán từng file test, accuracy theo NFFT và từng nguyên âm, confusion matrix, precision/recall/F1, vector mẫu, PCA, STE/waveform và spectrogram được phủ ranh giới vùng. Các biểu đồ mở rộng gồm khoảng cách Euclidean của ví dụ đúng/sai, hai bin FFT gốc, và template trung bình ± độ lệch chuẩn. Mỗi lần chạy thay thế nội dung trong `latest/`; không tạo thư mục run theo timestamp. Các kết quả baseline cũ và thư mục rà soát STE độc lập được giữ nguyên. Kết quả Bài 2 nằm trong `results/bai2/latest/`, Bài 3 trong `results/bai3/latest/`; `results/bai4/` dành cho Bài 4.
+Kết quả chạy mới nhất của Bài 1 nằm trong `results/bai1/latest/`, gồm bảng dự đoán từng file test, accuracy theo NFFT và từng nguyên âm, confusion matrix, precision/recall/F1, vector mẫu, PCA, STE/waveform và spectrogram được phủ ranh giới vùng. Các biểu đồ mở rộng gồm khoảng cách Euclidean của ví dụ đúng/sai, hai bin FFT gốc, và template trung bình ± độ lệch chuẩn. Mỗi lần chạy thay thế nội dung trong `latest/`; không tạo thư mục run theo timestamp. Các kết quả baseline cũ và thư mục rà soát STE độc lập được giữ nguyên. Kết quả Bài 2 nằm trong `results/bai2/latest/`, Bài 3 trong `results/bai3/latest/`. Kết quả và biểu đồ Bài 4 nằm trong [bai4/results/](bai4/results/).
 
 ## 12. Kết quả thực nghiệm
 

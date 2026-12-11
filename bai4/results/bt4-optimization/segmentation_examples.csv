@@ -1,0 +1,5 @@
+path,base_start,base_end,adaptive_start,adaptive_end
+I/I01.wav,0.1,0.395,0.08,0.415
+I/I33.wav,0.61,0.985,0.52,1.005
+C/C23.wav,0.1,1.855,0.73,1.235
+R/R33.wav,0.61,0.975,0.6,0.985

@@ -1,0 +1,36 @@
+{
+  "baseline": {
+    "wav": "data\\Dataset_NhanDangTuRoiRac\\train\\A\\A01.wav",
+    "cli_exact": true,
+    "rename_exact": true,
+    "artifact_exact": {
+      "predictions.csv": true,
+      "scores.csv": true,
+      "matrix_counts.csv": true,
+      "viterbi.json": true,
+      "viterbi/sample-01.csv": true,
+      "viterbi/sample-02.csv": true,
+      "viterbi/sample-03.csv": true,
+      "viterbi/sample-04.csv": true,
+      "viterbi/sample-05.csv": true
+    },
+    "correct": 197
+  },
+  "optimized": {
+    "wav": "data\\Dataset_NhanDangTuRoiRac\\train\\I\\I01.wav",
+    "cli_exact": true,
+    "rename_exact": true,
+    "artifact_exact": {
+      "predictions.csv": true,
+      "scores.csv": true,
+      "matrix_counts.csv": true,
+      "viterbi.json": true,
+      "viterbi/sample-01.csv": true,
+      "viterbi/sample-02.csv": true,
+      "viterbi/sample-03.csv": true,
+      "viterbi/sample-04.csv": true,
+      "viterbi/sample-05.csv": true
+    },
+    "correct": 204
+  }
+}

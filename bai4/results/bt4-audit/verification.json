@@ -1,0 +1,12 @@
+{
+  "validation_count": 208,
+  "errors": 11,
+  "inference_seconds": 2.769191499974113,
+  "median_ms": 11.902199999894947,
+  "p95_ms": 16.939704999458616,
+  "final_em_stop": {
+    "tolerance": 52
+  },
+  "final_manifest_sha256": "8f2a616c22a8c7597e90bb7a97c2dc29773ffc57518e4b8853833785ea0bc861",
+  "rehearsal_manifest_sha256": "ea72b7cf7a590a384dceb23ca8a4d93cd4a20ef67803c189411f268a26430c38"
+}
