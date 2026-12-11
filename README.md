@@ -225,12 +225,14 @@ Từ thư mục gốc repository, chuyển vào `bai4/` rồi tạo môi trườ
 cd bai4
 $env:PYTHONUTF8 = "1"
 py -3.14 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements-win-py314.txt
+.\.venv\Scripts\python.exe -m pip install -r requirements-win-py314.txt -r requirements-ui.txt
 .\.venv\Scripts\python.exe -m pip install --no-build-isolation --no-deps -e .
 .\.venv\Scripts\python.exe -m streamlit run app.py
 ```
 
 Ứng dụng có sẵn bộ mô hình để nhận dạng một WAV hoặc chấm một thư mục WAV. Xem [README BT4](bai4/README.md) để chạy bằng CLI và [hướng dẫn chạy thi](bai4/docs/EXAM_RUNBOOK.md) để chuẩn bị bộ WAV kiểm thử.
+
+Xem [bảng so sánh phương pháp cơ sở và cải tiến của BT4](bai4/results/README.md).
 
 ## 11. Cấu trúc lưu trữ kết quả
 

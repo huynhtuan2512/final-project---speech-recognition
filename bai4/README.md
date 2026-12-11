@@ -7,13 +7,20 @@
 | Người thực hiện | Phạm Bá Thành |
 | GitHub | [Thanhpham0715](https://github.com/Thanhpham0715) |
 
-## 1. Giới thiệu
+## 1. Kết quả chính
 
-SpeechLab-BT4 là chương trình nhận dạng 52 từ tiếng Việt rời rạc, độc lập người nói. Hệ thống trích xuất MFCC 39 chiều và dùng một mô hình GMM-HMM cho mỗi từ. Chương trình hỗ trợ khảo sát mô hình, phân tích tín hiệu, nhận dạng WAV và đánh giá một bộ dữ liệu mới ngoại tuyến.
+| Phương pháp | GMM-HMM | Kiểm định chéo theo người nói | Diễn tập A–D |
+|---|---|---:|---:|
+| Cơ sở (Baseline) | 6 trạng thái, 1 Gaussian mỗi trạng thái | 790/1.040 · **75,96%** | 197/208 · **94,71%** |
+| Cải tiến (Optimized) | 5 trạng thái, 2 Gaussian mỗi trạng thái | 839/1.040 · **80,67%** | 204/208 · **98,08%** |
 
-Project này chỉ triển khai BT4. Mã nguồn và kết quả BT1–BT3 không thuộc phạm vi của thư mục này.
+Phương pháp cải tiến dùng phân đoạn thích nghi dựa trên STE và ZCR. Kết quả kiểm định chéo tăng **4,71 điểm phần trăm** so với phương pháp cơ sở. Kiểm định chéo được dùng để chọn cấu hình. Hiện chưa có kết quả trên tập kiểm thử chính thức.
+
+[Xem kết quả theo từng nhóm người nói, ma trận nhầm lẫn và Viterbi](results/README.md).
 
 ## 2. Phương pháp
+
+SpeechLab-BT4 nhận dạng 52 từ tiếng Việt rời rạc từ bản ghi của những người nói khác nhau.
 
 - Dữ liệu huấn luyện được tổ chức theo 20 speaker A–T và 52 lớp từ, đối chiếu nhãn với `TextLabels`.
 - Đặc trưng gồm 12 MFCC tĩnh cùng log-energy, delta và delta-delta; mỗi frame có 39 chiều.
@@ -23,14 +30,21 @@ Project này chỉ triển khai BT4. Mã nguồn và kết quả BT1–BT3 khôn
 
 Đặc tả chi tiết nằm trong [yêu cầu](docs/REQUIREMENTS.md), [mô tả thuật toán](docs/ALGORITHM.md) và [sơ đồ kiến trúc](docs/ARCHITECTURE.md).
 
-## 3. Kết quả đã ghi nhận
+## 3. Chọn mô hình để chạy
 
-| Phép đánh giá | Kết quả | Ghi chú |
-|---|---:|---|
-| 5-fold speaker-wise CV | 839/1.040 · 80,67% | Dùng các fold này để lựa chọn pipeline và cấu hình; đây không phải independent test. |
-| Rehearsal A–D | 204/208 · 98,08% | Kết quả diễn tập với bundle rehearsal; không phải official test. |
+| Lựa chọn trong ứng dụng | Bộ mô hình cho tập kiểm thử mới |
+|---|---|
+| **Baseline** | [bt4-final](artifacts/models/bt4-final/) |
+| **Optimized** (mặc định) | [bt4-optimized](artifacts/models/bt4-optimized/) |
 
-Tập kiểm thử chính thức do giảng viên cung cấp chưa có trong repository, vì vậy chưa có official test accuracy. Chi tiết các fold, baseline, giới hạn và phân tích nằm trong [MODEL_SELECTION_FINAL.md](docs/MODEL_SELECTION_FINAL.md), [MODEL_EVALUATION.md](docs/MODEL_EVALUATION.md) và [ERROR_ANALYSIS.md](docs/ERROR_ANALYSIS.md).
+Mỗi bộ gồm 52 mô hình từ, đã huấn luyện trên toàn bộ 1.040 WAV. Có thể nạp để nhận dạng ngay sau khi cài môi trường.
+
+<details>
+<summary>Hai bộ dùng để tái lập kết quả diễn tập A–D</summary>
+
+Ứng dụng dùng `bt4-rehearsal` cho phương pháp cơ sở và `bt4-optimized-rehearsal` cho phương pháp cải tiến. Hai bộ này học trên 832 WAV của người nói E–T để có thể đánh giá riêng 208 WAV của A–D. Số trạng thái và số Gaussian của mỗi phương pháp giữ như bảng kết quả ở trên.
+
+</details>
 
 ## 4. Cấu trúc project
 
@@ -38,7 +52,7 @@ Tập kiểm thử chính thức do giảng viên cung cấp chưa có trong rep
 SpeechLab-BT4/
 ├── app.py
 ├── configs/                 # Cấu hình, nhãn và compatibility profile
-├── artifacts/models/        # Bốn bundle GMM-HMM đã lưu
+├── artifacts/models/        # Mô hình cơ sở và cải tiến, gồm bộ chạy thi và diễn tập
 ├── data/                    # Dataset huấn luyện BT4 và bảng nhãn gốc
 ├── docs/                    # Đặc tả, hướng dẫn và báo cáo kỹ thuật
 ├── references/              # Danh mục tài liệu tham khảo
@@ -47,15 +61,16 @@ SpeechLab-BT4/
 └── tests/                   # Kiểm thử project
 ```
 
-Các bundle `bt4-final`, `bt4-rehearsal`, `bt4-optimized` và `bt4-optimized-rehearsal` đã được lưu sẵn. Không cần huấn luyện lại để nhận dạng. Bộ huấn luyện gồm 1.040 WAV và `TextLabels.docx` gốc nằm tại [data/Dataset_NhanDangTuRoiRac/](data/Dataset_NhanDangTuRoiRac/). Tập kiểm thử chính thức được nạp riêng theo hướng dẫn ở mục 6.
+Bộ huấn luyện gồm 1.040 WAV và `TextLabels.docx` gốc nằm tại [data/Dataset_NhanDangTuRoiRac/](data/Dataset_NhanDangTuRoiRac/). Tập kiểm thử chính thức được nạp riêng theo hướng dẫn ở mục 6.
 
 ## 5. Cài đặt
 
 Môi trường đã xác minh của project là Python 3.14.0 trên Windows x64. Cài các gói trước khi cần chạy ngoại tuyến:
 
 ```powershell
-python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements-win-py314.txt
+$env:PYTHONUTF8 = "1"
+py -3.14 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements-win-py314.txt -r requirements-ui.txt
 .\.venv\Scripts\python.exe -m pip install --no-build-isolation --no-deps -e .
 .\.venv\Scripts\python.exe -m pip check
 ```
