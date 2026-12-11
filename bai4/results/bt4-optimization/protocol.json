@@ -1,0 +1,141 @@
+{
+  "config": {
+    "seed": 42,
+    "sample_rate": 16000,
+    "preprocessing": {
+      "frame_ms": 25,
+      "hop_ms": 10,
+      "noise_margin_db": 10,
+      "padding_ms": 30,
+      "pre_emphasis": 0.97
+    },
+    "features": {
+      "mode": "mfcc12_log_energy",
+      "dimensions": 39,
+      "n_fft": 512,
+      "n_mels": 26,
+      "window": "hamming",
+      "delta_width": 9,
+      "normalization": "train_global_standardization"
+    },
+    "hmm": {
+      "topology": "left_to_right",
+      "covariance_type": "diag",
+      "states": [
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "mixtures": [
+        1,
+        2,
+        3
+      ],
+      "n_iter": 100,
+      "tol": 0.01
+    },
+    "cv": {
+      "folds": [
+        [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        [
+          "E",
+          "F",
+          "G",
+          "H"
+        ],
+        [
+          "I",
+          "J",
+          "K",
+          "L"
+        ],
+        [
+          "M",
+          "N",
+          "O",
+          "P"
+        ],
+        [
+          "Q",
+          "R",
+          "S",
+          "T"
+        ]
+      ],
+      "workers": 2,
+      "retry_seeds": [
+        43
+      ]
+    },
+    "visualization": {
+      "viterbi_samples": 5,
+      "random_seed": 42
+    }
+  },
+  "dataset_sha256": "dfcb8b77c78448e05675c34f814dd1ca857cccdc3763eb752ff9b0224863e619",
+  "code_sha256": {
+    "audio": "7315581d9ea83182d9f25edb5634aae823cb569c43a99f75b5655eeedcec6c39",
+    "dataset": "147697a056528996e2f4a7fcb8135d24b6d20a6a946f0d0e6206fbb71df0dc05",
+    "preprocessing": "f991ea1e468405f31f902a5268fb1e6aa0d86601a51043402097bd963d0cb0e9",
+    "features": "51b727e3aed211b52aee260ea9c9f15a42cf04da1ddf6f7623a07ec45c25a920",
+    "model": "01a0b745fbb2241d07cc3df5f19d3b8806458f77d0445d4a2d44d9768b25b422",
+    "training": "fb95afc2bbfb7616040eb8e6d8aac8f4b9950e61c7c637931efce69611067918",
+    "experiments": "b654cebaac43f48b08d24e7be4bdaf4d43cc29410ac1e06fe90adcb40cf8b74f"
+  },
+  "pipeline_sha256": "0d7a6e1dcceafce51c21a41d0a7028969904bc246e8facd9c8b0deeb406b3778",
+  "runner_sha256": "525bb3d80a983075431244a2e3dbc83153ce06f80461f679054534445c1b258d",
+  "folds": [
+    [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    [
+      "E",
+      "F",
+      "G",
+      "H"
+    ],
+    [
+      "I",
+      "J",
+      "K",
+      "L"
+    ],
+    [
+      "M",
+      "N",
+      "O",
+      "P"
+    ],
+    [
+      "Q",
+      "R",
+      "S",
+      "T"
+    ]
+  ],
+  "variants": {
+    "E1": {
+      "normalization": "cmn"
+    },
+    "E2": {
+      "normalization": "cmvn"
+    },
+    "E3": {
+      "adaptive": true
+    },
+    "E4": {
+      "c0": true
+    }
+  },
+  "baseline": "bt4-m6-cv"
+}

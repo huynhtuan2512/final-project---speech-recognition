@@ -1,0 +1,16 @@
+{
+  "model_id": "bt4-final",
+  "classes": 52,
+  "train_utterances": 1040,
+  "train_frames": 53589,
+  "split": "train",
+  "state_images": 52,
+  "pca_word_explained_variance": [
+    0.21470739483027065,
+    0.13307569833680483
+  ],
+  "pca_frame_explained_variance": [
+    0.07460614253389533,
+    0.06600323477951145
+  ]
+}

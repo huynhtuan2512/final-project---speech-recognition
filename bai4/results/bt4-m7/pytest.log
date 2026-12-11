@@ -1,0 +1,28 @@
+============================= test session starts =============================
+platform win32 -- Python 3.14.0, pytest-9.2.0, pluggy-1.7.0
+rootdir: <BT4 workspace>
+configfile: pyproject.toml
+testpaths: tests
+plugins: anyio-4.16.0
+collected 31 items
+
+tests\test_analysis.py ..                                                [  6%]
+tests\test_atomic_write.py .                                             [  9%]
+tests\test_dataset.py ..                                                 [ 16%]
+tests\test_evaluation.py .                                               [ 19%]
+tests\test_experiments.py ..                                             [ 25%]
+tests\test_features.py ...                                               [ 35%]
+tests\test_m6.py .                                                       [ 38%]
+tests\test_m62_math.py .........                                         [ 67%]
+tests\test_m7.py ....                                                    [ 80%]
+tests\test_model.py ...                                                  [ 90%]
+tests\test_robust_features.py ...                                        [100%]
+
+============================== warnings summary ===============================
+tests/test_m62_math.py::test_m62_hmm
+  <BT4 workspace>\.venv\Lib\site-packages\hmmlearn\utils.py:27: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+  As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+    a_sum.shape = shape
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================= 31 passed, 1 warning in 10.32s ========================

@@ -1,0 +1,5 @@
+* text=auto eol=lf
+
+# Preserve frozen bundle and numerical evidence bytes on Windows clones.
+artifacts/models/** -text
+results/** -text

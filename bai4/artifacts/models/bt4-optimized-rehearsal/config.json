@@ -1,0 +1,83 @@
+{
+  "seed": 42,
+  "sample_rate": 16000,
+  "preprocessing": {
+    "frame_ms": 25,
+    "hop_ms": 10,
+    "noise_margin_db": 10,
+    "padding_ms": 30,
+    "pre_emphasis": 0.97
+  },
+  "features": {
+    "mode": "mfcc12_log_energy",
+    "dimensions": 39,
+    "n_fft": 512,
+    "n_mels": 26,
+    "window": "hamming",
+    "delta_width": 9,
+    "normalization": "train_global_standardization"
+  },
+  "hmm": {
+    "topology": "left_to_right",
+    "covariance_type": "diag",
+    "states": [
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "mixtures": [
+      1,
+      2,
+      3
+    ],
+    "n_iter": 100,
+    "tol": 0.01
+  },
+  "cv": {
+    "folds": [
+      [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      [
+        "E",
+        "F",
+        "G",
+        "H"
+      ],
+      [
+        "I",
+        "J",
+        "K",
+        "L"
+      ],
+      [
+        "M",
+        "N",
+        "O",
+        "P"
+      ],
+      [
+        "Q",
+        "R",
+        "S",
+        "T"
+      ]
+    ],
+    "workers": 2,
+    "retry_seeds": [
+      43
+    ]
+  },
+  "visualization": {
+    "viterbi_samples": 5,
+    "random_seed": 42
+  },
+  "robustness": {
+    "adaptive": true
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "baseline_hashes_match": true,
+  "baseline_scores_match": true,
+  "fold1_matches_frozen": true,
+  "reload_scores_match": true,
+  "final_models": 52,
+  "em_stop": {
+    "tolerance": 50,
+    "max_iter": 2
+  },
+  "min_variance": 0.01,
+  "baseline": {
+    "dataset": "validation-A-D",
+    "split": "validation",
+    "model_id": "bt4-rehearsal",
+    "total": 208,
+    "predicted": 208,
+    "scored": 208,
+    "correct": 197,
+    "accuracy": 94.71153846153847,
+    "failed": 0,
+    "viterbi_examples": 5,
+    "inference_seconds": 4.27436230002786,
+    "inference_median_ms": 19.44770000045537,
+    "elapsed_seconds": 9.92371809999895,
+    "viterbi_failed": 0,
+    "shared_speaker_codes": [],
+    "warnings": []
+  },
+  "selected": {
+    "dataset": "validation-A-D",
+    "split": "validation",
+    "model_id": "bt4-optimized-rehearsal",
+    "total": 208,
+    "predicted": 208,
+    "scored": 208,
+    "correct": 204,
+    "accuracy": 98.07692307692308,
+    "failed": 0,
+    "viterbi_examples": 5,
+    "inference_seconds": 4.111481399995682,
+    "inference_median_ms": 19.15414999893983,
+    "elapsed_seconds": 8.30207689999952,
+    "viterbi_failed": 0,
+    "shared_speaker_codes": [],
+    "warnings": []
+  }
+}
