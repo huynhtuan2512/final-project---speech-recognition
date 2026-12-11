@@ -7,8 +7,7 @@ Dataset_NhanDangTuRoiRac/
   ...
   train/T/T01.wav ... T52.wav
   TextLabels.docx
-  [PDF tham khảo]
 ```
-Đề xuất giữ nguyên thư mục dưới data/Dataset_NhanDangTuRoiRac/. Test riêng data/test_official/ do GV cung cấp; không giả định số speaker test. Nhận root configurable, hỗ trợ thư mục lồng hoặc phẳng. Parse stem theo regex ^([A-Za-z]+)([0-9]{2})$ cho dataset chuẩn; nếu cấu trúc test khác, hỗ trợ manifest CSV explicit, không tự suy đoán. A01.wav -> speaker A, class VC001, Chủ. Kiểm tra speaker folder trùng prefix khi có. Nhãn từ bảng DOCX đã trích xuất thành configs/labels.csv; không dùng nhãn trong inference. VC052 = Thổ địa.
+Bộ huấn luyện được đưa vào repository tại [data/Dataset_NhanDangTuRoiRac/](../data/Dataset_NhanDangTuRoiRac/). Test riêng data/test_official/ do GV cung cấp; không giả định số speaker test. Nhận root configurable, hỗ trợ thư mục lồng hoặc phẳng. Parse stem theo regex ^([A-Za-z]+)([0-9]{2})$ cho dataset chuẩn; nếu cấu trúc test khác, hỗ trợ manifest CSV explicit, không tự suy đoán. A01.wav -> speaker A, class VC001, Chủ. Kiểm tra speaker folder trùng prefix khi có. Nhãn từ bảng DOCX đã trích xuất thành configs/labels.csv; không dùng nhãn trong inference. VC052 = Thổ địa.
 Manifest schema: sample_id, relative_path, speaker_id, class_id, label, split, sr, channels, duration_sec, sha256, status. Audit file thiếu, trùng speaker/class, trùng hash giữa split, corrupt, zero length, NaN, clipping, sample rate; xuất counts per speaker/class và lỗi. Train strict phải đủ 1040 và 52 lớp, không âm thầm bỏ. Test không nhãn: chỉ dự đoán, không báo accuracy; test có nhãn lỗi phải báo số lỗi và không công bố accuracy chính thức khi chưa xử lý.
 Không sửa WAV gốc; lưu cache theo hash nguồn + toàn bộ config feature + version code. Nếu test speaker dùng lại mã A–T, không tự kết luận trùng người: báo cảnh báo và xác minh với GV. Không trộn dataset vowels hay source mẫu vào BT4.

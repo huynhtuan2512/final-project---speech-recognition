@@ -73,7 +73,7 @@ GitHub ID của Châu Văn Thành Đạt và Phạm Bá Thành: **[Cập nhật 
 
 ## 5. Thông tin bộ dữ liệu
 
-Dữ liệu nguyên âm nằm trong `datasets/vowels/`. Hiện tại tập huấn luyện `NguyenAmHuanLuyen-16k` có 28 người nói/140 WAV và tập kiểm thử `NguyenAmKiemThu-16k` có 14 người nói/70 WAV. Các file là mono, 16.000 Hz; chương trình vẫn tự kiểm tra cấu trúc, nhãn và sampling rate mỗi lần chạy. Bản sao trên GitHub có dữ liệu nguyên âm. Bộ dữ liệu từ rời rạc của Bài 4 gồm 1.040 WAV và bảng nhãn gốc. Khi có quyền truy cập bộ dữ liệu do giảng viên cung cấp, đặt dữ liệu theo [hướng dẫn BT4](bai4/docs/DATASET.md).
+Dữ liệu nguyên âm nằm trong `datasets/vowels/`. Hiện tại tập huấn luyện `NguyenAmHuanLuyen-16k` có 28 người nói/140 WAV và tập kiểm thử `NguyenAmKiemThu-16k` có 14 người nói/70 WAV. Các file là mono, 16.000 Hz; chương trình vẫn tự kiểm tra cấu trúc, nhãn và sampling rate mỗi lần chạy. Bản sao trên GitHub có dữ liệu nguyên âm. Bộ dữ liệu huấn luyện Bài 4 gồm 1.040 WAV của 20 người nói và bảng nhãn `TextLabels.docx`, có sẵn tại [bai4/data/Dataset_NhanDangTuRoiRac/](bai4/data/Dataset_NhanDangTuRoiRac/). Xem [mô tả dữ liệu BT4](bai4/docs/DATASET.md) để biết cấu trúc và cách nhận nhãn.
 
 ## 6. Phương pháp thực hiện từng bài
 

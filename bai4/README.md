@@ -39,7 +39,7 @@ SpeechLab-BT4/
 ├── app.py
 ├── configs/                 # Cấu hình, nhãn và compatibility profile
 ├── artifacts/models/        # Bốn bundle GMM-HMM đã lưu
-├── data/                    # Dataset cục bộ; WAV không được phân phối trong repo
+├── data/                    # Dataset huấn luyện BT4 và bảng nhãn gốc
 ├── docs/                    # Đặc tả, hướng dẫn và báo cáo kỹ thuật
 ├── references/              # Danh mục tài liệu tham khảo
 ├── results/                 # Bằng chứng thực nghiệm và biểu đồ đã tạo
@@ -47,7 +47,7 @@ SpeechLab-BT4/
 └── tests/                   # Kiểm thử project
 ```
 
-Các bundle `bt4-final`, `bt4-rehearsal`, `bt4-optimized` và `bt4-optimized-rehearsal` đã được lưu sẵn. Không cần huấn luyện lại để nhận dạng. WAV huấn luyện, `TextLabels.docx` gốc và một số tài liệu được giữ ngoài repository; chỉ chép vào thư mục cục bộ khi có quyền sử dụng.
+Các bundle `bt4-final`, `bt4-rehearsal`, `bt4-optimized` và `bt4-optimized-rehearsal` đã được lưu sẵn. Không cần huấn luyện lại để nhận dạng. Bộ huấn luyện gồm 1.040 WAV và `TextLabels.docx` gốc nằm tại [data/Dataset_NhanDangTuRoiRac/](data/Dataset_NhanDangTuRoiRac/). Tập kiểm thử chính thức được nạp riêng theo hướng dẫn ở mục 6.
 
 ## 5. Cài đặt
 
